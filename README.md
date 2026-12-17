@@ -58,3 +58,5 @@ Es una herramienta **didáctica**. El flujo es bidimensional y laminar, sin mode
 A. Navas Montilla · P. Vallés Oliván
 
 Departamento de Ciencia y Tecnología de Materiales y Fluidos · Escuela Universitaria Politécnica de Teruel · Universidad de Zaragoza
+
+El código, los casos de validación y esta documentación se desarrollaron con asistencia de Claude (Anthropic). Los autores revisaron el resultado y asumen la responsabilidad sobre su contenido.
