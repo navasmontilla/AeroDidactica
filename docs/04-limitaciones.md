@@ -28,6 +28,8 @@ Esta página reúne lo que la herramienta **no** modela, los errores conocidos y
 
 **Dominio finito.** El contorno exterior está a 10 cuerdas en incompresible y a 40 en compresible, sin corrección de vórtice en el campo lejano. La validación mostró que en Euler la influencia es grande: a M = 0,8 el Cl pasó de 0,288 a 0,344 al ampliar el dominio de 10 a 40 cuerdas. En incompresible el efecto no se ha cuantificado y podría ser una fuente de error apreciable.
 
+**Resolución del choque.** La posición del choque detectada está cuantizada por el tamaño de celda, que en la zona del choque vale entre 0,022 y 0,015 cuerdas. Esa cuantización es del mismo orden que la dispersión observada entre mallas, de modo que la posición del choque del extradós no converge de forma monótona y solo puede darse con una incertidumbre de ese orden.
+
 **Generador de malla.** El suavizado laplaciano puede producir celdas invertidas en mallas muy finas combinadas con primera celda muy pequeña. Se ha comprobado que **ninguna de las cinco resoluciones disponibles las genera** con los perfiles y geometrías probados, pero el margen no es infinito: una malla de 256 × 120 con δ₀ = 0,0025 sí las produce y diverge.
 
 **Precisión de la condición de deslizamiento.** El término de curvatura se anula en aristas vivas, como el borde de salida de un perfil, para evitar una curvatura infinita. En esa zona la condición es, por tanto, aproximada.
@@ -52,9 +54,9 @@ Quien haya anotado polares o coeficientes con la condición de deslizamiento ant
 
 - **Influencia del dominio en incompresible**, que no se ha cuantificado.
 - **Estudio sistemático de la viscosidad numérica**: comparar primer y segundo orden sobre el mismo caso permitiría medir su peso.
-- **Validación de la placa plana** frente a la solución de Blasius, y del proyectil frente a la teoría de choque y expansión.
-- **Convergencia del caso transónico en malla fina**, que quedó incompleta.
-- **Validación de geometrías con curvatura**, ya que todos los casos contrastados usan NACA 0012 o cilindro.
+- **Validación del proyectil** frente a la teoría de choque y expansión.
+- **Posición del choque transónico frente a un dato publicado**: la convergencia interna está hecha, pero la comparación con la literatura es cualitativa porque las fuentes consultadas no tabulan la posición. Exigiría digitalizar una curva de Cp de referencia.
+- **Validación de perfiles con curvatura**, ya que todos los casos contrastados usan NACA 0012, placa plana o cilindro.
 
 ## 5. Posibles extensiones
 

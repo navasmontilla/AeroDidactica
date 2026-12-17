@@ -34,3 +34,11 @@ Las gráficas de la documentación se generan con `plot.py`, situado en la raíz
 | `naca_ns_a10_m0.json` | naca | 64x30 | 1000 |  | 0.1712 | 0.3963 |
 | `naca_ns_a10_m1.json` | naca | 128x46 | 1000 |  | 0.1642 | 0.3913 |
 | `naca_ns_a10_m2.json` | naca | 192x62 | 1000 |  | 0.1641 | 0.3984 |
+| `plate_Re2000_m0.json` | plate | 64x30 | 2000 |  | 0.0726 | 0.0000 |
+| `plate_Re2000_m1.json` | plate | 128x46 | 2000 |  | 0.0709 | 0.0000 |
+| `plate_Re2000_m2.json` | plate | 192x62 | 2000 |  | 0.0704 | 0.0000 |
+| `tr_m0.json` | naca | 64x33 |  | 0.8 | 0.0282 | 0.3521 |
+| `tr_m1.json` | naca | 96x42 |  | 0.8 | 0.0252 | 0.3525 |
+| `tr_m2.json` | naca | 128x51 |  | 0.8 | 0.0240 | 0.3509 |
+| `tr_m3.json` | naca | 160x59 |  | 0.8 | 0.0234 | 0.3488 |
+| `tr_m4.json` | naca | 192x68 |  | 0.8 | 0.0231 | 0.3452 |

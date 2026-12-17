@@ -39,9 +39,11 @@ Resumen de lo contrastado con datos publicados, con el detalle en la [página de
 | Caso | Acuerdo |
 |---|---|
 | Cilindro, Navier-Stokes, Re = 20 a 100 | bueno (Cd dentro del rango publicado; St un 3 % bajo) |
+| Placa plana frente a Blasius, Re = 2000 | muy bueno (perfiles colapsan; arrastre de fricción +3 %) |
 | NACA 0012, Navier-Stokes, Re = 1000 | bueno (Cl y Cd a pocos puntos porcentuales) |
 | Cilindro, Euler supersónico, M = 2 y 3 | muy bueno (presión de remanso y onda de proa) |
-| NACA 0012, Euler transónico, M = 0,8 | aceptable; mejora al refinar |
+| NACA 0012, Euler transónico, M = 0,8 | bueno en las cinco mallas (Cl −1,9 %, Cd +2,1 %) |
+| Posición del choque transónico | convergencia interna verificada; comparación cualitativa |
 | Euler subsónico (paradoja de d'Alembert) | deficiente: arrastre espurio apreciable |
 | Pared con deslizamiento, Navier-Stokes | razonable tras corregir el término de curvatura |
 
