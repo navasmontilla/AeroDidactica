@@ -7,18 +7,20 @@ Simulador de flujo alrededor de cuerpos bidimensionales, pensado para la docenci
 
 **[▶ Abrir el simulador](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html)**
 
-![NACA 2412 a 8° con líneas de corriente, partículas, distribución de presiones y contorno de circulación](docs/img/captura-ns.png)
+![La herramienta completa: campo de velocidad con líneas de corriente y partículas, distribución de presiones sobre el perfil, gráfica de Cp, perfil de capa límite y coeficiente de fricción, y el panel de controles](docs/img/captura-completa.png)
+
+*NACA 2412 a 8° con pared sin deslizamiento. Todos los controles actúan en caliente: el flujo no se reinicia al moverlos.*
 
 Resuelve las ecuaciones de **Navier-Stokes incompresibles** o las de **Euler compresibles** sobre una malla de tipo O **conforme**, ajustada exactamente a la superficie del cuerpo.
 
 ## Qué permite hacer
 
-- Elegir entre perfil NACA de 4 dígitos, placa plana de espesor variable, cilindro y proyectil bidimensional.
-- Alternar entre pared con y sin deslizamiento, para aislar el efecto de la capa límite.
-- Ver líneas de corriente, partículas trazadoras y mapas de presión, velocidad, vorticidad, Mach local o schlieren numérico.
-- Analizar la distribución de presiones sobre el cuerpo, la capa límite y los puntos de separación, y la circulación frente al teorema de Kutta-Joukowski.
-- Calcular automáticamente la polar Cl-α, Cd-α y Cl-Cd, con la teoría de perfiles delgados superpuesta.
-- Estudiar el régimen transónico y supersónico: ondas de choque, Mach crítico y onda de proa.
+- **Dos modelos.** Navier-Stokes incompresible o Euler compresible sobre la misma malla, y pared con o sin deslizamiento, para aislar el papel de la viscosidad.
+- **Cuatro geometrías.** Perfil NACA de 4 dígitos, placa plana de espesor variable, cilindro y proyectil, cada una con sus parámetros propios.
+- **Ver el flujo.** Líneas de corriente, partículas, trazador pasivo inyectado con el ratón y mapas de velocidad, presión, presión total, vorticidad, Mach local o schlieren numérico.
+- **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, polar Cl-α y series temporales con una sonda.
+- **Recorrer regímenes.** Desde la estela adherida y la calle de Kármán hasta el Mach crítico, la onda de choque en el extradós y la onda de proa supersónica.
+- **Llevarse el resultado.** Figuras en PNG, datos en CSV y un enlace que reproduce exactamente el caso.
 
 ![NACA 2412 a M = 0,85: zona supersónica y onda de choque en el extradós](docs/img/captura-euler.png)
 

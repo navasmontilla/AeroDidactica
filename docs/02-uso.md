@@ -251,9 +251,17 @@ Algunas secuencias que funcionan bien en docencia:
 
 **Reynolds y pendiente de sustentación.** Calcular la polar a Reynolds bajo y compararla con la recta 2πα. La distancia entre ambas mide cuánto pesa la viscosidad: a Re ≈ 10³ la pendiente es muy inferior a la teórica, y se acerca al aumentar Re.
 
+**Kutta-Joukowski a prueba.** Con pared de deslizamiento, un NACA 2412 a 8° y la casilla de circulación activada, medir Γ y comprobar el teorema. Como ρ = U∞ = c = 1, el enunciado L = ρ·U∞·Γ se lee directamente: la sustentación que indica la herramienta debe coincidir con Γ, y el coeficiente con Cl = 2Γ. En este caso salen Cl = 0,97 y L = 0,485, de modo que Γ debe valer 0,485. Después, mover el control de distancia del contorno: Γ no cambia mientras el contorno encierre el perfil, que es justamente lo que afirma el teorema de Kelvin. Repetirlo con no deslizamiento para ver cuánto se desvía la igualdad cuando la estela viscosa atraviesa el contorno.
+
+**De dónde sale la circulación.** Partiendo de α = 0° y subiendo el ángulo poco a poco con la circulación activada, seguir cómo crece Γ y cómo el punto de remanso posterior se mantiene pegado al borde de fuga. Es la condición de Kutta en acción: el alumnado ve que la circulación no es un artificio de cálculo, sino lo que impone que el flujo abandone el perfil por el borde afilado.
+
 **Mach crítico.** En modo compresible, subir el Mach observando la gráfica de Cp hasta que la curva del extradós toque la línea Cp\*: ese es el Mach crítico del perfil a ese ángulo.
 
 **Ondas de choque.** A M = 0,8 con NACA 0012 y α = 1,25° aparece el choque del extradós; por encima de M = 1 se forma la onda de proa, muy visible con el campo de schlieren numérico.
+
+**Onda de proa del proyectil.** Con la geometría de proyectil, modo Euler y el campo de schlieren numérico, subir el Mach desde 1,2 hasta 3. La punta es redondeada, así que la onda de proa está siempre separada; conviene fijarse en cómo la distancia de separación se reduce y la onda se cierra sobre el cuerpo al aumentar M. Lejos del proyectil, las ondas débiles tienden al ángulo de Mach: midiendo su inclinación sobre la pantalla y comparándola con μ = arcsin(1/M∞) —30° a M = 2, 19,5° a M = 3— se obtiene una verificación cuantitativa inmediata.
+
+**Arrastre de onda.** Con el mismo proyectil a α = 0°, anotar Cd a M = 0,6 y a M = 2: pasa de 0,097 a 0,238. No hay viscosidad en el modelo, de manera que ese aumento es arrastre de onda puro, la energía que se lleva el sistema de choques. Es un buen punto de partida para discutir por qué un proyectil o un avión supersónico necesitan mucha más potencia que su equivalente subsónico. Conviene advertir que el valor subsónico no es cero porque el culote es romo: el flujo no se cierra detrás y aparece arrastre de base, otra discusión interesante en sí misma.
 
 **Calle de vórtices.** Con el cilindro, no deslizamiento y Re = UD/ν por encima de unos 50, se desarrolla la calle de Kármán. Con el campo de trazador pasivo y dos o tres focos aguas arriba se ve cómo se enrolla, igual que con humo en un túnel. Con la sonda colocada en la estela, la gráfica de Cl da directamente el número de Strouhal; a Re = 100 sale St ≈ 0,16, frente al valor publicado de 0,164.
 
