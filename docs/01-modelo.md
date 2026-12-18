@@ -155,8 +155,14 @@ Runge-Kutta de dos etapas con **paso de tiempo local**, calculado celda a celda 
 - **Coeficiente de presión**: Cp = p / (½ρU∞²); en el solver compresible se usa la presión relativa al valor aguas arriba.
 - **Vorticidad**: ω = ∂v/∂x − ∂u/∂y, reconstruida con el mismo operador de gradiente de volúmenes finitos.
 - **Coeficiente de fricción** en la pared, y detección de los puntos de separación donde cambia de signo.
+- **Puntos críticos del campo de velocidad**: en la pared, por cambio de signo de la velocidad tangencial en la primera capa de celdas, distinguiendo remanso de separación según el flujo diverja o converja; en el interior, por el **índice de Poincaré** de cada celda, calculado como el giro acumulado del vector velocidad a lo largo de su contorno. Un índice +1 corresponde a un vórtice y −1 a una silla; el signo se corrige con la orientación real de las celdas, que depende de la geometría.
 - **Circulación**: integral de línea de la velocidad sobre una línea de malla a distancia ajustable, comparada con el teorema de Kutta-Joukowski, Cl = 2Γ/(U∞c).
 - **Schlieren numérico**: módulo del gradiente de densidad, análogo a una visualización schlieren.
+- **Trazador pasivo**: un escalar φ transportado por el flujo, que resuelve
+
+$$\frac{\partial \phi}{\partial t} + \mathbf{u}\cdot\nabla\phi = 0$$
+
+  con φ = 1 impuesto en las celdas que el usuario marca como focos de emisión, φ = 0 en el contorno de entrada y extrapolación en el de salida. Se discretiza con volúmenes finitos sobre los mismos flujos de cara que usa el solver, reconstrucción **MUSCL de segundo orden con limitador de van Albada** y avance explícito con subpasos ajustados al número de Courant local, acotando φ al intervalo [0, 1] en cada subpaso. No lleva difusividad física: toda la dispersión que se observa es numérica, lo que lo convierte en un indicador visual de la calidad de la malla. Esta ecuación solo se integra mientras el campo está seleccionado en pantalla; en cuanto se elige otro, φ se pone a cero y deja de calcularse.
 - **Polar**: barrido automático de ángulo de ataque entre −4° y 20°, con un número fijo de pasos por punto y promediado de la última parte de la ventana. Como referencia se superpone la teoría de perfiles delgados, Cl = 2π(α − α₀), con la corrección de Prandtl-Glauert en régimen compresible subsónico.
 
 ## 5. Resumen de hipótesis

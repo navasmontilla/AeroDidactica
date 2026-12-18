@@ -1,6 +1,8 @@
-# Túnel NACA
+# AeroDidáctica
 
 Simulador de flujo alrededor de cuerpos bidimensionales, pensado para la docencia de Mecánica de Fluidos y Aerodinámica. Se ejecuta íntegramente en el navegador, sin instalación ni servidor, y permite modificar en tiempo real la geometría, el ángulo de ataque, el número de Reynolds o de Mach y la resolución de la malla, viendo cómo responde el flujo.
+
+**[▶ Abrir el simulador](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html)**
 
 ![NACA 2412 a 8° con líneas de corriente, partículas, distribución de presiones y contorno de circulación](docs/img/captura-ns.png)
 
@@ -30,7 +32,9 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles** o las de **Euler com
 
 ## Instalación
 
-Ninguna. Se abre el archivo HTML en un navegador de escritorio. Para publicarlo en una web basta con copiarlo a cualquier servidor estático.
+Ninguna. Se abre `aerodidactica.html` en un navegador de escritorio.
+
+Este repositorio se publica con GitHub Pages desde la rama `main` y la carpeta raíz, de modo que el simulador queda accesible en `https://navasmontilla.github.io/AeroDidactica/aerodidactica.html` sin ningún otro paso.
 
 ## Estado de la validación
 
@@ -58,5 +62,7 @@ Es una herramienta **didáctica**. El flujo es bidimensional y laminar, sin mode
 A. Navas Montilla · P. Vallés Oliván
 
 Departamento de Ciencia y Tecnología de Materiales y Fluidos · Escuela Universitaria Politécnica de Teruel · Universidad de Zaragoza
+
+## Uso de IA generativa
 
 El código, los casos de validación y esta documentación se desarrollaron con asistencia de Claude (Anthropic). Los autores revisaron el resultado y asumen la responsabilidad sobre su contenido.

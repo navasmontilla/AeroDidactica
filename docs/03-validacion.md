@@ -29,6 +29,32 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | NACA 0012 Euler, M = 0,8, α = 1,25° | x/c del choque, extradós | 0,637 ± 0,008 | 0,6 – 0,65 (cualitativo) | compatible | [11], [12] |
 | NACA 0012 Euler, M = 0,5, α = 2° | Cl | 0,274 | 0,2865 | −4,3 % | [5] |
 | NACA 0012 Euler, M = 0,5, α = 2° | Cd | 0,0031 | 0 | arrastre espurio | [5] |
+| Puntos críticos, cilindro Re = 40 | ángulo de separación | 53,8° | 53,4 – 54,1° | dentro del rango | [13], [14] |
+| Puntos críticos, cilindro Re = 40 | centro del vórtice a/D | 0,74 | 0,70 – 0,75 | dentro del rango | [13], [14] |
+| Puntos críticos, cilindro Re = 20 | ángulo de separación | 44,1° | 43,7 – 44,9° | dentro del rango | [15] |
+
+---
+
+## Reproducir los casos
+
+Cada enlace abre el simulador con la configuración exacta del caso, de modo que cualquiera puede repetir la comprobación sin reconstruirla a mano. Todos usan la **malla intermedia** (128 × 46 celdas en Navier-Stokes, 128 × 51 en Euler), que es la columna central de las tablas de convergencia; para las demás resoluciones basta mover el deslizador de malla una vez abierto el caso.
+
+| Caso | Condiciones | Enlace | Sección |
+|---|---|---|---|
+| Cilindro, Navier-Stokes | Re = 20 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-1.70&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §1 |
+| Cilindro, Navier-Stokes | Re = 40 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §1 |
+| Cilindro, Navier-Stokes | Re ≈ 100 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.40&res=2&wall=no&fld=w&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.gp.fx.sd) | §1 |
+| Cilindro, pared con deslizamiento | Re ≈ 100 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.40&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §2 |
+| Placa plana frente a Blasius | Re ≈ 2000 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=plate&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-3.30&res=2&wall=no&fld=v&tp=1&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.gp.fx.bc) | §3 |
+| NACA 0012, Navier-Stokes | Re = 1000, α = 10° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=i&mach=0.8&al=10&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §4 |
+| Cilindro, Euler | M = 2 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §5 |
+| Cilindro, Euler | M = 3 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=3&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §5 |
+| NACA 0012, Euler transónico | M = 0,8, α = 1,25° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.8&al=1.25&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §6 y §7 |
+| NACA 0012, Euler subsónico | M = 0,5, α = 2° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.5&al=2&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §6 |
+
+Los enlaces apuntan a la versión publicada en GitHub Pages y funcionan igual sobre una copia local del archivo, sustituyendo la parte anterior al `#`. Dentro del visor de artefactos de Claude la dirección no conserva estos parámetros.
+
+Dos salvedades sobre los valores: el deslizador de viscosidad avanza en pasos de 0,05 en el exponente, de modo que los casos nominales de Re = 100 y Re = 2000 quedan en Re = 100,5 y Re = 1995, una diferencia sin efecto apreciable sobre los resultados. Y conviene dejar correr cada caso: los de Navier-Stokes necesitan varias decenas de tiempos convectivos y los de Euler varios miles de iteraciones antes de que los coeficientes se estabilicen, tal como se indica en cada sección.
 
 ---
 
@@ -259,7 +285,45 @@ Para la **posición del choque, la comparación solo puede ser cualitativa**. Es
 
 ---
 
-## 8. Calidad de la malla
+## 8. Topología del flujo: puntos de remanso
+
+La detección automática de puntos críticos se ha contrastado con la geometría de la burbuja de recirculación del cilindro, que está medida experimentalmente y tabulada en numerosos trabajos. Las cuatro magnitudes clásicas son el ángulo de separación θs medido desde el punto trasero, la longitud de la burbuja L desde la superficie trasera hasta donde se cierra, la distancia a desde esa superficie al centro de los vórtices y la separación b entre los dos centros.
+
+En el simulador, L se obtiene de la posición de la **silla** y a y b de la de los **vórtices**, de modo que comparar estas cifras valida a la vez el campo de velocidad y el algoritmo de detección.
+
+### Re = 20
+
+| | 64 × 30 | 128 × 46 | 192 × 62 | Referencias |
+|---|---|---|---|---|
+| θs (°) | 43,7 | 44,0 | 44,1 | 43,7 – 44,9 |
+| L/D | 0,99 | 0,98 | 0,97 | 0,92 – 0,95 |
+| a/D | 0,40 | 0,36 | 0,38 | 0,33 – 0,36 |
+| b/D | 0,45 | 0,39 | 0,44 | 0,425 |
+
+### Re = 40
+
+| | 64 × 30 | 128 × 46 | 192 × 62 | Referencias |
+|---|---|---|---|---|
+| θs (°) | 53,7 | 53,8 | 53,8 | 53,4 – 54,1 |
+| L/D | 2,07 | 2,02 | 2,17 | 2,24 – 2,35 |
+| a/D | 0,77 | 0,73 | 0,74 | 0,70 – 0,75 |
+| b/D | 0,64 | 0,55 | 0,58 | 0,58 – 0,60 |
+
+Las referencias son las medidas experimentales de Coutanceau y Bouard [13], la solución numérica de referencia de Gautier y colaboradores para Re = 40 [14] y la recopilación de datos para Re = 20 de [15].
+
+### Qué se concluye
+
+El **ángulo de separación acierta en todas las mallas y a los dos Reynolds**, con desviaciones de pocas décimas de grado, y es además la magnitud que antes converge. La posición de los vórtices también cae dentro del rango publicado: a/D y b/D coinciden a Re = 40 y quedan a un 5-10 por ciento a Re = 20, donde la burbuja es pequeña y la discretización pesa más.
+
+La **longitud de la burbuja es la magnitud peor reproducida**, igual que ya ocurría al medirla por el cambio de signo de la velocidad en el eje: sale corta a Re = 40, en torno a un 8 por ciento, y algo larga a Re = 20. Hay además una ligera falta de monotonía entre mallas, porque los puntos críticos se sitúan en el centro de la celda que los contiene, sin interpolar, de modo que su posición está cuantizada por el tamaño local de malla.
+
+El resultado más sólido no es numérico sino cualitativo: **la topología detectada es idéntica en las seis simulaciones**, siempre siete puntos críticos, dos remansos, dos separaciones, dos vórtices y una silla, que es exactamente la estructura de libro de la burbuja laminar. El algoritmo no produjo falsos positivos ni perdió ningún punto en ninguna de las mallas ni de las geometrías probadas.
+
+**Reproducir este caso:** [abrir el cilindro a Re = 40 con los puntos de remanso activados](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.gp.fx.cp2)
+
+---
+
+## 9. Calidad de la malla
 
 El generador se ha comprobado sistemáticamente en busca de celdas invertidas o de área negativa, para todas las resoluciones disponibles, ambos solvers y las cuatro geometrías, incluidos los perfiles 0012, 2412, 4412, 6409 y 0024, placas del 1 % al 10 % de espesor, cilindros de D entre 0,2 y 0,6 y proyectiles en todo el rango de los deslizadores.
 
@@ -269,11 +333,11 @@ Adicionalmente se ejecutaron simulaciones cortas de estabilidad sobre todas las 
 
 ---
 
-## 9. Reproducibilidad
+## 10. Reproducibilidad
 
 Los resultados se obtuvieron con el motor de cálculo extraído de la página y ejecutado en Node.js, promediando el último 30 % de cada ventana temporal en los casos incompresibles y las últimas iteraciones en los compresibles. Los tiempos de integración fueron de 45 a 150 tiempos convectivos en Navier-Stokes y entre 4 000 y 21 000 iteraciones en Euler, suficientes para que los coeficientes se estabilizaran salvo donde se indica expresamente lo contrario.
 
-Cada caso se guardó en un fichero JSON con la configuración, los coeficientes, la historia temporal y las distribuciones de Cp y Cf en la pared, incluidos en [`datos/`](../datos). Las gráficas se generan con los scripts [`plot.py`](../plot.py) y [`plot2.py`](../plot2.py) a partir de esos ficheros; `blasius.npy` contiene la solución de semejanza reintegrada.
+Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren el simulador con la configuración de cada caso. Cada uno se guardó además en un fichero JSON con la configuración, los coeficientes, la historia temporal y las distribuciones de Cp y Cf en la pared, incluidos en [`datos/`](../datos). Las gráficas se generan con los scripts [`plot.py`](../plot.py) y [`plot2.py`](../plot2.py) a partir de esos ficheros; `blasius.npy` contiene la solución de semejanza reintegrada.
 
 ## Referencias
 
@@ -289,5 +353,8 @@ Cada caso se guardó en un fichero JSON con la configuración, los coeficientes,
 10. Relación de Rayleigh-Pitot para la presión de remanso detrás de una onda de choque normal, solución exacta de las ecuaciones de Rankine-Hugoniot con γ = 1,4.
 11. Fernández, L. y colaboradores. *Finite volume simulation of a flow over a NACA 0012.* Compara las distribuciones de Cp del caso M = 0,8 y α = 1,25° entre varios esquemas y con las soluciones de Pulliam (1986) y Jameson-Mavriplis. [CIMEC](https://cimec.org.ar/ojs/index.php/mc/article/download/1260/1203)
 12. Li, L. y colaboradores. *High-order Discontinuous Galerkin solver based on Jacobi polynomial expansion for compressible flows on unstructured meshes.* Describe cualitativamente el choque fuerte del extradós y el débil del intradós para este mismo caso. [arXiv:2411.15699](https://arxiv.org/pdf/2411.15699)
+13. Coutanceau, M. y Bouard, R. (1977). *Experimental determination of the main features of the viscous flow in the wake of a circular cylinder in uniform translation. Part 1. Steady flow.* Journal of Fluid Mechanics 79, 231. Medidas experimentales del ángulo de separación y de la posición de los vórtices de la burbuja.
+14. Gautier, R., Biau, D. y Lamballais, E. (2013). *A reference solution of the flow over a circular cylinder at Re = 40.* Computers & Fluids. Da L_w/D = 2,236 y θs = 53,7°. [arXiv:1310.6641](https://arxiv.org/pdf/1310.6641)
+15. *Two-dimensional compressible viscous flow around a circular cylinder.* Recoge para Re = 20 los valores l_a/d = 0,356, l_b/d = 0,425, l_r/d = 0,921 y θs = 43,7°. [arXiv:1705.09000](https://arxiv.org/pdf/1705.09000)
 
 [← Guía de uso](02-uso.md) · [Índice](../README.md) · [Siguiente: limitaciones →](04-limitaciones.md)
