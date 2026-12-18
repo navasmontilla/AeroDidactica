@@ -1,4 +1,7 @@
-# AeroDidáctica
+<p align="center">
+  <img src="docs/img/aerodidactica-logo.svg" width="440"
+       alt="AeroDidáctica — simulador académico de flujo. Unizar.">
+</p>
 
 Simulador de flujo alrededor de cuerpos bidimensionales, pensado para la docencia de Mecánica de Fluidos y Aerodinámica. Se ejecuta íntegramente en el navegador, sin instalación ni servidor, y permite modificar en tiempo real la geometría, el ángulo de ataque, el número de Reynolds o de Mach y la resolución de la malla, viendo cómo responde el flujo.
 

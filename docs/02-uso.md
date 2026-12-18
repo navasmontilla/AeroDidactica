@@ -1,3 +1,6 @@
+<a href="../README.md"><img src="img/aerodidactica-logo-compacto.svg" width="200"
+     alt="AeroDidáctica"></a>
+
 # Guía de uso
 
 [← Modelos](01-modelo.md) · [Índice](../README.md) · [Siguiente: validación →](03-validacion.md)

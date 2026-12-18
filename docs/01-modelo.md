@@ -1,3 +1,6 @@
+<a href="../README.md"><img src="img/aerodidactica-logo-compacto.svg" width="200"
+     alt="AeroDidáctica"></a>
+
 # Modelos matemáticos y numéricos
 
 [← Índice](../README.md) · [Siguiente: guía de uso →](02-uso.md)

@@ -1,3 +1,6 @@
+<a href="../README.md"><img src="img/aerodidactica-logo-compacto.svg" width="200"
+     alt="AeroDidáctica"></a>
+
 # Limitaciones y trabajo futuro
 
 [← Validación](03-validacion.md) · [Índice](../README.md)
