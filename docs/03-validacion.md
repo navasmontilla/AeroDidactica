@@ -123,8 +123,8 @@ El acuerdo es razonable en la zona central. A Re = 40 la fórmula no es aplicabl
 
 **Esta validación hizo aflorar un error real del código.** La versión inicial daba Cd = 0,53, 0,26 y 0,16 a Re = 40, 100 y 200, aproximadamente la mitad del valor esperado. La causa eran dos omisiones:
 
-1. La condición de deslizamiento imponía ∂u_t/∂n = 0 en vez de cortadura nula. En una pared curva la condición correcta es ∂u_t/∂n = κ·u_t, de modo que faltaba el término de curvatura y la vorticidad en la pared salía la mitad de la correcta. En una placa plana no hay diferencia; el error crece con la curvatura.
-2. Las fuerzas integraban solo la presión. Con cortadura nula el esfuerzo **normal** viscoso 2μ ∂u_n/∂n no se anula, y en flujo potencial alrededor de un cilindro aporta justo la mitad del arrastre teórico.
+1. La condición de deslizamiento imponía `∂u_t/∂n = 0` en vez de cortadura nula. En una pared curva la condición correcta es `∂u_t/∂n = κ·u_t`, de modo que faltaba el término de curvatura y la vorticidad en la pared salía la mitad de la correcta. En una placa plana no hay diferencia; el error crece con la curvatura.
+2. Las fuerzas integraban solo la presión. Con cortadura nula el esfuerzo **normal** viscoso `2μ·∂u_n/∂n` no se anula, y en flujo potencial alrededor de un cilindro aporta justo la mitad del arrastre teórico.
 
 Corregidos ambos, se obtienen los valores de la tabla. Los resultados con deslizamiento obtenidos con versiones anteriores deben recalcularse.
 
@@ -136,7 +136,9 @@ La capa límite laminar sobre una placa plana sin gradiente de presión tiene so
 
 La solución de Blasius se ha calculado integrando f''' + ½ f f'' = 0 con f''(0) = 0,332057, y predice
 
-$$C_f(x) = \frac{0{,}664}{\sqrt{Re_x}}, \qquad C_{D,\text{fricción}} = \frac{1{,}328}{\sqrt{Re_L}} \;\text{por cara}.$$
+```
+Cf(x) = 0,664 / √Re_x                 C_D,fricción = 1,328 / √Re_L   (por cara)
+```
 
 ![Placa plana frente a Blasius](img/placa_blasius.png)
 
@@ -158,14 +160,14 @@ El arrastre de fricción, obtenido integrando Cf sobre ambas caras, converge mon
 | 0,50 | 0,0223 | 0,0210 | 1,060 |
 | 0,75 | 0,0198 | 0,0171 | 1,157 |
 
-El panel (b) de la figura muestra Cf·√Re_x, que para Blasius vale 0,664 en todo el dominio. La simulación lo reproduce bien en el tramo central y se desvía en los dos extremos, por motivos distintos y ambos esperables:
+El panel (b) de la figura muestra `Cf·√Re_x`, que para Blasius vale 0,664 en todo el dominio. La simulación lo reproduce bien en el tramo central y se desvía en los dos extremos, por motivos distintos y ambos esperables:
 
 - **Cerca del borde de ataque** la capa límite es más delgada que la primera celda y está infrarresuelta, de modo que Cf queda por debajo. La hipótesis de Blasius de placa semiinfinita tampoco vale sobre un borde redondeado.
-- **Aguas abajo** el espesor finito del cuerpo acelera el flujo exterior: la velocidad en el borde de la capa límite alcanza U_e/U∞ = 1,034 en lugar de 1. Como Cf escala aproximadamente con U_e³ᐟ², ese 3,4 % de exceso de velocidad justifica buena parte de la desviación observada. El resto proviene del gradiente de presión favorable, que la solución de Blasius excluye por definición.
+- **Aguas abajo** el espesor finito del cuerpo acelera el flujo exterior: la velocidad en el borde de la capa límite alcanza `U_e/U∞ = 1,034` en lugar de 1. Como Cf escala aproximadamente con `U_e` elevado a 3/2, ese 3,4 % de exceso de velocidad justifica buena parte de la desviación observada. El resto proviene del gradiente de presión favorable, que la solución de Blasius excluye por definición.
 
 ### Perfiles de velocidad
 
-El panel (c) compara los perfiles medidos en x/c = 0,25, 0,50 y 0,75 con la solución de Blasius, en la variable de semejanza η = y·√(U∞/νx). Los tres perfiles **colapsan sobre una única curva**, que es la propiedad esencial de la solución de semejanza, y siguen a Blasius de forma muy ajustada hasta η ≈ 3,5. Por encima, la velocidad simulada supera a la teórica porque tiende a U_e y no a U∞, por la razón ya indicada.
+El panel (c) compara los perfiles medidos en x/c = 0,25, 0,50 y 0,75 con la solución de Blasius, en la variable de semejanza `η = y·√(U∞/νx)`. Los tres perfiles **colapsan sobre una única curva**, que es la propiedad esencial de la solución de semejanza, y siguen a Blasius de forma muy ajustada hasta η ≈ 3,5. Por encima, la velocidad simulada supera a la teórica porque tiende a `U_e` y no a U∞, por la razón ya indicada.
 
 Este caso es el que mejor se presta a usar en clase como comprobación: el colapso de los perfiles y el valor 0,664 son resultados que el alumnado puede verificar por sí mismo moviendo el punto de medida.
 
@@ -192,7 +194,9 @@ Obsérvese que este caso ilustra bien una advertencia de la guía de uso: a Re =
 
 Dos referencias independientes: la presión de remanso detrás de una onda de choque normal, dada por la relación de Rayleigh-Pitot (teoría exacta), y la distancia de la onda de proa, dada por la correlación empírica de Billig (Ambrosio y Wortman),
 
-$$\frac{\Delta}{R} = 0{,}386\,\exp\!\left(\frac{4{,}67}{M_\infty^2}\right).$$
+```
+Δ/R = 0,386 · exp( 4,67 / M∞² )
+```
 
 | M = 2 | 64 × 33 | 128 × 51 | 192 × 68 | Teoría |
 |---|---|---|---|---|
@@ -287,7 +291,7 @@ Para la **posición del choque, la comparación solo puede ser cualitativa**. Es
 
 ## 8. Topología del flujo: puntos de remanso
 
-La detección automática de puntos críticos se ha contrastado con la geometría de la burbuja de recirculación del cilindro, que está medida experimentalmente y tabulada en numerosos trabajos. Las cuatro magnitudes clásicas son el ángulo de separación θs medido desde el punto trasero, la longitud de la burbuja L desde la superficie trasera hasta donde se cierra, la distancia a desde esa superficie al centro de los vórtices y la separación b entre los dos centros.
+La detección automática de puntos críticos se ha contrastado con la geometría de la burbuja de recirculación del cilindro, que está medida experimentalmente y tabulada en numerosos trabajos. Las cuatro magnitudes clásicas son el ángulo de separación θs medido desde el punto trasero, la longitud de la burbuja `L` desde la superficie trasera hasta donde se cierra, la distancia a desde esa superficie al centro de los vórtices y la separación b entre los dos centros.
 
 En el simulador, L se obtiene de la posición de la **silla** y a y b de la de los **vórtices**, de modo que comparar estas cifras valida a la vez el campo de velocidad y el algoritmo de detección.
 
@@ -354,7 +358,7 @@ Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren e
 11. Fernández, L. y colaboradores. *Finite volume simulation of a flow over a NACA 0012.* Compara las distribuciones de Cp del caso M = 0,8 y α = 1,25° entre varios esquemas y con las soluciones de Pulliam (1986) y Jameson-Mavriplis. [CIMEC](https://cimec.org.ar/ojs/index.php/mc/article/download/1260/1203)
 12. Li, L. y colaboradores. *High-order Discontinuous Galerkin solver based on Jacobi polynomial expansion for compressible flows on unstructured meshes.* Describe cualitativamente el choque fuerte del extradós y el débil del intradós para este mismo caso. [arXiv:2411.15699](https://arxiv.org/pdf/2411.15699)
 13. Coutanceau, M. y Bouard, R. (1977). *Experimental determination of the main features of the viscous flow in the wake of a circular cylinder in uniform translation. Part 1. Steady flow.* Journal of Fluid Mechanics 79, 231. Medidas experimentales del ángulo de separación y de la posición de los vórtices de la burbuja.
-14. Gautier, R., Biau, D. y Lamballais, E. (2013). *A reference solution of the flow over a circular cylinder at Re = 40.* Computers & Fluids. Da L_w/D = 2,236 y θs = 53,7°. [arXiv:1310.6641](https://arxiv.org/pdf/1310.6641)
-15. *Two-dimensional compressible viscous flow around a circular cylinder.* Recoge para Re = 20 los valores l_a/d = 0,356, l_b/d = 0,425, l_r/d = 0,921 y θs = 43,7°. [arXiv:1705.09000](https://arxiv.org/pdf/1705.09000)
+14. Gautier, R., Biau, D. y Lamballais, E. (2013). *A reference solution of the flow over a circular cylinder at Re = 40.* Computers & Fluids. Da `L_w/D = 2,236` y θs = 53,7°. [arXiv:1310.6641](https://arxiv.org/pdf/1310.6641)
+15. *Two-dimensional compressible viscous flow around a circular cylinder.* Recoge para Re = 20 los valores `l_a/d = 0,356`, `l_b/d = 0,425`, `l_r/d = 0,921` y θs = 43,7°. [arXiv:1705.09000](https://arxiv.org/pdf/1705.09000)
 
 [← Guía de uso](02-uso.md) · [Índice](../README.md) · [Siguiente: limitaciones →](04-limitaciones.md)

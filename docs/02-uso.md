@@ -64,7 +64,9 @@ En modo compresible, como a∞ = 1, el valor de la velocidad incidente coincide 
 
 Para flujo incompresible la solución adimensional depende solo del **número de Reynolds, el ángulo de ataque y la forma del cuerpo**. Dos situaciones con el mismo Reynolds dan el mismo Cl, Cd y Cp, sean un ala de modelismo o el cable de un puente. El criterio, por tanto, es calcular el Reynolds del caso real e igualarlo, sin preocuparse de qué valores concretos de velocidad y viscosidad se usan:
 
-$$Re = \frac{U_{real}\,L_{real}}{\nu_{real}}$$
+```
+Re = U_real · L_real / ν_real
+```
 
 La receta más simple es dejar U∞ = 1 y poner ν = L/Re, donde L es 1 para el perfil, la placa y el proyectil, y el diámetro elegido para el cilindro. En modo compresible el parámetro es el Mach y se introduce directamente.
 
@@ -83,14 +85,14 @@ Los deslizadores limitan la viscosidad entre 4·10⁻⁴ y 5·10⁻², y la velo
 
 | Magnitud | Conversión |
 |---|---|
-| Sustentación y resistencia por unidad de envergadura | L' = Cl · ½ρU²c, D' = Cd · ½ρU²c |
-| Presión en un punto | p − p∞ = Cp · ½ρU² |
-| Velocidad local | V_real = (V_sim / U_sim) · U_real |
-| Tiempo | t_real = t\* · c/U, con t\* el valor «t U/c» que muestra la pantalla |
-| Frecuencia de desprendimiento | f = St · U/L, con el St que calcula la sonda |
-| Vorticidad | ω_real = (ω_sim / U_sim) · U_real / c_real |
+| Sustentación y resistencia por unidad de envergadura | `L' = Cl · ½ρU²c`,  `D' = Cd · ½ρU²c` |
+| Presión en un punto | `p − p∞ = Cp · ½ρU²` |
+| Velocidad local | `V_real = (V_sim / U_sim) · U_real` |
+| Tiempo | `t_real = t* · c/U`, con `t*` el valor «t U/c» que muestra la pantalla |
+| Frecuencia de desprendimiento | `f = St · U/L`, con el St que calcula la sonda |
+| Vorticidad | `ω_real = (ω_sim / U_sim) · U_real / c_real` |
 
-La opción **Presión** del campo de color muestra p/ρ, en unidades de velocidad al cuadrado; para pasarla a pascales hay que multiplicarla por ρ_real·(U_real/U_sim)². En modo compresible esa misma opción muestra la presión relativa a p∞ en unidades donde p∞ = 1/γ, de modo que p_real = p∞ · (1 + 1,4·p_sim).
+La opción **Presión** del campo de color muestra p/ρ, en unidades de velocidad al cuadrado; para pasarla a pascales hay que multiplicarla por `ρ_real·(U_real/U_sim)²`. En modo compresible esa misma opción muestra la presión relativa a p∞ en unidades donde p∞ = 1/γ, de modo que `p_real = p∞ · (1 + 1,4·p_sim)`.
 
 ### Dos detalles prácticos
 
@@ -106,7 +108,7 @@ Cuatro de esos campos merecen comentario aparte:
 
 - **Trazador pasivo**: un escalar advectado por el flujo que se inyecta en los puntos que marques con el ratón, descrito en su propio [apartado](#trazador-pasivo). Es el único campo que añade cálculo, y solo mientras está seleccionado.
 
-- **Presión total**: la pérdida de presión de remanso respecto a la corriente incidente, con el **blanco en cero**. En Navier-Stokes es (p + ½ρ|V|² − p₀∞)/(½ρU∞²), de modo que el blanco marca exactamente la región donde se conserva Bernoulli y el azul la capa límite y la estela, donde deja de valer. En Euler es el cociente de presiones de remanso isentrópicas, así que el azul aparece solo detrás de las ondas de choque. Es la forma más directa de mostrar en qué parte del flujo es lícito aplicar Bernoulli.
+- **Presión total**: la pérdida de presión de remanso respecto a la corriente incidente, con el **blanco en cero**. En Navier-Stokes es (p + ½·ρ·V² − p₀∞) / (½·ρ·U∞²), con V el módulo de la velocidad, de modo que el blanco marca exactamente la región donde se conserva Bernoulli y el azul la capa límite y la estela, donde deja de valer. En Euler es el cociente de presiones de remanso isentrópicas, así que el azul aparece solo detrás de las ondas de choque. Es la forma más directa de mostrar en qué parte del flujo es lícito aplicar Bernoulli.
 
 - **Mach local**: paleta divergente con el **blanco exactamente en M = 1**, lograda con una normalización de dos tramos que mantiene el punto sónico en el centro de la paleta aunque los extremos no sean simétricos. Lo subsónico sale en azules y lo supersónico en naranjas y rojos. Además se traza en negro la **línea sónica**, es decir la isolínea M = 1, de modo que la frontera de la zona supersónica se ve sin ambigüedad. La barra de color lleva una marca en esa posición.
 - **Schlieren numérico**: escala de grises con el fondo en blanco y los gradientes fuertes en negro, como en las fotografías schlieren publicadas. La respuesta es no lineal, para que las ondas débiles se distingan sin que los choques saturen la imagen. Sobre este fondo claro, las líneas de corriente, las partículas y las flechas de succión pasan automáticamente a tonos oscuros.
@@ -116,7 +118,7 @@ La casilla **Escala de color fija** mantiene los límites de la barra constantes
 Las demás casillas activan los elementos superpuestos:
 
 - **Líneas de corriente** y **partículas**, que muestran la topología y el movimiento del flujo. Las partículas hacen visible que el fluido del extradós y el del intradós no llegan a la vez al borde de salida.
-- **Presiones sobre el perfil**: flechas normales a la superficie, de longitud proporcional a |Cp|. Las blancas, hacia fuera, son succión; las rojas, hacia dentro, sobrepresión.
+- **Presiones sobre el perfil**: flechas normales a la superficie, de longitud proporcional al valor absoluto de Cp. Las blancas, hacia fuera, son succión; las rojas, hacia dentro, sobrepresión.
 - **Gráfica Cp(x/c)** en la esquina superior derecha, con el extradós en rojo y el intradós en azul, según la convención aerodinámica de Cp negativo hacia arriba. En modo compresible se añade la línea discontinua de Cp\*, el valor sónico: los puntos por encima tienen flujo local supersónico.
 - **Malla**, para ver el refinamiento real cerca de la pared.
 

@@ -18,7 +18,7 @@ Esta página reúne lo que la herramienta **no** modela, los errores conocidos y
 
 ## 2. Limitaciones numéricas
 
-**Viscosidad numérica.** La convección usa un 10 % de upwind de primer orden como estabilización, lo que introduce una difusión artificial del orden de 0,1·|u|·h/2. Con la malla más gruesa esto es comparable a la viscosidad física mínima que permite el deslizador, de modo que el número de Reynolds efectivo puede ser sensiblemente menor que el indicado. Pesa más en la estela, en las zonas de separación y donde el flujo atraviesa las celdas en oblicuo que en la capa límite, donde flujo y malla están alineados.
+**Viscosidad numérica.** La convección usa un 10 % de upwind de primer orden como estabilización, lo que introduce una difusión artificial del orden de 0,1·u·h/2, con u el módulo de la velocidad y h el tamaño de celda. Con la malla más gruesa esto es comparable a la viscosidad física mínima que permite el deslizador, de modo que el número de Reynolds efectivo puede ser sensiblemente menor que el indicado. Pesa más en la estela, en las zonas de separación y donde el flujo atraviesa las celdas en oblicuo que en la capa límite, donde flujo y malla están alineados.
 
 **Arrastre espurio en Euler subsónico.** Es la manifestación más clara del punto anterior. La paradoja de d'Alembert exige Cd = 0 y la simulación da valores apreciables, que disminuyen al refinar aproximadamente con el cuadrado del tamaño de celda. Los valores concretos están en la [página de validación](03-validacion.md).
 
@@ -44,8 +44,8 @@ Se documentan porque explican diferencias con resultados obtenidos en versiones 
 | Escala de color dependiente de U | los colores apenas cambiaban | escala fija opcional |
 | Contorno exterior a 10 c en Euler | Cl un 18 % bajo a M = 0,8 | ampliado a 40 c |
 | Polar de Euler con 1200 iteraciones | puntos sin converger | 5000 iteraciones |
-| Deslizamiento sin término de curvatura | Cd del cilindro aproximadamente la mitad del teórico | añadido el término κ·u_t |
-| Fuerzas sin esfuerzo normal viscoso | mismo síntoma | añadido 2μ ∂u_n/∂n |
+| Deslizamiento sin término de curvatura | Cd del cilindro aproximadamente la mitad del teórico | añadido el término `κ·u_t` |
+| Fuerzas sin esfuerzo normal viscoso | mismo síntoma | añadido `2μ·∂u_n/∂n` |
 | Punta del proyectil demasiado afilada | divergencia en Navier-Stokes | pequeño redondeo y límite en el deslizador |
 
 Quien haya anotado polares o coeficientes con la condición de deslizamiento antes de la corrección del término de curvatura debe recalcularlos.
