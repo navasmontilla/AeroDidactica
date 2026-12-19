@@ -32,7 +32,7 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles** o las de **Euler com
 |---|---|
 | [1. Modelos matemáticos y numéricos](docs/01-modelo.md) | Ecuaciones, generación de malla, discretización, condiciones de contorno |
 | [2. Guía de uso](docs/02-uso.md) | Controles, visualizaciones, herramientas de análisis y actividades docentes |
-| [3. Casos de validación](docs/03-validacion.md) | Comparación con la bibliografía, convergencia de malla, gráficas |
+| [3. Casos de validación](docs/03-validacion.md) | Comparación con la bibliografía y con solución analítica, orden de convergencia, gráficas |
 | [4. Limitaciones y trabajo futuro](docs/04-limitaciones.md) | Qué no modela, errores conocidos, mejoras pendientes |
 
 ## Instalación
@@ -55,6 +55,8 @@ Resumen de lo contrastado con datos publicados, con el detalle en la [página de
 | Posición del choque transónico | convergencia interna verificada; comparación cualitativa |
 | Euler subsónico (paradoja de d'Alembert) | deficiente: arrastre espurio apreciable |
 | Pared con deslizamiento, Navier-Stokes | razonable tras corregir el término de curvatura |
+| Cilindro, flujo potencial | exacto (Cl y Cd nulos a precisión de máquina; Cp converge a orden 1,00) |
+| Perfiles, flujo potencial | muy bueno (pendiente de sustentación a 0,4–1,5 % de la teoría; α₀ a 0,07°) |
 
 ## Advertencia
 

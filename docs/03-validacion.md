@@ -11,7 +11,7 @@ Las mallas que aparecen son las mismas que ofrece el deslizador de resolución. 
 
 ## Resumen
 
-La columna **fuente** remite a la lista de [referencias](#referencias) del final de la página.
+La columna **fuente** remite a la lista de [referencias](#referencias) del final de la página. Los casos de los tres primeros modelos se contrastan con datos publicados; los de **flujo potencial**, con la solución analítica exacta, lo que además permite medir el orden de convergencia del método y no solo suponerlo: ver la [sección 10](#10-flujo-potencial).
 
 | Caso | Magnitud | Simulación (malla fina) | Referencia | Desviación | Fuente |
 |---|---|---|---|---|---|
@@ -66,6 +66,11 @@ Cada enlace abre el simulador con la configuración exacta del caso, de modo que
 | NACA 0012, Euler subsónico | M = 0,5, α = 2° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.5&al=2&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §6 |
 | Volumen de control | NACA 2412, Re = 1000, α = 8° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1) |
 | Volumen de control, cuerpo romo | Cilindro, Re = 40 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=43.2,29.7,436.8,243.0) | [9](#9-balance-en-volumen-de-control) |
+| Cilindro potencial | Γ = 0, solución exacta | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.cp2.gp) | [10](#10-flujo-potencial) |
+| NACA 0012 potencial | α = 4°, pendiente de sustentación | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=p&mach=0.8&al=4&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gc) | [10](#10-flujo-potencial) |
+| Placa 1 % potencial | α = 4°, el límite de 2π | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=plate&naca=2412&solver=p&mach=0.8&al=4&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=1&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gc) | [10](#10-flujo-potencial) |
+| NACA 2412 potencial | α = −2°, sustentación nula | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=p&mach=0.8&al=-2&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gc) | [10](#10-flujo-potencial) |
+| d'Alembert | NACA 0012, α = 6°, arrastre nulo | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=p&mach=0.8&al=6&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gp) | [10](#10-flujo-potencial) |
 
 Los enlaces apuntan a la versión publicada en GitHub Pages y funcionan igual sobre una copia local del archivo, sustituyendo la parte anterior al `#`. Dentro del visor de artefactos de Claude la dirección no conserva estos parámetros.
 
@@ -419,6 +424,8 @@ El solver potencial se contrasta con soluciones analíticas, que es lo que disti
 
 ### Cilindro sin circulación: la solución clásica
 
+Reproducir: [cilindro potencial, campo de presión y Cp(x/c)](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.cp2.gp)
+
 Cilindro con Γ = 0, cuya solución exacta es `psi = U y (1 - a^2/r^2)`, con `Cp = 1 - 4 sin^2(theta)` sobre la superficie y fuerza nula.
 
 | Malla | ‖Cp − Cp_exacto‖₁ | ‖·‖₂ | ‖·‖∞ | \|Cl\| | \|Cd\| |
@@ -450,6 +457,8 @@ Conviene subrayar lo que este análisis **no** dice. El orden uno afecta al Cp s
 
 ### Pendiente de sustentación frente al espesor
 
+Reproducir: [NACA 0012 a 4°, con la circulación medida](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=p&mach=0.8&al=4&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gc)
+
 Para un perfil de espesor finito, la teoría da `dCl/dalpha = 2 pi (1 + 0,77 t/c)`, que recupera el 2π de la teoría de perfil delgado cuando el espesor tiende a cero. Barrido de la familia NACA 00xx a α = 4°, malla 128 × 46:
 
 | Perfil | dCl/dα medido | 2π(1 + 0,77 t/c) | Desviación |
@@ -460,9 +469,11 @@ Para un perfil de espesor finito, la teoría da `dCl/dalpha = 2 pi (1 + 0,77 t/c
 | NACA 0018 | 7,234 | 7,154 | +1,12 % |
 | NACA 0024 | 7,558 | 7,444 | +1,53 % |
 
-El acuerdo es excelente y la desviación crece con el espesor, como corresponde a una fórmula que es ella misma una aproximación de perfil delgado. Con la placa plana al 1 % de espesor, que es el caso más próximo al límite teórico, se obtiene **6,394 frente a 2π = 6,283**, un +1,8 %.
+El acuerdo es excelente y la desviación crece con el espesor, como corresponde a una fórmula que es ella misma una aproximación de perfil delgado. Con la placa plana al 1 % de espesor, que es el caso más próximo al límite teórico, se obtiene **6,394 frente a 2π = 6,283**, un +1,8 % ([abrir ese caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=plate&naca=2412&solver=p&mach=0.8&al=4&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=1&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gc)).
 
 ### Ángulo de sustentación nula
+
+Reproducir: [NACA 2412 a −2°](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=p&mach=0.8&al=-2&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gc)
 
 NACA 2412, cuya curvatura del 2 % en x/c = 0,4 da un ángulo de sustentación nula teórico de −2,08°:
 
@@ -476,6 +487,8 @@ NACA 2412, cuya curvatura del 2 % en x/c = 0,4 da un ángulo de sustentación nu
 Interpolando entre los dos primeros, **α₀ = −2,15°**, a 0,07° del valor teórico. La relación es rigurosamente lineal: los incrementos de Cl entre ángulos consecutivos son 0,1208, 0,1209 y 0,1208.
 
 ### Paradoja de d'Alembert
+
+Reproducir: [NACA 0012 a 6°, campo de presión](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=p&mach=0.8&al=6&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gp)
 
 NACA 0012 a α = 6°, barriendo las cinco mallas:
 
