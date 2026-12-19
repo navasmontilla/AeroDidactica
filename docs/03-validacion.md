@@ -33,6 +33,11 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | NACA 0012 Euler, M = 0,5, α = 2° | Cl | 0,274 | 0,2865 | −4,3 % | [5] |
 | NACA 0012 Euler, M = 0,5, α = 2° | Cd | 0,0031 | 0 | arrastre espurio | [5] |
 | Puntos críticos, cilindro Re = 40 | ángulo de separación | 53,8° | 53,4 – 54,1° | dentro del rango | [13], [14] |
+| Volumen de control, NACA 2412 Re = 1000 | Cl del balance | 0,3811 | 0,3807 (pared) | +0,1 % | autoconsistencia |
+| Volumen de control, NACA 2412 Re = 1000 | Cl de Kutta-Joukowski | 0,377 | 0,381 (pared) | −1,3 % | autoconsistencia |
+| Volumen de control, NACA 2412 Re = 1000 | Cd del balance | 0,167 | 0,149 (pared) | +11,9 % | autoconsistencia |
+| Volumen de control, cilindro Re = 40 | Cd del balance | 1,581 | 1,552 (pared) | +1,8 % | autoconsistencia |
+| Volumen de control, NACA 2412 Re = 1000 | conservación de masa | −2,8·10⁻⁴ | 0 | 0,03 % del caudal | autoconsistencia |
 | Puntos críticos, cilindro Re = 40 | centro del vórtice a/D | 0,74 | 0,70 – 0,75 | dentro del rango | [13], [14] |
 | Puntos críticos, cilindro Re = 20 | ángulo de separación | 44,1° | 43,7 – 44,9° | dentro del rango | [15] |
 
@@ -54,6 +59,8 @@ Cada enlace abre el simulador con la configuración exacta del caso, de modo que
 | Cilindro, Euler | M = 3 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=3&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §5 |
 | NACA 0012, Euler transónico | M = 0,8, α = 1,25° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.8&al=1.25&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §6 y §7 |
 | NACA 0012, Euler subsónico | M = 0,5, α = 2° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.5&al=2&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §6 |
+| Volumen de control | NACA 2412, Re = 1000, α = 8° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=85.9,59.3,345.2,215.8) |
+| Volumen de control, cuerpo romo | Cilindro, Re = 40 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=43.2,29.7,436.8,243.0) | [9](#9-balance-en-volumen-de-control) |
 
 Los enlaces apuntan a la versión publicada en GitHub Pages y funcionan igual sobre una copia local del archivo, sustituyendo la parte anterior al `#`. Dentro del visor de artefactos de Claude la dirección no conserva estos parámetros.
 
@@ -330,7 +337,76 @@ El resultado más sólido no es numérico sino cualitativo: **la topología dete
 
 ---
 
-## 9. Calidad de la malla
+## 9. Balance en volumen de control
+
+El análisis integral se contrasta consigo mismo: la fuerza sobre el cuerpo se obtiene por dos caminos independientes, integrando sobre la pared y aplicando la ecuación integral de cantidad de movimiento sobre un contorno que encierra el cuerpo. Caso base NACA 2412, Re = 1000, α = 8°.
+
+### Dependencia del tamaño del volumen
+
+Malla 128 × 46, rectángulos concéntricos con el perfil:
+
+| Volumen (cuerdas) | Cl balance | Cl pared | Desv. | Cd balance | Cd pared | Desv. |
+|---|---|---|---|---|---|---|
+| 1,07 × 0,66 | 0,207 | 0,381 | −45,7 % | 0,106 | 0,149 | −29,1 % |
+| 1,40 × 0,79 | 0,366 | 0,381 | −3,9 % | 0,146 | 0,149 | −2,1 % |
+| 1,85 × 1,07 | 0,3805 | 0,3806 | 0,0 % | 0,169 | 0,149 | +13,1 % |
+| 2,32 × 1,32 | 0,3811 | 0,3807 | +0,1 % | 0,167 | 0,149 | +11,9 % |
+| 2,63 × 1,47 | 0,3812 | 0,3806 | +0,2 % | 0,166 | 0,149 | +11,3 % |
+
+La sustentación converge a partir de 1,85 cuerdas de anchura y se mantiene dentro del 0,2 % para cualquier volumen mayor. Con el rectángulo muy ajustado al perfil los lados atraviesan la región de gradientes fuertes y el balance se degrada hasta el 46 %: es el peor error de toda la validación, y conviene mostrarlo como tal.
+
+El arrastre se estabiliza en torno a 0,167, con una diferencia sistemática del 11 % respecto al valor de pared. No es ruido: es cancelación. El arrastre resulta de restar la fuerza de presión al flujo de cantidad de movimiento, dos términos de magnitud comparable, de manera que un error relativo del 1 % en cada uno deja un 10 % en la diferencia. La sustentación no sufre ese problema porque sus dos aportaciones se suman.
+
+### Convergencia de malla
+
+Volumen de 2,32 × 1,32 cuerdas:
+
+| Malla | Cl balance | Cl pared | Cd balance | Cd pared | Desv. Cd |
+|---|---|---|---|---|---|
+| 128 × 46 | 0,3811 | 0,3807 | 0,167 | 0,149 | +11,9 % |
+| 192 × 62 | 0,3714 | 0,3713 | 0,156 | 0,147 | +6,0 % |
+
+Al refinar, la diferencia en el arrastre cae a la mitad, lo que confirma que se trata de error de discretización y no de un defecto del planteamiento.
+
+### Reparto de la sustentación según la forma del volumen
+
+El balance en el eje vertical separa la sustentación en flujo de cantidad de movimiento, es decir el aire desviado hacia abajo, y fuerza de presión sobre las fronteras:
+
+| Volumen (cuerdas) | Deflexión | Presión | Cl total | Cl pared |
+|---|---|---|---|---|
+| 2,32 × 1,32 | 0,146 (38 %) | 0,235 (62 %) | 0,381 | 0,381 |
+| 2,63 × 0,63 | 0,059 (16 %) | 0,322 (84 %) | 0,381 | 0,381 |
+
+El total es el mismo y el reparto no. Las dos lecturas habituales de la sustentación, desviar aire hacia abajo o acumular una diferencia de presión, son la misma física contabilizada sobre fronteras distintas.
+
+### Otras comprobaciones
+
+Conservación de masa sobre el contorno: `Σṁ` = −2,8·10⁻⁴ frente a un caudal de 0,84, esto es, un 0,03 %.
+
+Kutta-Joukowski a partir de la circulación sobre el mismo contorno: Cl = 0,377 frente a 0,381 de pared, un −1,3 %. Es un tercer camino independiente de los otros dos.
+
+El balance de energía mecánica da una disipación interior de 0,0650 frente a `D·U∞` = 0,0747, coherente con el error del balance de cantidad de movimiento en ese mismo volumen.
+
+### Cuerpo romo frente a cuerpo fuselado
+
+Cilindro a Re = 40 con un volumen de 2,30 × 1,24 cuerdas, flujo estacionario:
+
+| Magnitud | Volumen de control | Integración en pared | Diferencia |
+|---|---|---|---|
+| Cd | 1,581 | 1,552 | +1,8 % |
+| Cl | 0,002 | 0,000 | ambos nulos por simetría |
+| Cierre de masa `Σṁ` | −1,2·10⁻⁴ | 0 | 0,01 % del caudal |
+| Término transitorio | −3,2·10⁻⁴ | 0 | nulo, como corresponde a flujo estacionario |
+
+El contraste con el perfil es la mejor prueba de que la discrepancia del arrastre es cancelación y no un defecto del planteamiento: mismo código y mismo método, pero con un arrastre diez veces mayor el error pasa del 12 % al 1,8 %. En el cilindro la contribución viscosa en las fronteras tampoco es despreciable, 0,015 frente a 0,279 de presión, porque la estela es ancha y el volumen la corta de lleno.
+
+**Volumen sin el cuerpo dentro.** Con el rectángulo en una zona limpia del flujo, el balance da Cl = −0,0002 y Cd = 0,009, frente a los 0,381 y 0,149 del cuerpo: sin cuerpo encerrado no hay fuerza, como debe ser, y lo que queda mide el error numérico de las integrales.
+
+**Modelo de Euler.** NACA 0012 a M∞ = 0,8 y α = 1,25°, con un volumen de 1,85 × 1,04 cuerdas: Cl del balance 0,324 frente a 0,327 en la pared (−0,8 %); los esfuerzos viscosos salen exactamente nulos, como corresponde a un modelo no viscoso; el cierre de masa queda en el 1,1 % del caudal, peor que en incompresible porque la densidad es variable y añade su propio error de interpolación. La pérdida de energía mecánica dentro del volumen no es nula (0,0037): es la generación de entropía de las ondas de choque.
+
+**Reproducir este caso:** [abrir el balance con el rectángulo ya definido](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=85.9,59.3,345.2,215.8)
+
+## 10. Calidad de la malla
 
 El generador se ha comprobado sistemáticamente en busca de celdas invertidas o de área negativa, para todas las resoluciones disponibles, ambos solvers y las cuatro geometrías, incluidos los perfiles 0012, 2412, 4412, 6409 y 0024, placas del 1 % al 10 % de espesor, cilindros de D entre 0,2 y 0,6 y proyectiles en todo el rango de los deslizadores.
 
@@ -340,7 +416,7 @@ Adicionalmente se ejecutaron simulaciones cortas de estabilidad sobre todas las 
 
 ---
 
-## 10. Reproducibilidad
+## 11. Reproducibilidad
 
 Los resultados se obtuvieron con el motor de cálculo extraído de la página y ejecutado en Node.js, promediando el último 30 % de cada ventana temporal en los casos incompresibles y las últimas iteraciones en los compresibles. Los tiempos de integración fueron de 45 a 150 tiempos convectivos en Navier-Stokes y entre 4 000 y 21 000 iteraciones en Euler, suficientes para que los coeficientes se estabilizaran salvo donde se indica expresamente lo contrario.
 
