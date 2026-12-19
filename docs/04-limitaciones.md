@@ -9,6 +9,18 @@ Esta página reúne lo que la herramienta **no** modela, los errores conocidos y
 
 ## 1. Limitaciones del modelo físico
 
+### Flujo potencial
+
+Es el modelo más restrictivo de los tres y conviene que el alumnado sepa exactamente qué le falta:
+
+- **No hay arrastre.** Ni de fricción ni de forma. El Cd que aparece en pantalla es error de discretización y tiende a cero al refinar la malla.
+- **No hay capa límite ni separación**, y por tanto **no hay pérdida**: la polar es una recta sin límite. Las casillas de capa límite y de coeficiente de fricción se desactivan en este modo.
+- **No hay estela ni desprendimiento de vórtices.** El flujo es simétrico detrás de un cuerpo romo.
+- **No hay compresibilidad.** Para un caso subsónico puede corregirse a mano con el factor de Prandtl-Glauert; el simulador no lo aplica.
+- **La circulación no la decide el flujo**, la impone la condición de Kutta. En las geometrías sin borde de fuga —cilindro y proyectil— se impone Γ = 0, de modo que no sustentan a ningún ángulo.
+- **El borde de ataque de la placa plana a ángulo no nulo es singular**: el Cp tiene allí un pico que no converge al refinar, porque la solución exacta tiene velocidad infinita en una arista. No es un fallo del cálculo.
+
+
 **Flujo bidimensional.** Todo el cálculo es 2D. Los perfiles se comportan como si tuvieran envergadura infinita, sin efectos de punta ni resistencia inducida. En el cilindro, las inestabilidades tridimensionales que aparecen en la realidad por encima de Re ≈ 190 no pueden reproducirse, de modo que los resultados a Reynolds mayores se desvían progresivamente de los experimentales.
 
 **Sin modelo de turbulencia.** El solver incompresible resuelve flujo laminar. No hay transición ni turbulencia modelada, de modo que no puede reproducirse una capa límite turbulenta ni, por tanto, el comportamiento de un perfil a los Reynolds de vuelo (10⁶ y superiores). La consecuencia más visible es que la pendiente de la curva Cl-α queda muy por debajo del valor 2π de la teoría de perfiles delgados: a Re del orden de 10³ eso es física correcta, no un error, pero conviene explicarlo.

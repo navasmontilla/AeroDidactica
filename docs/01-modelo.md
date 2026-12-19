@@ -184,7 +184,61 @@ Runge-Kutta de dos etapas con **paso de tiempo local**, calculado celda a celda 
 
 **Contorno exterior**: tratamiento característico basado en los invariantes de Riemann. En caras supersónicas se impone el estado aguas arriba o se extrapola el interior según el signo de la velocidad normal; en caras subsónicas se combinan los invariantes entrante y saliente y se reconstruye el estado de contorno conservando la entropía del lado correspondiente.
 
-## 4. Diagnósticos derivados
+## 4. Solver potencial
+
+El tercer modelo prescinde a la vez de la viscosidad y de la compresibilidad: flujo **irrotacional** e incompresible, que es la aproximación clásica con la que empieza cualquier curso de aerodinámica.
+
+### Formulación: función de corriente
+
+Se resuelve la función de corriente ψ en lugar del potencial de velocidades φ. La razón es topológica: el exterior de un perfil es un dominio doblemente conexo y φ es **multivaluado** en él, porque salta el valor de la circulación cada vez que se rodea el cuerpo; usarlo obliga a introducir un corte de rama. ψ es monovaluada y evita ese problema.
+
+```
+nabla^2 psi = 0
+psi = cte            en el cuerpo   (la constante la fija la condicion de Kutta)
+psi = U (y cos a - x sin a) - Gamma/(2 pi) ln r     en el contorno exterior
+u =  d psi / dy        v = - d psi / dx
+```
+
+El operador discreto es **el mismo laplaciano** que usa la proyección de presión del solver incompresible —los coeficientes de dos puntos de cada cara, con la corrección no ortogonal aplicada de forma diferida— pero con Dirichlet en la pared y en el contorno exterior en lugar de Neumann. Se resuelve con el mismo gradiente conjugado precondicionado por líneas radiales, con tolerancia mucho más fina (10⁻¹⁶ en el residuo relativo) porque el resultado se compara con soluciones exactas.
+
+### Circulación y condición de Kutta
+
+El problema es lineal, de modo que la circulación no se itera: se superponen dos soluciones.
+
+```
+psi_1 :  psi = 0 en el cuerpo, campo lejano completo
+psi_2 :  psi = 1 en el cuerpo, campo lejano nulo     (modo de circulacion)
+psi   =  psi_1 + lambda psi_2
+```
+
+El valor de λ sale de una condición algebraica:
+
+- **Perfil NACA y placa plana.** Condición de Kutta: la velocidad ha de ser finita en el borde de fuga, lo que equivale a que las velocidades tangenciales a ambos lados sean iguales. En la malla en O el borde de fuga es el nodo `i = 0`, y las dos celdas de pared que lo flanquean son `i = 0` e `i = ni-1`. Imponiendo que sus derivadas normales de ψ se compensen, λ se despeja de una ecuación lineal.
+- **Cilindro y proyectil.** No hay borde de fuga: lo que fija la circulación es la simetría, Γ = 0, y λ se despeja de la misma forma a partir de la circulación de cada modo.
+
+La circulación se obtiene integrando la derivada normal de ψ sobre la pared, `Gamma = -contorno de (d psi / dn) ds`.
+
+### Campo lejano
+
+Imponer en el contorno exterior solo la corriente uniforme introduce error, porque el campo de un vórtice decae como 1/r y su función de corriente crece como ln r: a diez cuerdas todavía pesa. Por eso al contorno se le impone corriente uniforme **más vórtice**, con la circulación de la propia solución. Como esa circulación no se conoce de antemano, el par (solución, campo lejano) se itera: converge en dos o tres pasadas, y el modo ψ₂ no hace falta recalcularlo porque no depende del campo lejano.
+
+Con esa corrección el dominio no necesita ser mayor que el de Navier-Stokes: llevarlo de 10 a 25 cuerdas cambia el Cl en un 0,06 % y en cambio empeora el muestreo cerca del cuerpo, porque reparte las mismas celdas sobre más espacio. Se mantiene por tanto en **10 cuerdas**, con lo que los tres modelos comparten exactamente la misma malla y la comparación entre ellos no arrastra ninguna diferencia de discretización.
+
+### Presión y velocidad en la pared
+
+La presión es algebraica, de Bernoulli, sin resolver nada:
+
+```
+p = 1/2 ( U^2 - |V|^2 )
+```
+
+La velocidad en el interior se obtiene del gradiente de ψ por Green-Gauss. En la **primera capa de celdas**, sin embargo, ese gradiente pierde precisión porque la capa es muy delgada y la celda tiene una relación de aspecto grande; allí se usa en su lugar la derivada normal de ψ a la pared, `(psi_c - psi_pared) / d_n`, que es justo la velocidad tangencial y resulta mucho más exacta.
+
+### Lo que esto implica
+
+No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso completo tarda entre 0,1 y 2,3 segundos según la malla, y la polar entera, trece ángulos, unos ocho segundos, frente a los varios minutos del solver viscoso. El mismo enlace devuelve siempre exactamente el mismo campo, cosa que no ocurre en los otros dos modelos, donde lo que se ve depende de cuánto se haya dejado converger.
+
+## 5. Diagnósticos derivados
 
 - **Coeficiente de presión**: Cp = p / (½ρU∞²); en el solver compresible se usa la presión relativa al valor aguas arriba.
 - **Vorticidad**: ω = ∂v/∂x − ∂u/∂y, reconstruida con el mismo operador de gradiente de volúmenes finitos.
@@ -201,16 +255,18 @@ Runge-Kutta de dos etapas con **paso de tiempo local**, calculado celda a celda 
   con φ = 1 impuesto en las celdas que el usuario marca como focos de emisión, φ = 0 en el contorno de entrada y extrapolación en el de salida. Se discretiza con volúmenes finitos sobre los mismos flujos de cara que usa el solver, reconstrucción **MUSCL de segundo orden con limitador de van Albada** y avance explícito con subpasos ajustados al número de Courant local, acotando φ al intervalo [0, 1] en cada subpaso. No lleva difusividad física: toda la dispersión que se observa es numérica, lo que lo convierte en un indicador visual de la calidad de la malla. Esta ecuación solo se integra mientras el campo está seleccionado en pantalla; en cuanto se elige otro, φ se pone a cero y deja de calcularse.
 - **Polar**: barrido automático de ángulo de ataque entre −4° y 20°, con un número fijo de pasos por punto y promediado de la última parte de la ventana. Como referencia se superpone la teoría de perfiles delgados, Cl = 2π(α − α₀), con la corrección de Prandtl-Glauert en régimen compresible subsónico.
 
-## 5. Resumen de hipótesis
+## 6. Resumen de hipótesis
 
-| | Incompresible | Compresible |
-|---|---|---|
-| Ecuaciones | Navier-Stokes | Euler |
-| Dimensión | 2D | 2D |
-| Turbulencia | ninguna (laminar) | no aplica |
-| Viscosidad | física + numérica | solo numérica |
-| Orden espacial | 2 (nominal) | 2 (nominal) |
-| Orden temporal | 2 (BDF2) | 1 en tiempo físico (paso local) |
-| Contorno exterior | 10 c | 40 c |
+| | Incompresible | Compresible | Potencial |
+|---|---|---|---|
+| Ecuaciones | Navier-Stokes | Euler | Laplace (ψ) |
+| Dimensión | 2D | 2D | 2D |
+| Turbulencia | ninguna (laminar) | no aplica | no aplica |
+| Viscosidad | física + numérica | solo numérica | ninguna |
+| Rotacionalidad | sí | sí (tras los choques) | nula por hipótesis |
+| Orden espacial | 2 (nominal) | 2 (nominal) | 2 (nominal) |
+| Orden temporal | 2 (BDF2) | 1 en tiempo físico (paso local) | no hay tiempo |
+| Circulación | resultado del flujo | resultado del flujo | impuesta por Kutta |
+| Contorno exterior | 10 c | 40 c | 10 c |
 
 [← Índice](../README.md) · [Siguiente: guía de uso →](02-uso.md)

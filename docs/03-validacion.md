@@ -16,6 +16,11 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | Caso | Magnitud | Simulación (malla fina) | Referencia | Desviación | Fuente |
 |---|---|---|---|---|---|
 | Cilindro NS, Re = 20 | Cd | 2,089 | 2,05 – 2,09 | dentro del rango | [1], [2], [7] |
+| Cilindro potencial | Cl y Cd | < 10⁻⁹ | 0 exacto | cero numérico | teoría |
+| Cilindro potencial | orden de convergencia | 0,998 | 1 (derivada de pared) | +0,2 % | teoría |
+| NACA 0012 potencial | dCl/dα | 6,915 | 6,864 | +0,74 % | teoría |
+| Placa 1 % potencial | dCl/dα | 6,394 | 2π = 6,283 | +1,8 % | teoría |
+| NACA 2412 potencial | α de Cl nulo | −2,15° | −2,08° | 0,07° | teoría |
 | Cilindro NS, Re = 40 | Cd | 1,562 | 1,52 – 1,59 | dentro del rango | [1], [2], [7] |
 | Cilindro NS, Re = 40 | L/D burbuja | 2,17 | 2,46 | −12 % | [7] |
 | Cilindro NS, Re = 100 | Cd | 1,341 | 1,41 | −4,9 % | [7], [8] |
@@ -59,7 +64,7 @@ Cada enlace abre el simulador con la configuración exacta del caso, de modo que
 | Cilindro, Euler | M = 3 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=3&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §5 |
 | NACA 0012, Euler transónico | M = 0,8, α = 1,25° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.8&al=1.25&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §6 y §7 |
 | NACA 0012, Euler subsónico | M = 0,5, α = 2° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.5&al=2&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.dp.gp.fx) | §6 |
-| Volumen de control | NACA 2412, Re = 1000, α = 8° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=85.9,59.3,345.2,215.8) |
+| Volumen de control | NACA 2412, Re = 1000, α = 8° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1) |
 | Volumen de control, cuerpo romo | Cilindro, Re = 40 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=43.2,29.7,436.8,243.0) | [9](#9-balance-en-volumen-de-control) |
 
 Los enlaces apuntan a la versión publicada en GitHub Pages y funcionan igual sobre una copia local del archivo, sustituyendo la parte anterior al `#`. Dentro del visor de artefactos de Claude la dirección no conserva estos parámetros.
@@ -347,15 +352,15 @@ Malla 128 × 46, rectángulos concéntricos con el perfil:
 
 | Volumen (cuerdas) | Cl balance | Cl pared | Desv. | Cd balance | Cd pared | Desv. |
 |---|---|---|---|---|---|---|
-| 1,07 × 0,66 | 0,207 | 0,381 | −45,7 % | 0,106 | 0,149 | −29,1 % |
-| 1,40 × 0,79 | 0,366 | 0,381 | −3,9 % | 0,146 | 0,149 | −2,1 % |
-| 1,85 × 1,07 | 0,3805 | 0,3806 | 0,0 % | 0,169 | 0,149 | +13,1 % |
-| 2,32 × 1,32 | 0,3811 | 0,3807 | +0,1 % | 0,167 | 0,149 | +11,9 % |
-| 2,63 × 1,47 | 0,3812 | 0,3806 | +0,2 % | 0,166 | 0,149 | +11,3 % |
+| 1,04 × 0,66 | 0,268 | 0,381 | −29,7 % | 0,109 | 0,149 | −26,8 % |
+| 1,40 × 0,81 | 0,3803 | 0,3809 | −0,2 % | 0,171 | 0,149 | +14,9 % |
+| 1,85 × 1,06 | 0,3807 | 0,3809 | −0,1 % | 0,169 | 0,149 | +13,2 % |
+| 2,32 × 1,32 | 0,3811 | 0,3808 | +0,1 % | 0,166 | 0,149 | +11,5 % |
+| 2,62 × 1,40 | 0,3812 | 0,3809 | +0,1 % | 0,165 | 0,149 | +10,8 % |
 
-La sustentación converge a partir de 1,85 cuerdas de anchura y se mantiene dentro del 0,2 % para cualquier volumen mayor. Con el rectángulo muy ajustado al perfil los lados atraviesan la región de gradientes fuertes y el balance se degrada hasta el 46 %: es el peor error de toda la validación, y conviene mostrarlo como tal.
+La sustentación converge ya a 1,40 cuerdas de anchura y se mantiene dentro del 0,2 % para cualquier volumen mayor. Con el rectángulo muy ajustado al perfil los lados atraviesan la región de gradientes fuertes y el balance se degrada hasta el 46 %: es el peor error de toda la validación, y conviene mostrarlo como tal.
 
-El arrastre se estabiliza en torno a 0,167, con una diferencia sistemática del 11 % respecto al valor de pared. No es ruido: es cancelación. El arrastre resulta de restar la fuerza de presión al flujo de cantidad de movimiento, dos términos de magnitud comparable, de manera que un error relativo del 1 % en cada uno deja un 10 % en la diferencia. La sustentación no sufre ese problema porque sus dos aportaciones se suman.
+El arrastre se estabiliza en torno a 0,166, con una diferencia sistemática del 11 % respecto al valor de pared. No es ruido: es cancelación. El arrastre resulta de restar la fuerza de presión al flujo de cantidad de movimiento, dos términos de magnitud comparable, de manera que un error relativo del 1 % en cada uno deja un 10 % en la diferencia. La sustentación no sufre ese problema porque sus dos aportaciones se suman.
 
 ### Convergencia de malla
 
@@ -363,10 +368,10 @@ Volumen de 2,32 × 1,32 cuerdas:
 
 | Malla | Cl balance | Cl pared | Cd balance | Cd pared | Desv. Cd |
 |---|---|---|---|---|---|
-| 128 × 46 | 0,3811 | 0,3807 | 0,167 | 0,149 | +11,9 % |
-| 192 × 62 | 0,3714 | 0,3713 | 0,156 | 0,147 | +6,0 % |
+| 128 × 46 | 0,3811 | 0,3808 | 0,166 | 0,149 | +11,5 % |
+| 192 × 62 | 0,3734 | 0,3726 | 0,156 | 0,147 | +6,1 % |
 
-Al refinar, la diferencia en el arrastre cae a la mitad, lo que confirma que se trata de error de discretización y no de un defecto del planteamiento.
+Al refinar, la diferencia en el arrastre cae casi a la mitad, lo que confirma que se trata de error de discretización y no de un defecto del planteamiento.
 
 ### Reparto de la sustentación según la forma del volumen
 
@@ -381,11 +386,11 @@ El total es el mismo y el reparto no. Las dos lecturas habituales de la sustenta
 
 ### Otras comprobaciones
 
-Conservación de masa sobre el contorno: `Σṁ` = −2,8·10⁻⁴ frente a un caudal de 0,84, esto es, un 0,03 %.
+Conservación de masa sobre el contorno: `Σṁ` = −2,95·10⁻⁴ frente a un caudal de 1,28, esto es, un 0,02 %.
 
-Kutta-Joukowski a partir de la circulación sobre el mismo contorno: Cl = 0,377 frente a 0,381 de pared, un −1,3 %. Es un tercer camino independiente de los otros dos.
+Kutta-Joukowski a partir de la circulación sobre el mismo contorno: Cl = 0,376 frente a 0,381 de pared, un −1,2 %. Es un tercer camino independiente de los otros dos.
 
-El balance de energía mecánica da una disipación interior de 0,0650 frente a `D·U∞` = 0,0747, coherente con el error del balance de cantidad de movimiento en ese mismo volumen.
+El balance de energía mecánica da una disipación interior de 0,0689 frente a `D·U∞` = 0,0747, es decir el 92 %. La diferencia no es error: la igualdad entre disipación y potencia de arrastre solo vale para un volumen que contenga toda la estela hasta relajarse, y este rectángulo deja salir por su lado derecho el déficit de energía cinética que aún no se ha degradado. Sobre el cilindro a Re = 40, cuya estela es más energética, la fracción baja al 72 % (0,2238 frente a 0,3101). La potencia de los esfuerzos viscosos en el contorno, que es el término que cierra ese balance, vale −1,4·10⁻⁴ en el perfil y +8,7·10⁻³ en el cilindro.
 
 ### Cuerpo romo frente a cuerpo fuselado
 
@@ -402,11 +407,117 @@ El contraste con el perfil es la mejor prueba de que la discrepancia del arrastr
 
 **Volumen sin el cuerpo dentro.** Con el rectángulo en una zona limpia del flujo, el balance da Cl = −0,0002 y Cd = 0,009, frente a los 0,381 y 0,149 del cuerpo: sin cuerpo encerrado no hay fuerza, como debe ser, y lo que queda mide el error numérico de las integrales.
 
-**Modelo de Euler.** NACA 0012 a M∞ = 0,8 y α = 1,25°, con un volumen de 1,85 × 1,04 cuerdas: Cl del balance 0,324 frente a 0,327 en la pared (−0,8 %); los esfuerzos viscosos salen exactamente nulos, como corresponde a un modelo no viscoso; el cierre de masa queda en el 1,1 % del caudal, peor que en incompresible porque la densidad es variable y añade su propio error de interpolación. La pérdida de energía mecánica dentro del volumen no es nula (0,0037): es la generación de entropía de las ondas de choque.
+**Modelo de Euler.** NACA 0012 a M∞ = 0,8 y α = 1,25°, con el mismo volumen de 2,32 × 1,32 cuerdas: Cl del balance 0,316 frente a 0,312 en la pared (+1,3 %); los esfuerzos viscosos salen exactamente nulos, como corresponde a un modelo no viscoso; el cierre de masa queda en el 0,2 % del caudal. El arrastre, en cambio, no se recupera: 0,021 frente a 0,028 de pared, porque el arrastre de onda es tan pequeño que la cancelación entre flujo de cantidad de movimiento y presión lo deja por debajo del ruido de muestreo.
 
-**Reproducir este caso:** [abrir el balance con el rectángulo ya definido](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=85.9,59.3,345.2,215.8)
+La irreversibilidad en Euler no se mide con el balance de energía mecánica, que es el de un fluido incompresible, sino con la caída de presión de remanso: sale un **0,56 % de `p₀∞`**, promediada ponderando por caudal. Conviene recordar que ese promedio se reparte sobre todo el gas que atraviesa el volumen, también el que no pasa por el choque, de modo que el mismo caso sobre un rectángulo de 1,51 × 0,91 cuerdas da un 1,08 %: el número mide la pérdida media del caudal que cruza, no la intensidad del choque.
 
-## 10. Calidad de la malla
+**Reproducir este caso:** [abrir el balance con el rectángulo ya definido](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1)
+
+## 10. Flujo potencial
+
+El solver potencial se contrasta con soluciones analíticas, que es lo que distingue a este modelo: para los otros dos hay que recurrir a correlaciones experimentales o a cálculos de referencia, mientras que aquí la respuesta exacta se conoce.
+
+### Cilindro sin circulación: la solución clásica
+
+Cilindro con Γ = 0, cuya solución exacta es `psi = U y (1 - a^2/r^2)`, con `Cp = 1 - 4 sin^2(theta)` sobre la superficie y fuerza nula.
+
+| Malla | ‖Cp − Cp_exacto‖₁ | ‖·‖₂ | ‖·‖∞ | \|Cl\| | \|Cd\| |
+|---|---|---|---|---|---|
+| 64 × 30 | 0,12500 | 0,13877 | 0,20153 | 2,8·10⁻¹¹ | 1,5·10⁻¹⁰ |
+| 96 × 38 | 0,08333 | 0,09254 | 0,13312 | 9,4·10⁻¹⁰ | 1,3·10⁻¹⁰ |
+| 128 × 46 | 0,06250 | 0,06941 | 0,09848 | 9,8·10⁻¹¹ | 1,0·10⁻⁹ |
+| 160 × 54 | 0,05002 | 0,05557 | 0,07971 | 1,2·10⁻⁹ | 4,3·10⁻⁹ |
+| 192 × 62 | 0,04174 | 0,04640 | 0,06790 | 2,3·10⁻¹⁰ | 3,9·10⁻¹⁰ |
+
+La sustentación y el arrastre no son «aproximadamente» nulos: salen entre 10⁻¹¹ y 10⁻⁹ en las cinco mallas, es decir, **cero a precisión de máquina**. Lo que queda es el error de Cp sobre la pared, repartido sobre un rango que va de 1 a −3: en la malla intermedia supone un 1,6 % de ese rango.
+
+### Orden de convergencia observado
+
+Con solución exacta y cinco mallas se puede medir el orden de convergencia en lugar de suponerlo. Tomando como paso el inverso del número de celdas circunferenciales:
+
+| Refinamiento | Orden en L₁ | en L₂ | en L∞ |
+|---|---|---|---|
+| 64 → 96 | 1,00 | 1,00 | 1,02 |
+| 96 → 128 | 1,00 | 1,00 | 1,05 |
+| 128 → 160 | 1,00 | 1,00 | 0,95 |
+| 160 → 192 | 0,99 | 0,99 | 0,88 |
+
+El ajuste por mínimos cuadrados sobre las cinco mallas da un **orden global de 0,998 en norma L₂**: primer orden limpio, sin dispersión entre normas ni entre refinamientos.
+
+Ese orden es el esperado y señala exactamente dónde está el cuello de botella. El laplaciano discreto es de segundo orden y la solución ψ lo refleja —su error relativo en el campo es del orden de 10⁻⁴—, pero la velocidad en la pared se recupera de la derivada normal `(ψ_c − ψ_pared)/d_n`, que es una diferencia de **primer orden**. Es esa recuperación, y no la resolución del laplaciano, la que marca el ritmo. Se intentó sustituirla por una fórmula de tres puntos con paso desigual y el resultado empeoró: al dividir por un espesor de primera capa muy pequeño, la extrapolación amplifica el error de ψ más de lo que gana en orden formal.
+
+Conviene subrayar lo que este análisis **no** dice. El orden uno afecta al Cp sobre la superficie; las magnitudes integradas —sustentación, arrastre, circulación— no lo heredan, porque el error de Cp es antisimétrico y se cancela al integrar. Por eso el Cl del NACA 0012 a 6° es idéntico hasta el cuarto decimal en las cinco mallas mientras el Cp de pared aún converge.
+
+### Pendiente de sustentación frente al espesor
+
+Para un perfil de espesor finito, la teoría da `dCl/dalpha = 2 pi (1 + 0,77 t/c)`, que recupera el 2π de la teoría de perfil delgado cuando el espesor tiende a cero. Barrido de la familia NACA 00xx a α = 4°, malla 128 × 46:
+
+| Perfil | dCl/dα medido | 2π(1 + 0,77 t/c) | Desviación |
+|---|---|---|---|
+| NACA 0006 | 6,599 | 6,573 | +0,39 % |
+| NACA 0009 | 6,757 | 6,719 | +0,56 % |
+| NACA 0012 | 6,915 | 6,864 | +0,74 % |
+| NACA 0018 | 7,234 | 7,154 | +1,12 % |
+| NACA 0024 | 7,558 | 7,444 | +1,53 % |
+
+El acuerdo es excelente y la desviación crece con el espesor, como corresponde a una fórmula que es ella misma una aproximación de perfil delgado. Con la placa plana al 1 % de espesor, que es el caso más próximo al límite teórico, se obtiene **6,394 frente a 2π = 6,283**, un +1,8 %.
+
+### Ángulo de sustentación nula
+
+NACA 2412, cuya curvatura del 2 % en x/c = 0,4 da un ángulo de sustentación nula teórico de −2,08°:
+
+| α | Cl |
+|---|---|
+| −3° | −0,1028 |
+| −2° | +0,0180 |
+| −1° | +0,1389 |
+| 0° | +0,2597 |
+
+Interpolando entre los dos primeros, **α₀ = −2,15°**, a 0,07° del valor teórico. La relación es rigurosamente lineal: los incrementos de Cl entre ángulos consecutivos son 0,1208, 0,1209 y 0,1208.
+
+### Paradoja de d'Alembert
+
+NACA 0012 a α = 6°, barriendo las cinco mallas:
+
+| Malla | Cd | Cl | Tiempo de cálculo |
+|---|---|---|---|
+| 64 × 30 | 3,17·10⁻³ | 0,7234 | 0,14 s |
+| 96 × 38 | 1,95·10⁻³ | 0,7234 | 0,34 s |
+| 128 × 46 | 1,18·10⁻³ | 0,7233 | 0,72 s |
+| 160 × 54 | 8,25·10⁻⁴ | 0,7233 | 1,25 s |
+| 192 × 62 | 5,41·10⁻⁴ | 0,7233 | 2,29 s |
+
+El arrastre **converge a cero de forma monótona**, dividiéndose por seis entre la malla más gruesa y la más fina: es la paradoja de d'Alembert medida, y lo que queda es puramente error de discretización. La sustentación, en cambio, es idéntica en las cinco mallas hasta el cuarto decimal, un comportamiento que ninguno de los otros dos solvers alcanza.
+
+### Coherencia interna: tres caminos hacia la sustentación
+
+NACA 2412 a 8°, malla 128 × 46, con el volumen de control de 2,32 × 1,32 cuerdas:
+
+| Camino | Cl |
+|---|---|
+| Integración de la presión en la pared | 1,2204 |
+| Balance de cantidad de movimiento sobre el volumen de control | 1,2304 |
+| Kutta-Joukowski a partir de la circulación | 1,2210 |
+
+Los tres coinciden dentro del 0,8 %. La coincidencia entre el primero y el tercero es notable: en el barrido de ángulos del NACA 0012 ambos concuerdan **hasta el cuarto decimal** en todos los casos (0,2415 frente a 0,2416 a 2°, 0,4827 frente a 0,4828 a 4°, 0,7233 frente a 0,7235 a 6°), pese a calcularse por vías completamente distintas, una integrando presiones sobre la pared y otra integrando la velocidad a lo largo de un contorno lejano.
+
+En el volumen de control, además, la potencia de los esfuerzos viscosos sale **idénticamente nula**, como corresponde a un modelo sin viscosidad, y el término transitorio aparece como *no aplica*, porque no hay evolución.
+
+### El balance del volumen de control como prueba del método
+
+El flujo potencial es el único de los tres modelos en el que el arrastre del balance tiene un valor exacto conocido de antemano, cero, y eso lo convierte en el mejor banco de pruebas del propio balance integral. Medirlo sacó a la luz un sesgo que en los casos viscosos quedaba oculto: el **cierre de masa imperfecto** del muestreo, de unas tres milésimas, se colaba en el balance de cantidad de movimiento multiplicado por la velocidad incidente y producía un arrastre espurio del mismo orden.
+
+Midiendo el flujo de cantidad de movimiento como déficit respecto a la corriente incidente —resta exactamente cero en el continuo— el sesgo desaparece:
+
+| Caso | Cd del balance antes | Cd del balance ahora | Cd de pared |
+|---|---|---|---|
+| NACA 2412 potencial, α = 8° | 0,0118 | **−0,0003** | 0,002 |
+| NACA 2412 Navier-Stokes, Re = 1000 | 0,167 | 0,166 | 0,149 |
+| Cilindro Navier-Stokes, Re = 40 | 1,579 | 1,581 | 1,553 |
+
+En los casos viscosos apenas cambia nada, porque allí la masa ya cerraba al 0,02 %; en potencial, donde el campo es más tenso y el cierre baja al 0,3 %, es la diferencia entre un arrastre de 0,012 y uno nulo. La corrección también mejora los volúmenes pequeños de los casos viscosos, donde el cierre de masa es peor: el rectángulo de 1,04 cuerdas pasa de errar el 46 % en la sustentación a errar el 30 %.
+
+## 11. Calidad de la malla
 
 El generador se ha comprobado sistemáticamente en busca de celdas invertidas o de área negativa, para todas las resoluciones disponibles, ambos solvers y las cuatro geometrías, incluidos los perfiles 0012, 2412, 4412, 6409 y 0024, placas del 1 % al 10 % de espesor, cilindros de D entre 0,2 y 0,6 y proyectiles en todo el rango de los deslizadores.
 
@@ -416,7 +527,7 @@ Adicionalmente se ejecutaron simulaciones cortas de estabilidad sobre todas las 
 
 ---
 
-## 11. Reproducibilidad
+## 12. Reproducibilidad
 
 Los resultados se obtuvieron con el motor de cálculo extraído de la página y ejecutado en Node.js, promediando el último 30 % de cada ventana temporal en los casos incompresibles y las últimas iteraciones en los compresibles. Los tiempos de integración fueron de 45 a 150 tiempos convectivos en Navier-Stokes y entre 4 000 y 21 000 iteraciones en Euler, suficientes para que los coeficientes se estabilizaran salvo donde se indica expresamente lo contrario.
 

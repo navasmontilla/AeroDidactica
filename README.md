@@ -15,7 +15,7 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles** o las de **Euler com
 
 ## Qué permite hacer
 
-- **Dos modelos.** Navier-Stokes incompresible o Euler compresible sobre la misma malla, y pared con o sin deslizamiento, para aislar el papel de la viscosidad.
+- **Tres modelos.** Navier-Stokes incompresible, Euler compresible o flujo potencial sobre la misma malla, y pared con o sin deslizamiento
 - **Cuatro geometrías.** Perfil NACA de 4 dígitos, placa plana de espesor variable, cilindro y proyectil, cada una con sus parámetros propios.
 - **Ver el flujo.** Líneas de corriente, partículas, trazador pasivo inyectado con el ratón y mapas de velocidad, presión, presión total, vorticidad, Mach local o schlieren numérico.
 - **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, polar Cl-α y series temporales con una sonda.
