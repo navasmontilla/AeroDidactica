@@ -9,18 +9,18 @@ Simulador de flujo alrededor de cuerpos bidimensionales, pensado para la docenci
 
 ![La herramienta completa: campo de velocidad con líneas de corriente y partículas, distribución de presiones sobre el perfil, gráfica de Cp, perfil de capa límite y coeficiente de fricción, y el panel de controles](docs/img/captura-completa.png)
 
-*NACA 2412 a 8° con pared sin deslizamiento. Todos los controles actúan en caliente: el flujo no se reinicia al moverlos.*
+*NACA 2412 a 8° con pared sin deslizamiento, puntos de remanso y perfil de capa límite. El ángulo, la velocidad, la viscosidad, el Mach y la malla actúan en caliente; cambiar de solver o de geometría reinicia el flujo.*
 
-Resuelve las ecuaciones de **Navier-Stokes incompresibles** o las de **Euler compresibles** sobre una malla de tipo O **conforme**, ajustada exactamente a la superficie del cuerpo.
+Resuelve las ecuaciones de **Navier-Stokes incompresibles**, las de **Euler compresibles** o el **flujo potencial** sobre una malla de tipo O **conforme**, ajustada exactamente a la superficie del cuerpo.
 
 ## Qué permite hacer
 
-- **Tres modelos.** Navier-Stokes incompresible, Euler compresible o flujo potencial sobre la misma malla, y pared con o sin deslizamiento
-- **Cuatro geometrías.** Perfil NACA de 4 dígitos, placa plana de espesor variable, cilindro y proyectil, cada una con sus parámetros propios.
-- **Ver el flujo.** Líneas de corriente, partículas, trazador pasivo inyectado con el ratón y mapas de velocidad, presión, presión total, vorticidad, Mach local o schlieren numérico.
-- **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, polar Cl-α y series temporales con una sonda.
+- **Tres modelos de flujo.** Navier-Stokes incompresible, Euler compresible o flujo potencial sobre la misma malla, y pared con o sin deslizamiento.
+- **Cinco geometrías.** Perfil NACA de 4 dígitos, placa plana de espesor variable, perfil supersónico en diamante, cilindro y proyectil, cada una con sus parámetros propios.
+- **Ver el flujo.** Líneas de corriente, partículas, trazador pasivo inyectado con el ratón y mapas de velocidad, presión, presión total, vorticidad, Mach local, schlieren numérico o compresión-expansión p∇·v.
+- **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, polar Cl-α, series temporales con una sonda, balance en volumen de control, ecuación de Bernoulli a lo largo de líneas de corriente y arranque impulsivo con el vórtice de arranque frente a la función de Wagner.
 - **Recorrer regímenes.** Desde la estela adherida y la calle de Kármán hasta el Mach crítico, la onda de choque en el extradós y la onda de proa supersónica.
-- **Llevarse el resultado.** Figuras en PNG, datos en CSV y un enlace que reproduce exactamente el caso.
+- **Llevarse el resultado.** Figuras en PNG, datos en CSV, el campo completo en VTK para ParaView y un enlace que reproduce exactamente el caso.
 
 ![NACA 2412 a M = 0,85: zona supersónica y onda de choque en el extradós](docs/img/captura-euler.png)
 
@@ -31,7 +31,7 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles** o las de **Euler com
 | Página | Contenido |
 |---|---|
 | [1. Modelos matemáticos y numéricos](docs/01-modelo.md) | Ecuaciones, generación de malla, discretización, condiciones de contorno |
-| [2. Guía de uso](docs/02-uso.md) | Controles, visualizaciones, herramientas de análisis y actividades docentes |
+| [2. Guía de uso](docs/02-uso.md) | Controles, visualizaciones, herramientas de análisis y las 27 actividades docentes con su enlace |
 | [3. Casos de validación](docs/03-validacion.md) | Comparación con la bibliografía y con solución analítica, orden de convergencia, gráficas |
 | [4. Limitaciones y trabajo futuro](docs/04-limitaciones.md) | Qué no modela, errores conocidos, mejoras pendientes |
 
@@ -57,6 +57,12 @@ Resumen de lo contrastado con datos publicados, con el detalle en la [página de
 | Pared con deslizamiento, Navier-Stokes | razonable tras corregir el término de curvatura |
 | Cilindro, flujo potencial | exacto (Cl y Cd nulos a precisión de máquina; Cp converge a orden 1,00) |
 | Perfiles, flujo potencial | muy bueno (pendiente de sustentación a 0,4–1,5 % de la teoría; α₀ a 0,07°) |
+| Diamante supersónico, M = 1,5 – 3 | excelente (ángulo del choque a 0,15° del diagrama θ-β-M; Cl y Cd a 0,4 % de choque-expansión) |
+| Proyectil supersónico | bueno (Cp de remanso a 1 % de Rayleigh-Pitot; onda de proa coherente con Billig; 3 % de entropía numérica en la pared) |
+| Arranque impulsivo, NACA 0012 | muy bueno (Cl(t) dentro del 2 % de Wagner; circulación total conservada al 0,4 %) |
+| Volumen de control, balance de fuerzas | muy bueno en sustentación (0,1 % frente a la pared); el arrastre de perfiles fuselados, un 11 % alto por cancelación numérica |
+| Volumen de control, balance de energía | coherente en los tres modelos de flujo: el residuo de Navier-Stokes es disipación numérica (baja con la malla); en Euler transónico se cumple Oswatitsch al 10 % |
+| Bernoulli a lo largo de líneas de corriente | muy bueno (pérdida de presión total en choques normal y oblicuo a 0,3 % y 0,02 % de la teoría) |
 
 ## Advertencia
 

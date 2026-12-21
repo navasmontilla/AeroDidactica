@@ -11,7 +11,7 @@ Las mallas que aparecen son las mismas que ofrece el deslizador de resolución. 
 
 ## Resumen
 
-La columna **fuente** remite a la lista de [referencias](#referencias) del final de la página. Los casos de los tres primeros modelos se contrastan con datos publicados; los de **flujo potencial**, con la solución analítica exacta, lo que además permite medir el orden de convergencia del método y no solo suponerlo: ver la [sección 10](#10-flujo-potencial).
+La columna **fuente** remite a la lista de [referencias](#referencias) del final de la página. Los casos de Navier-Stokes y Euler se contrastan con datos publicados; los de **flujo potencial**, con la solución analítica exacta, lo que además permite medir el orden de convergencia del método y no solo suponerlo: ver la [sección 10](#10-flujo-potencial). Los balances de energía y la herramienta de Bernoulli se comprueban con la teoría (Oswatitsch, relaciones de choque) o por coherencia interna, y se dan en la malla intermedia.
 
 | Caso | Magnitud | Simulación (malla fina) | Referencia | Desviación | Fuente |
 |---|---|---|---|---|---|
@@ -39,12 +39,25 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | NACA 0012 Euler, M = 0,5, α = 2° | Cd | 0,0031 | 0 | arrastre espurio | [5] |
 | Puntos críticos, cilindro Re = 40 | ángulo de separación | 53,8° | 53,4 – 54,1° | dentro del rango | [13], [14] |
 | Volumen de control, NACA 2412 Re = 1000 | Cl del balance | 0,3811 | 0,3807 (pared) | +0,1 % | autoconsistencia |
-| Volumen de control, NACA 2412 Re = 1000 | Cl de Kutta-Joukowski | 0,377 | 0,381 (pared) | −1,3 % | autoconsistencia |
-| Volumen de control, NACA 2412 Re = 1000 | Cd del balance | 0,167 | 0,149 (pared) | +11,9 % | autoconsistencia |
+| Volumen de control, NACA 2412 Re = 1000 | Cl de Kutta-Joukowski | 0,376 | 0,381 (pared) | −1,2 % | autoconsistencia |
+| Volumen de control, NACA 2412 Re = 1000 | Cd del balance | 0,166 | 0,149 (pared) | +11,5 % | autoconsistencia |
 | Volumen de control, cilindro Re = 40 | Cd del balance | 1,581 | 1,552 (pared) | +1,8 % | autoconsistencia |
-| Volumen de control, NACA 2412 Re = 1000 | conservación de masa | −2,8·10⁻⁴ | 0 | 0,03 % del caudal | autoconsistencia |
+| Volumen de control, NACA 2412 Re = 1000 | conservación de masa | −2,95·10⁻⁴ | 0 | 0,02 % del caudal | autoconsistencia |
 | Puntos críticos, cilindro Re = 40 | centro del vórtice a/D | 0,74 | 0,70 – 0,75 | dentro del rango | [13], [14] |
 | Puntos críticos, cilindro Re = 20 | ángulo de separación | 44,1° | 43,7 – 44,9° | dentro del rango | [15] |
+| Diamante 6 % y 12 %, M = 1,5 – 3 | ángulo del choque oblicuo | — | θ-β-M | ≤ 0,15° (0,5° junto a la deflexión máxima) | [18] |
+| Diamante 6 %, M = 2 y 3, α = 0 – 10° | Cl y Cd | — | choque-expansión | ≤ 0,4 % | [18], [19] |
+| Proyectil, M = 1,5 – 3 | Cp de remanso | 1,548 – 1,739 | Rayleigh-Pitot | ≤ 1 % | [10] |
+| Proyectil, M = 1,5 – 3 | separación de la onda de proa | — | Billig | entre las dos cotas | [6] |
+| Arranque impulsivo, NACA 0012, α = 5° | Cl(s)/Cl∞ entre s = 2 y 30 | — | Wagner | dentro del 2 % | [16], [17] |
+| Arranque impulsivo, NACA 0012, α = 5° | circulación total hasta s = 10 | < 0,4 % de Γ | 0 (Kelvin) | conservada | teoría |
+| Energía en VC, NACA 2412 NS, Re = 1000 | residuo de energía cinética | 45 → 27 → 15 % | 0 | baja con la malla: disipación numérica | autoconsistencia |
+| Energía en VC, NACA 0012 Euler, M = 0,5 | disipación interior | 1,7·10⁻⁴ | D·U∞ = 1,8·10⁻⁴ | −6 % | Oswatitsch |
+| Energía en VC, NACA 0012 Euler, M = 0,8 | flujo de entropía T∞Ṡ | 0,0099 | D·U∞ = 0,0110 | −10 % | Oswatitsch |
+| Energía en VC, NACA 2412 potencial | cierre de energía cinética | 9·10⁻⁵ | 0 | 1,1 % | Bernoulli |
+| Bernoulli, cilindro Euler, M = 2 | p₀/p₀∞ tras el choque de proa | 0,7185 | 0,7209 (choque normal) | −0,3 % | teoría |
+| Bernoulli, diamante Euler, M = 2 | p₀/p₀∞ tras el choque oblicuo | 0,9932 | 0,9934 | −0,02 % | teoría |
+| Bernoulli, cilindro potencial | Cp₀ a lo largo de la línea | 0,993 – 1,000 | 1 | ≤ 0,7 % | teoría |
 
 ---
 
@@ -71,6 +84,21 @@ Cada enlace abre el simulador con la configuración exacta del caso, de modo que
 | Placa 1 % potencial | α = 4°, el límite de 2π | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=plate&naca=2412&solver=p&mach=0.8&al=4&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=1&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gc) | [10](#10-flujo-potencial) |
 | NACA 2412 potencial | α = −2°, sustentación nula | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=p&mach=0.8&al=-2&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gc) | [10](#10-flujo-potencial) |
 | d'Alembert | NACA 0012, α = 6°, arrastre nulo | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=p&mach=0.8&al=6&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.gp) | [10](#10-flujo-potencial) |
+| Arranque impulsivo | NACA 0012, α = 5°, Re ≈ 2500, deslizamiento | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=i&mach=0.8&al=5&U=1&nu=-3.40&res=1&wall=slip&fld=w&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.25&sv=V&pk=l&k=ai) | [11](#11-arranque-impulsivo-función-de-wagner-y-teorema-de-kelvin) |
+| Diamante, choque oblicuo y Ackeret | 6 %, M = 2, α = 4° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp) | [12](#12-perfil-en-diamante-choque-oblicuo-prandtl-meyer-y-ackeret) |
+| Diamante, M = 3 | 6 %, α = 4° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=3&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp) | [12](#12-perfil-en-diamante-choque-oblicuo-prandtl-meyer-y-ackeret) |
+| Diamante, choque desprendido | 12 %, M = 1,5, α = 8° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=1.5&al=8&U=1&nu=-2.8&res=2&wall=slip&fld=s&tp=2&td=12&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp) | [12](#12-perfil-en-diamante-choque-oblicuo-prandtl-meyer-y-ackeret) |
+| Proyectil supersónico | M = 2, α = 0° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=proj&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=s&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp) | [13](#13-proyectil-presión-de-remanso-onda-de-proa-y-entropía-numérica) |
+| Energía en VC, Navier-Stokes | NACA 2412, Re = 1000, α = 8° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1&vcv=a) | [15](#15-balance-de-energía-en-el-volumen-de-control) |
+| Energía en VC, Euler subsónico | NACA 0012, M = 0,5, α = 2° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.5&al=2&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=vc&vcr=33.6,24.3,432.0,251.1&vcv=a) | [15](#15-balance-de-energía-en-el-volumen-de-control) |
+| Energía en VC, Euler transónico | NACA 0012, M = 0,8, α = 2° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.8&al=2&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=vc&vcr=33.6,24.3,432.0,251.1&vcv=a) | [15](#15-balance-de-energía-en-el-volumen-de-control) |
+| Energía en VC, Euler supersónico | Diamante 6 %, M = 2, α = 4° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=vc&vcr=33.6,24.3,432.0,251.1&vcv=s) | [15](#15-balance-de-energía-en-el-volumen-de-control) |
+| Energía en VC, potencial | NACA 2412, α = 8° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=p&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1&vcv=s) | [15](#15-balance-de-energía-en-el-volumen-de-control) |
+| Bernoulli, potencial | cilindro, línea central y desviada | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135,20,100) | [16](#16-ecuación-de-bernoulli-a-lo-largo-de-líneas-de-corriente) |
+| Bernoulli, Navier-Stokes | NACA 2412, Re = 1000, α = 8° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=T&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,145,20,95) | [16](#16-ecuación-de-bernoulli-a-lo-largo-de-líneas-de-corriente) |
+| Bernoulli, Euler subsónico | cilindro, M = 0,5 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=0.5&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135) | [16](#16-ecuación-de-bernoulli-a-lo-largo-de-líneas-de-corriente) |
+| Bernoulli, Euler supersónico | cilindro, M = 2 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135,20,95) | [16](#16-ecuación-de-bernoulli-a-lo-largo-de-líneas-de-corriente) |
+| Bernoulli, Euler supersónico | diamante 6 %, M = 2, α = 4° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=k&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,150,20,120) | [16](#16-ecuación-de-bernoulli-a-lo-largo-de-líneas-de-corriente) |
 
 Los enlaces apuntan a la versión publicada en GitHub Pages y funcionan igual sobre una copia local del archivo, sustituyendo la parte anterior al `#`. Dentro del visor de artefactos de Claude la dirección no conserva estos parámetros.
 
@@ -363,7 +391,7 @@ Malla 128 × 46, rectángulos concéntricos con el perfil:
 | 2,32 × 1,32 | 0,3811 | 0,3808 | +0,1 % | 0,166 | 0,149 | +11,5 % |
 | 2,62 × 1,40 | 0,3812 | 0,3809 | +0,1 % | 0,165 | 0,149 | +10,8 % |
 
-La sustentación converge ya a 1,40 cuerdas de anchura y se mantiene dentro del 0,2 % para cualquier volumen mayor. Con el rectángulo muy ajustado al perfil los lados atraviesan la región de gradientes fuertes y el balance se degrada hasta el 46 %: es el peor error de toda la validación, y conviene mostrarlo como tal.
+La sustentación converge ya a 1,40 cuerdas de anchura y se mantiene dentro del 0,2 % para cualquier volumen mayor. Con el rectángulo muy ajustado al perfil los lados atraviesan la región de gradientes fuertes y el balance se degrada hasta el 30 %: es el peor error de toda la validación, y conviene mostrarlo como tal.
 
 El arrastre se estabiliza en torno a 0,166, con una diferencia sistemática del 11 % respecto al valor de pared. No es ruido: es cancelación. El arrastre resulta de restar la fuerza de presión al flujo de cantidad de movimiento, dos términos de magnitud comparable, de manera que un error relativo del 1 % en cada uno deja un 10 % en la diferencia. La sustentación no sufre ese problema porque sus dos aportaciones se suman.
 
@@ -380,14 +408,14 @@ Al refinar, la diferencia en el arrastre cae casi a la mitad, lo que confirma qu
 
 ### Reparto de la sustentación según la forma del volumen
 
-El balance en el eje vertical separa la sustentación en flujo de cantidad de movimiento, es decir el aire desviado hacia abajo, y fuerza de presión sobre las fronteras:
+El balance en el eje vertical separa la sustentación en flujo de cantidad de movimiento y fuerza de presión sobre las fronteras del volumen:
 
-| Volumen (cuerdas) | Deflexión | Presión | Cl total | Cl pared |
+| Volumen (cuerdas) | Flujo de momento | Presión | Cl total | Cl pared |
 |---|---|---|---|---|
 | 2,32 × 1,32 | 0,146 (38 %) | 0,235 (62 %) | 0,381 | 0,381 |
 | 2,63 × 0,63 | 0,059 (16 %) | 0,322 (84 %) | 0,381 | 0,381 |
 
-El total es el mismo y el reparto no. Las dos lecturas habituales de la sustentación, desviar aire hacia abajo o acumular una diferencia de presión, son la misma física contabilizada sobre fronteras distintas.
+El total es el mismo y el reparto no: depende de dónde se colocan las fronteras del volumen, y por sí solo no dice nada sobre el origen físico de la sustentación.
 
 ### Otras comprobaciones
 
@@ -509,10 +537,10 @@ NACA 2412 a 8°, malla 128 × 46, con el volumen de control de 2,32 × 1,32 cuer
 | Camino | Cl |
 |---|---|
 | Integración de la presión en la pared | 1,2204 |
-| Balance de cantidad de movimiento sobre el volumen de control | 1,2304 |
-| Kutta-Joukowski a partir de la circulación | 1,2210 |
+| Balance de cantidad de movimiento sobre el volumen de control | 1,227 |
+| Kutta-Joukowski con la circulación del contorno del volumen | 1,226 |
 
-Los tres coinciden dentro del 0,8 %. La coincidencia entre el primero y el tercero es notable: en el barrido de ángulos del NACA 0012 ambos concuerdan **hasta el cuarto decimal** en todos los casos (0,2415 frente a 0,2416 a 2°, 0,4827 frente a 0,4828 a 4°, 0,7233 frente a 0,7235 a 6°), pese a calcularse por vías completamente distintas, una integrando presiones sobre la pared y otra integrando la velocidad a lo largo de un contorno lejano.
+Los tres coinciden dentro del 0,5 %. Con la circulación integrada sobre la propia pared la coincidencia es aún más estrecha: en el barrido de ángulos del NACA 0012 ambos concuerdan **hasta el cuarto decimal** en todos los casos (0,2415 frente a 0,2416 a 2°, 0,4827 frente a 0,4828 a 4°, 0,7233 frente a 0,7235 a 6°), pese a calcularse por vías completamente distintas, una integrando presiones sobre la pared y otra integrando la velocidad a lo largo de un contorno lejano.
 
 En el volumen de control, además, la potencia de los esfuerzos viscosos sale **idénticamente nula**, como corresponde a un modelo sin viscosidad, y el término transitorio aparece como *no aplica*, porque no hay evolución.
 
@@ -530,9 +558,163 @@ Midiendo el flujo de cantidad de movimiento como déficit respecto a la corrient
 
 En los casos viscosos apenas cambia nada, porque allí la masa ya cerraba al 0,02 %; en potencial, donde el campo es más tenso y el cierre baja al 0,3 %, es la diferencia entre un arrastre de 0,012 y uno nulo. La corrección también mejora los volúmenes pequeños de los casos viscosos, donde el cierre de masa es peor: el rectángulo de 1,04 cuerdas pasa de errar el 46 % en la sustentación a errar el 30 %.
 
-## 11. Calidad de la malla
+## 11. Arranque impulsivo: función de Wagner y teorema de Kelvin
 
-El generador se ha comprobado sistemáticamente en busca de celdas invertidas o de área negativa, para todas las resoluciones disponibles, ambos solvers y las cuatro geometrías, incluidos los perfiles 0012, 2412, 4412, 6409 y 0024, placas del 1 % al 10 % de espesor, cilindros de D entre 0,2 y 0,6 y proyectiles en todo el rango de los deslizadores.
+Un perfil que arranca de golpe no alcanza su sustentación de inmediato. En el instante inicial el flujo lo rodea sin circulación; el borde de salida desprende entonces un vórtice que se aleja y, a medida que lo hace, la circulación del perfil crece hasta su valor estacionario. Para un perfil delgado en flujo ideal, Wagner (1925) obtuvo la evolución exacta, Cl(s) = Cl∞ · φ(s), con s = 2U∞t/c las semicuerdas recorridas; aquí se usa la aproximación de Jones [17], φ(s) = 1 − 0,165 e^(−0,0455 s) − 0,335 e^(−0,3 s), que reproduce la función exacta con error inferior al 1 %. Es una referencia clásica y exigente para un solver transitorio porque la cola lenta de la curva, la exponencial de s ≈ 22, depende de cómo influye a distancia el vórtice ya desprendido.
+
+Caso: NACA 0012 a 5°, pared de deslizamiento y ν = 10⁻³·⁴ (Re ≈ 2500), lo más próximo a flujo ideal que admite el solver viscoso. Integración hasta s = 50. La amplitud Cl∞ se ajusta por mínimos cuadrados con los puntos de s ≥ 1. [Abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=i&mach=0.8&al=5&U=1&nu=-3.40&res=1&wall=slip&fld=w&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.25&sv=V&pk=l&k=ai).
+
+![Arranque impulsivo: Wagner, Kelvin y vorticidad desprendida](img/arranque_wagner.png)
+
+*(a) Cl/Cl∞ frente a la función de Wagner. (b) Circulación del cuerpo, de la estela y total. (c) Posición del centro de la vorticidad desprendida.*
+
+### Sustentación frente a Wagner
+
+| s = 2Ut/c | Wagner | 30 c, 96 × 38 | 30 c, 160 × 54 | 10 c, 96 × 38 |
+|---|---|---|---|---|
+| 1 | 0,594 | 0,575 | 0,560 | 0,603 |
+| 2 | 0,666 | 0,663 | 0,652 | 0,695 |
+| 4 | 0,762 | 0,756 | 0,748 | 0,792 |
+| 6 | 0,819 | 0,815 | 0,809 | 0,852 |
+| 10 | 0,879 | 0,881 | 0,878 | 0,916 |
+| 15 | 0,913 | 0,920 | 0,920 | 0,949 |
+| 20 | 0,933 | 0,941 | 0,942 | 0,954 |
+| 30 | 0,958 | 0,961 | 0,963 | 0,948 |
+| Cl∞ ajustado | — | 0,5486 | 0,5551 | 0,5210 |
+
+Con el dominio de 30 cuerdas la simulación sigue a Wagner **dentro del 2 % desde s = 2** en las dos mallas; solo en s = 1, recién formado el vórtice, queda un 3 a 6 % por debajo. La forma de la curva apenas cambia al refinar: lo que cambia es Cl∞, un 1,2 %. El Cl∞ queda un 8 a 9 % por debajo del potencial del mismo perfil, 0,603: es el efecto de la viscosidad en la estela a este Reynolds, que la pared de deslizamiento no elimina.
+
+La última columna es la razón de que el arranque use un dominio mayor. **Con el contorno exterior a 10 cuerdas la sustentación crece demasiado deprisa** —un 4 % por encima de Wagner entre s = 4 y s = 15— y la cola de la curva se pierde, porque la condición de corriente uniforme impuesta a esa distancia anula parte de la influencia del vórtice desprendido justo cuando es responsable de la subida lenta. De paso queda cuantificada la influencia del dominio en régimen estacionario, que estaba pendiente: en t U/c = 25 el Cl de este caso pasa de 0,490 a 0,533 al alejar el contorno de 10 a 30 cuerdas, un 9 %.
+
+### Teorema de Kelvin
+
+El flujo parte de una corriente uniforme, sin circulación. Mientras el contorno lejano encierre toda la vorticidad desprendida, su circulación debe seguir siendo nula, y la que gana el perfil debe estar en la estela con signo contrario.
+
+| s | Γ cercano | Γ total (lejano) | Γ total / Γ cercano |
+|---|---|---|---|
+| 2 | 0,1389 | 0,0001 | 0,06 % |
+| 6 | 0,2099 | 0,0002 | 0,11 % |
+| 10 | 0,2357 | −0,0009 | −0,38 % |
+| 15 | 0,2504 | −0,0053 | −2,1 % |
+
+Malla de 160 × 54. Kelvin se cumple **dentro del 0,4 % hasta s = 10**. A partir de s ≈ 20 la vorticidad desprendida empieza a cruzar el contorno lejano, a unas 15 cuerdas, y la circulación total deja de ser nula, como debe. La relación con la sustentación también cierra: al final, Kutta-Joukowski sobre el contorno cercano da 2Γ = 0,535 frente a Cl = 0,540, un −0,8 %.
+
+### La vorticidad desprendida
+
+El centroide de la vorticidad desprendida se aleja del borde de salida a **0,75 U∞**, sin diferencia entre mallas. No es el vórtice de arranque aislado, sino el centro de toda la estela: la primera vorticidad viaja casi a U∞, y la que se desprende después, más débil, se queda más cerca. El vórtice como tal, el máximo de vorticidad, se difunde en pocas cuerdas porque la malla se abre al alejarse del perfil.
+
+### Dónde deja de valer Wagner
+
+Wagner supone flujo ideal y capa límite despreciable. Con **pared sin deslizamiento a Re = 1000**, mismo perfil y ángulo, la sustentación sube hasta 0,36 en s ≈ 4, un 40 % por encima del valor final de 0,26, y luego cae, porque la capa límite, al engrosarse, resta curvatura efectiva al perfil. A 15° el pico llega a 1,23 y le sigue un desplome hasta una cuarta parte, para estabilizarse en torno a 0,50: una entrada en pérdida tras el arranque, en la que la vorticidad separada cruza el contorno cercano y deja sin sentido Kutta-Joukowski. Para la placa del 1 % con deslizamiento el acuerdo con Wagner es peor que en el NACA 0012: un 8 % por encima en s = 1 y un 2 % en s = 10, probablemente por el borde de ataque, casi afilado.
+
+---
+
+## 12. Perfil en diamante: choque oblicuo, Prandtl-Meyer y Ackeret
+
+El perfil en diamante es el caso de validación natural del solver compresible en supersónico, porque tiene **solución exacta en flujo no viscoso**: la teoría de choque-expansión. Cada cara delantera desvía la corriente un ángulo θ y genera un choque oblicuo cuyo ángulo β fija la relación θ-β-M,
+
+    tan θ = 2 cot β · (M² sen²β − 1) / (M² (γ + cos 2β) + 2),
+
+y tras los hombros la corriente gira 2δ en un abanico de expansión de Prandtl-Meyer, isentrópico. Las cuatro caras quedan a presión uniforme, de modo que el Cp de cada una, y con ellos Cl y Cd, salen de forma cerrada. La teoría lineal de Ackeret simplifica lo anterior para ángulos pequeños:
+
+    Cl = 4α / √(M² − 1),        Cd = 4 (α² + (t/c)²) / √(M² − 1).
+
+Se han calculado 21 casos en la malla de 160 × 59: espesores del 6 % y del 12 %, M = 1,5, 2 y 3, y α de 0° a 10°, con 9 000 iteraciones cada uno, más que suficientes para que Cl y Cd no cambien en el quinto decimal. Las referencias exactas se han calculado con un script propio, [`teoria_supersonica.py`](../teoria_supersonica.py). [Abrir el caso de M = 2](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp), [el de M = 3](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=3&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp).
+
+![Diamante: θ-β-M, sustentación y arrastre de onda](img/diamante_validacion.png)
+
+*(a) Ángulo del choque del borde de ataque medido en la simulación sobre el diagrama θ-β-M; los círculos marcan la deflexión máxima. (b) y (c) Cl y Cd del diamante del 6 % frente a la teoría exacta de choque-expansión y a la lineal de Ackeret.*
+
+### Ángulo del choque
+
+El ángulo se mide en el campo de presión: a lo largo de rayos desde el borde de ataque, entre 0,12 y 0,48 cuerdas, se localiza el punto donde la presión pasa por el valor medio entre la de la corriente libre y la de detrás del choque, y se ajusta una recta a esos puntos.
+
+| M∞ | θ (grados) | β teoría | β simulación | diferencia |
+|---|---|---|---|---|
+| 1,5 | 6,84 | 50,62° | 50,55° | −0,07° |
+| 1,5 | 10,84 | 58,97° | 58,46° | −0,51° |
+| 2 | 3,43 | 32,89° | 32,91° | +0,02° |
+| 2 | 7,43 | 36,64° | 36,69° | +0,05° |
+| 2 | 11,43 | 40,92° | 41,01° | +0,09° |
+| 2 | 14,84 | 45,13° | 45,27° | +0,14° |
+| 3 | 3,43 | 21,92° | 21,99° | +0,07° |
+| 3 | 7,43 | 25,13° | 25,21° | +0,08° |
+| 3 | 11,43 | 28,71° | 28,84° | +0,13° |
+| 3 | 14,84 | 32,08° | 32,23° | +0,15° |
+
+En los 20 choques medidos **la diferencia no pasa de 0,15°**, salvo en el caso de M = 1,5 con θ = 10,84°, a solo 1,3° de la deflexión máxima: allí el choque es muy sensible a la desviación y se curva ya cerca del borde de ataque, y se queda 0,5° por debajo. La comprobación inversa también funciona: con el diamante del 12 % a M = 1,5 y α = 8° el intradós desvía la corriente 14,8°, por encima de los 12,1° que admite un choque oblicuo a ese Mach, y la simulación muestra el choque desprendido, curvo y separado del borde de ataque ([abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=1.5&al=8&U=1&nu=-2.8&res=2&wall=slip&fld=s&tp=2&td=12&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp)).
+
+![Choque desprendido](img/diamante_desprendido.png)
+
+*Schlieren numérico del diamante del 12 % a M = 1,5 y α = 8°: la deflexión supera la máxima y el choque del borde de ataque se desprende.*
+
+### Presión en las caras
+
+El Cp medio de cada cara, excluyendo los paneles junto a las aristas, coincide con la teoría de choque-expansión con una **diferencia máxima de 0,002 a M = 2 y 3**, en las cuatro caras y todos los ángulos. A M = 1,5 y α = 4°, la cara delantera del intradós, cerca de la deflexión máxima, se queda un 1,9 % corta.
+
+### Sustentación y arrastre de onda
+
+| M∞ | α | Cl simul. | Cl choque-exp. | Cl Ackeret | Cd simul. | Cd choque-exp. | Cd Ackeret |
+|---|---|---|---|---|---|---|---|
+| 2 | 0° | 0 | 0 | 0 | 0,00830 | 0,00833 | 0,00831 |
+| 2 | 4° | 0,1621 | 0,1626 | 0,1612 | 0,01975 | 0,01981 | 0,01957 |
+| 2 | 8° | 0,3264 | 0,3273 | 0,3225 | 0,05462 | 0,05480 | 0,05334 |
+| 2 | 10° | 0,4099 | 0,4112 | 0,4031 | 0,08134 | 0,08161 | 0,07866 |
+| 3 | 0° | 0 | 0 | 0 | 0,00510 | 0,00511 | 0,00509 |
+| 3 | 4° | 0,1002 | 0,1004 | 0,0987 | 0,01222 | 0,01225 | 0,01198 |
+| 3 | 8° | 0,2028 | 0,2033 | 0,1975 | 0,03404 | 0,03416 | 0,03266 |
+| 3 | 10° | 0,2556 | 0,2563 | 0,2468 | 0,05086 | 0,05103 | 0,04817 |
+
+Diamante del 6 %. La simulación sigue a la teoría exacta **dentro del 0,4 % en Cl y en Cd** en todos los casos de M = 2 y 3, para los dos espesores. La única excepción es otra vez M = 1,5 con α = 4° y espesor del 12 %, cerca de la deflexión máxima: −2,4 % en Cl y −1,3 % en Cd.
+
+La comparación con Ackeret es la parte didáctica: la teoría lineal acierta con α pequeño y se va quedando corta al crecer el ángulo o el Mach. A α = 10° y M = 3 subestima la sustentación un 3,7 % y el arrastre un 5,6 %, y con el diamante del 12 % a α = 8° el arrastre un 7,7 %. Lo que la teoría lineal no recoge es la no linealidad del choque: la cara de barlovento comprime más de lo que la de sotavento expande.
+
+### Convergencia de malla
+
+M = 2, α = 4°, diamante del 6 %:
+
+| Malla | 64 × 33 | 96 × 42 | 128 × 51 | 160 × 59 | 192 × 68 | Teoría |
+|---|---|---|---|---|---|---|
+| Cl | 0,16194 | 0,16179 | 0,16207 | 0,16211 | 0,16221 | 0,16257 |
+| Cd | 0,01967 | 0,01972 | 0,01974 | 0,01975 | 0,01977 | 0,01981 |
+
+Ya con la malla más gruesa el error es del 0,4 % en Cl y del 0,7 % en Cd, y converge de forma monótona hacia la teoría.
+
+---
+
+## 13. Proyectil: presión de remanso, onda de proa y entropía numérica
+
+La punta del proyectil es roma, así que la onda de proa está siempre desprendida y no hay solución cerrada para el campo completo. Pero sí hay tres comprobaciones exactas o semiempíricas:
+
+- **Presión de remanso.** El punto de remanso de la nariz está sobre la línea de corriente que atraviesa el choque normalmente, así que su Cp debe coincidir con el de **Rayleigh-Pitot**, exacto.
+- **Separación de la onda de proa.** La correlación de Billig para cuerpos 2D romos, Δ/R = 0,386 · exp(4,67/M²) [6], usa el radio de la nariz. Aquí la nariz es parabólica, de radio 0,6 veces el semidiámetro, y el cuerpo se ensancha detrás, de modo que Δ debe caer entre la de un cilindro del radio de la nariz y la de uno del semidiámetro.
+- **Presión total sobre la pared.** En flujo de Euler, la línea de corriente que pasa por el remanso recorre después toda la pared sin atravesar ningún otro choque, así que la presión total en la pared debe ser, exactamente, la de detrás del choque normal. Lo que falte es **entropía numérica**, generada sobre todo en la nariz.
+
+Proyectil con diámetro/longitud 0,2 y ojiva del 45 %, α = 0°, 12 000 iteraciones. [Abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=proj&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=s&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp).
+
+![Proyectil: remanso, onda de proa y presión total](img/proyectil_validacion.png)
+
+*(a) Cp en la pared a M = 1,5, 2 y 3, con el valor de Rayleigh-Pitot en la nariz. (b) Distancia de separación de la onda de proa frente a la correlación de Billig con dos radios de referencia. (c) Presión total en la pared respecto a la de Pitot, en tres mallas, a M = 2.*
+
+| M∞ | Malla | Cp remanso | Rayleigh-Pitot | Δ/L | Billig, R = nariz | Billig, R = semidiámetro | Cd |
+|---|---|---|---|---|---|---|---|
+| 1,5 | 160 × 59 | 1,548 | 1,532 (+1,0 %) | 0,224 | 0,185 | 0,308 | 0,2490 |
+| 2 | 96 × 42 | 1,644 | 1,657 (−0,8 %) | 0,087 | 0,074 | 0,124 | 0,2338 |
+| 2 | 160 × 59 | 1,658 | 1,657 (+0,03 %) | 0,089 | 0,074 | 0,124 | 0,2344 |
+| 2 | 192 × 68 | 1,655 | 1,657 (−0,15 %) | 0,088 | 0,074 | 0,124 | 0,2352 |
+| 3 | 160 × 59 | 1,739 | 1,756 (−0,9 %) | 0,045 | 0,039 | 0,065 | 0,2129 |
+
+El **Cp de remanso** coincide con Rayleigh-Pitot dentro del 1 % en todos los Mach y converge al refinar. La **separación de la onda de proa** cae siempre entre las dos referencias, y además con la misma dependencia del Mach que Billig: es un 19 ± 2 % mayor que la del cilindro del radio de la nariz en los tres Mach, lo que indica que el ensanchamiento del cuerpo actúa como un factor de forma constante. El **arrastre** varía un 0,6 % entre la malla gruesa y la fina.
+
+La **presión total en la pared** es la comprobación más exigente. A M = 2 y en x/L = 0,5 se pierde un 5,9 %, un 3,6 % y un 3,1 % de la presión total en las tres mallas: la pérdida se concentra en el primer 10 % de la longitud, en la nariz, donde la corriente se acelera desde el remanso por celdas muy deformadas, y disminuye al refinar. Es la capa de entropía numérica típica de los esquemas de captura de choques sobre cuerpos romos, y explica que el Cp a lo largo del cuerpo cilíndrico quede ligeramente por debajo del real. Las figuras muestran además un pequeño salto de presión en x/L ≈ 0,23: no es numérico, sino el codo geométrico donde el redondeo de la nariz alcanza el diámetro del cuerpo.
+
+> **Mejora del código derivada de esta validación.** La primera versión repartía los puntos de la pared del proyectil de forma uniforme en longitud de arco, y la nariz, de radio 0,06, quedaba resuelta con unas seis celdas. El Cp de remanso salía entonces un 2,4 % por encima de Rayleigh-Pitot **y no mejoraba al refinar** (1,684, 1,697 y 1,698 en tres mallas, frente a 1,657), lo que delataba un error de geometría y no de resolución. Agrupando los puntos hacia la nariz el error cayó al 0,03 %, la pérdida de presión total en la pared se redujo un 25 % y el arrastre pasó de 0,2379 a 0,2344, con una dispersión entre mallas cuatro veces menor.
+
+---
+
+## 14. Calidad de la malla
+
+El generador se ha comprobado sistemáticamente en busca de celdas invertidas o de área negativa, para todas las resoluciones disponibles, los tres modelos y las cinco geometrías, incluidos los perfiles 0012, 2412, 4412, 6409 y 0024, placas del 1 % al 10 % de espesor, diamantes del 2 % al 15 %, cilindros de D entre 0,2 y 0,6 y proyectiles en todo el rango de los deslizadores.
 
 **Ninguna de las configuraciones accesibles desde la interfaz produce celdas invertidas.** El margen, sin embargo, no es grande: una malla experimental de 256 × 120 con primera celda de 0,0025 cuerdas sí genera 660 celdas invertidas sobre 30 720, y la simulación diverge. Por eso las resoluciones disponibles están acotadas al conjunto validado.
 
@@ -540,11 +722,75 @@ Adicionalmente se ejecutaron simulaciones cortas de estabilidad sobre todas las 
 
 ---
 
-## 12. Reproducibilidad
+## 15. Balance de energía en el volumen de control
+
+El volumen de control ofrece, además de la tabla, dos vistas del balance de energía (ver la [guía de uso](02-uso.md#balance-de-energía)). Cada término se calcula por un camino propio: los flujos y potencias, sobre los lados del rectángulo; el término p∇·v y la disipación, sumando sobre las celdas de la malla cuyo centro cae dentro. Que el balance cierre es, por tanto, una comprobación de coherencia entre dos discretizaciones distintas. Todos los casos usan el rectángulo de 2,32 × 1,32 cuerdas del enlace de la sección 9 y la malla media salvo que se diga otra cosa.
+
+### Navier-Stokes: el residuo es la disipación del esquema
+
+NACA 2412, Re = 1000, α = 8°, 3000 pasos. La disipación viscosa φᵥ = ∫2μS:S dA se integra con los gradientes de la malla; el residuo es lo que la energía cinética pierde sin que la viscosidad lo explique.
+
+| Malla | φᵥ (malla) | Pérdida de energía cinética (balance) | Residuo | Residuo / pérdida |
+|---|---|---|---|---|
+| Gruesa (64 × 30) | 0,0446 | 0,0807 | 0,0360 | 45 % |
+| Media (128 × 46) | 0,0500 | 0,0688 | 0,0188 | 27 % |
+| Fina (192 × 62) | 0,0527 | 0,0619 | 0,0092 | 15 % |
+
+La disipación viscosa converge (0,0446 → 0,0500 → 0,0527) y el residuo baja a la mitad en cada refinamiento: es la **disipación numérica** del término convectivo, que mezcla un 10 % de upwind. [Abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1&vcv=a) con la pestaña del balance ya seleccionada; las otras mallas, con el deslizador. El término p∇·v sale cero, como corresponde a un fluido incompresible. La sustentación del balance coincide con la de pared dentro del 0,2 %. La disipación dentro del volumen es un 67 % de D·U∞ en la malla media (71 % en la fina): el resto sale por el lado derecho como déficit de energía cinética de la estela, que se disiparía más abajo.
+
+### Euler: disipación local, flujo de entropía y teorema de Oswatitsch
+
+En Euler la disipación de cada celda se obtiene de su producción de entropía, ρT·Ds/Dt, y se separa en la de las celdas con choque (sensor de compresión con Mach local por encima de 1) y la del resto, que es numérica. Por otro camino, el flujo de entropía por el contorno, T∞Ṡ = T∞∮ρ(s − s∞)(V·n)ds, debe coincidir con ella. Y si el volumen contiene toda la entropía generada, el **teorema de Oswatitsch** dice que T∞Ṡ = D·U∞ [20].
+
+| Caso | ρT·Ds/Dt (celdas) | en choques | T∞Ṡ (contorno) | D·U∞ | Cierre cinética / interna |
+|---|---|---|---|---|---|
+| NACA 0012, M = 0,5, α = 2° | 1,7·10⁻⁴ | 0 % | 1,8·10⁻⁴ | 1,8·10⁻⁴ | 1,6 % / 5,3 % |
+| NACA 0012, M = 0,8, α = 2° | 0,0085 | 92 % | 0,0099 | 0,0110 | 1,9 % / 2,3 % |
+| Diamante 6 %, M = 2, α = 4° | 0,0254 | 72 % | 0,0271 | 0,0790 | 2,7 % / 2,0 % |
+
+Abrir cada caso: [M = 0,5](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.5&al=2&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=vc&vcr=33.6,24.3,432.0,251.1&vcv=a) · [M = 0,8](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=e&mach=0.8&al=2&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=vc&vcr=33.6,24.3,432.0,251.1&vcv=a) · [diamante a M = 2](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=vc&vcr=33.6,24.3,432.0,251.1&vcv=s). Hay que dejar correr varios miles de iteraciones antes de leer el balance.
+
+Los residuos se dan en porcentaje del mayor término del balance, que en Euler es siempre el par compresión-expansión: dos términos grandes, de signo contrario, que casi se cancelan.
+
+Tres lecturas:
+
+- **Subsónico.** No hay choques, de modo que toda la disipación es numérica, y su valor coincide con D·U∞: el arrastre espurio de 0,0031 de la [sección 6](#6-naca-0012-euler-compresible) es **exactamente** la energía que el esquema degrada en calor. Es la explicación cuantitativa de ese error.
+- **Transónico.** El choque del extradós genera el 92 % de la disipación y el flujo de entropía por el contorno recupera el 90 % de D·U∞. Oswatitsch se cumple con un volumen finito porque el choque es fuerte y queda casi entero dentro.
+- **Supersónico.** Solo un tercio de D·U∞ se disipa dentro del volumen. No es un error: las ondas oblicuas son débiles, su salto de entropía crece con el **cubo** de su intensidad, y la potencia de arrastre sale del volumen como energía de las ondas, que atraviesan los lados superior e inferior. Se disiparía lejos, cuando las ondas se debilitan y se funden. Al reducir el volumen a 0,36 × 0,10 cuerdas la disipación cae a 0,0064; al agrandarlo crece, porque encierra más longitud de choque.
+
+### Potencial: Bernoulli y el cierre de masa
+
+NACA 2412, α = 8°. Sin viscosidad ni compresibilidad, la energía cinética que entra por el contorno debe salir íntegra como potencia de presión. Antes de corregir nada, el cierre deja un residuo de 0,0020, un 25 % del flujo de energía cinética. Ese residuo es casi exactamente −p₀·∮V·n, con p₀ la presión total: el muestreo de los lados no anula del todo el caudal, y en un fluido incompresible la presión solo está definida salvo una constante que el error de masa multiplica. La herramienta descuenta ese término en los dos modelos incompresibles, con p₀ medida como media de p + ½V² sobre el contorno, y el residuo baja a 9·10⁻⁵, un 1,1 %. [Abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=p&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1&vcv=s). En Navier-Stokes la corrección es pequeña (1,5·10⁻⁴ en la malla media) porque la masa cierra mejor.
+
+## 16. Ecuación de Bernoulli a lo largo de líneas de corriente
+
+La herramienta de Bernoulli integra una línea de corriente sobre el campo de la pantalla y da, a lo largo de ella, la presión estática, la dinámica y la total (ver la [guía de uso](02-uso.md#bernoulli-a-lo-largo-de-una-línea-de-corriente)). Se ha contrastado con lo que debe dar en cada modelo y, en compresible, con las relaciones de choque normal y oblicuo. Todos los casos en la malla media.
+
+| Caso | Magnitud | Simulación | Referencia | Desviación |
+|---|---|---|---|---|
+| Cilindro potencial, línea central | Cp₀ de A al remanso | 1,000 → 0,993 | constante | −0,7 % |
+| Cilindro potencial, línea desviada | Cp₀ a lo largo de toda la línea | 0,999 – 1,000 | constante | < 0,2 % |
+| NACA 2412 NS, Re = 1000, α = 8°, línea exterior | pérdida de Cp₀ de A a B | 0,03 | ≈ 0 | conservada |
+| NACA 2412 NS, línea que entra en la estela | pérdida de Cp₀ de A a B | 0,56 | — | pérdida viscosa |
+| Cilindro Euler, M = 0,5, línea central | p₀/p₀∞ isentrópica | 1,000 | 1 | 0 |
+| Cilindro Euler, M = 0,5, línea central | Cp + ½ρV²/q∞ en el remanso | 1,067 | 1 + M²/4 = 1,063 | error de la fórmula incompresible |
+| Cilindro Euler, M = 2, línea central | p₀/p₀∞ tras el choque de proa | 0,7185 | choque normal: 0,7209 | −0,3 % |
+| Cilindro Euler, M = 2, línea central | Cp en el remanso | 1,647 | Rayleigh-Pitot: 1,657 | −0,6 % |
+| Diamante 6 %, M = 2, α = 4°, línea inferior | p₀/p₀∞ tras el choque del borde de ataque | 0,9932 | choque oblicuo, β = 36,6°: 0,9934 | −0,02 % |
+| Diamante 6 %, M = 2, α = 4°, línea inferior | Mach tras el choque | 1,735 | 1,734 | +0,1 % |
+
+Lecturas:
+
+- **Potencial.** La presión total es constante a lo largo de cualquier línea y entre líneas distintas, como corresponde a un flujo irrotacional. El único apartamiento visible, un 0,7 % en el punto de remanso, es error de interpolación donde la velocidad cae a cero: la línea se detiene con |V| = 0,075 U∞ ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135,20,100)).
+- **Navier-Stokes.** La línea que pasa por encima del perfil conserva la presión total salvo un 3 % al cruzar la estela lejana; la que pasa junto al intradós la pierde en un 55 % al entrar en la capa límite y la estela ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=T&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,145,20,95)). La presión total de partida es 1,014 y no 1 porque la presión de referencia del dominio no coincide exactamente con la de la corriente libre en el borde de la vista.
+- **Euler subsónico.** Sin choques, la presión total isentrópica no cambia en toda la línea, hasta el remanso. La combinación incompresible, en cambio, crece de 1,014 a 1,067: es el error de usar Bernoulli incompresible a M = 0,5, que en el remanso vale aproximadamente M²/4 ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=0.5&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135)).
+- **Euler supersónico.** En la línea central del cilindro la presión total isentrópica cae en el choque de proa a 0,7185 de su valor, frente a 0,7209 de la relación de choque normal a M = 2; en el diamante, la caída en el choque oblicuo del borde de ataque, 0,9932, coincide con la teórica a la cuarta cifra, y el Mach detrás del choque también. Por encima del perfil la línea cruza abanicos de expansión sin perder presión total, y la pierde de nuevo en los choques del borde de salida ([cilindro](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135,20,95) · [diamante](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=k&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,150,20,120)).
+
+## 17. Reproducibilidad
 
 Los resultados se obtuvieron con el motor de cálculo extraído de la página y ejecutado en Node.js, promediando el último 30 % de cada ventana temporal en los casos incompresibles y las últimas iteraciones en los compresibles. Los tiempos de integración fueron de 45 a 150 tiempos convectivos en Navier-Stokes y entre 4 000 y 21 000 iteraciones en Euler, suficientes para que los coeficientes se estabilizaran salvo donde se indica expresamente lo contrario.
 
-Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren el simulador con la configuración de cada caso. Cada uno se guardó además en un fichero JSON con la configuración, los coeficientes, la historia temporal y las distribuciones de Cp y Cf en la pared, incluidos en [`datos/`](../datos). Las gráficas se generan con los scripts [`plot.py`](../plot.py) y [`plot2.py`](../plot2.py) a partir de esos ficheros; `blasius.npy` contiene la solución de semejanza reintegrada.
+Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren el simulador con la configuración de cada caso. Cada uno se guardó además en un fichero JSON con la configuración, los coeficientes, la historia temporal y las distribuciones de Cp y Cf en la pared, incluidos en [`datos/`](../datos). Las gráficas se generan con los scripts [`plot.py`](../plot.py), [`plot2.py`](../plot2.py), [`plot_arranque.py`](../plot_arranque.py) y [`plot_supersonico.py`](../plot_supersonico.py) a partir de esos ficheros, y [`teoria_supersonica.py`](../teoria_supersonica.py) calcula las referencias teóricas del diamante (θ-β-M, choque-expansión y Ackeret); `blasius.npy` contiene la solución de semejanza reintegrada. Los balances de energía (sección 15) y la herramienta de Bernoulli (sección 16) se comprobaron directamente en el navegador, con el caso en pausa tras el número de pasos indicado; sus enlaces reproducen la configuración.
 
 ## Referencias
 
@@ -563,5 +809,10 @@ Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren e
 13. Coutanceau, M. y Bouard, R. (1977). *Experimental determination of the main features of the viscous flow in the wake of a circular cylinder in uniform translation. Part 1. Steady flow.* Journal of Fluid Mechanics 79, 231. Medidas experimentales del ángulo de separación y de la posición de los vórtices de la burbuja.
 14. Gautier, R., Biau, D. y Lamballais, E. (2013). *A reference solution of the flow over a circular cylinder at Re = 40.* Computers & Fluids. Da `L_w/D = 2,236` y θs = 53,7°. [arXiv:1310.6641](https://arxiv.org/pdf/1310.6641)
 15. *Two-dimensional compressible viscous flow around a circular cylinder.* Recoge para Re = 20 los valores `l_a/d = 0,356`, `l_b/d = 0,425`, `l_r/d = 0,921` y θs = 43,7°. [arXiv:1705.09000](https://arxiv.org/pdf/1705.09000)
+16. Wagner, H. (1925). *Über die Entstehung des dynamischen Auftriebes von Tragflügeln.* Zeitschrift für Angewandte Mathematik und Mechanik 5(1), 17–35.
+17. Jones, R. T. (1940). *The unsteady lift of a wing of finite aspect ratio.* NACA Report 681. Contiene la aproximación exponencial de la función de Wagner usada aquí.
+18. Anderson, J. D. (2021). *Modern Compressible Flow: With Historical Perspective*, 4.ª ed. McGraw-Hill. Relación θ-β-M, expansión de Prandtl-Meyer y teoría de choque-expansión del perfil en diamante.
+19. Ackeret, J. (1925). *Luftkräfte auf Flügel, die mit größerer als Schallgeschwindigkeit bewegt werden.* Zeitschrift für Flugtechnik und Motorluftschiffahrt 16, 72–74. Teoría lineal del perfil supersónico.
+20. Oswatitsch, K. (1956). *Gas Dynamics.* Academic Press. Relación entre el arrastre y el flujo de entropía a través de una superficie que encierra el cuerpo, D·U∞ = T∞Ṡ. Una exposición moderna está en Drela, M. (2014), *Flight Vehicle Aerodynamics*, MIT Press, cap. 5.
 
 [← Guía de uso](02-uso.md) · [Índice](../README.md) · [Siguiente: limitaciones →](04-limitaciones.md)

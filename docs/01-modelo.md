@@ -5,13 +5,13 @@
 
 [← Índice](../README.md) · [Siguiente: guía de uso →](02-uso.md)
 
-La aplicación resuelve dos sistemas de ecuaciones distintos sobre la misma malla, a elección del usuario: las ecuaciones de Navier-Stokes incompresibles y las ecuaciones de Euler compresibles. Todo el cálculo se ejecuta en el navegador, en JavaScript de precisión doble y un solo hilo.
+La aplicación resuelve tres modelos de flujo distintos sobre la misma malla, a elección del usuario: las ecuaciones de Navier-Stokes incompresibles, las ecuaciones de Euler compresibles y el flujo potencial incompresible. Todo el cálculo se ejecuta en el navegador, en JavaScript de precisión doble y un solo hilo.
 
 Las magnitudes son adimensionales. La longitud de referencia es la cuerda del perfil (c = 1) o, en el cilindro, su diámetro D. La densidad de referencia es ρ = 1 y, en el solver compresible, la velocidad del sonido aguas arriba es a∞ = 1.
 
 ## 1. La malla
 
-Ambos solvers usan una malla estructurada de tipo O, formada por `ni` celdas alrededor del cuerpo y `nj` capas en dirección normal. Es una malla **conforme**: el contorno interior de la malla coincide exactamente con la superficie del cuerpo, nodo a nodo, sin fronteras inmersas ni celdas cortadas.
+Los tres modelos usan una malla estructurada de tipo O, formada por `ni` celdas alrededor del cuerpo y `nj` capas en dirección normal. Es una malla **conforme**: el contorno interior de la malla coincide exactamente con la superficie del cuerpo, nodo a nodo, sin fronteras inmersas ni celdas cortadas.
 
 ### Geometrías disponibles
 
@@ -32,9 +32,11 @@ aplicada perpendicularmente a la línea media. Los puntos se distribuyen con ley
 
 **Placa plana** de espesor ajustable entre el 1 % y el 10 %, con los bordes redondeados mediante un filete de radio igual al semiespesor. El espesor nunca es exactamente nulo, porque la malla en O necesita un contorno interior de área no nula.
 
+**Perfil en diamante**: doble cuña simétrica con el espesor máximo t/c en la mitad de la cuerda, ajustable entre el 2 % y el 15 %; cada cara forma con la cuerda un ángulo δ = arctan(t/c). Es el perfil supersónico clásico, con aristas vivas en los bordes de ataque y de salida y en los dos hombros. Los puntos se reparten con ley de coseno en cada una de las cuatro caras, para concentrar nodos en las cuatro aristas.
+
 **Cilindro** de diámetro D ajustable. Las magnitudes adimensionales (Re, Cl, Cd) se definen con D.
 
-**Proyectil** bidimensional: ojiva tangente, cuerpo cilíndrico y base plana con la esquina redondeada. La punta lleva un pequeño redondeo para evitar una singularidad geométrica. **No es un cuerpo de revolución**: es la sección longitudinal extruida, de modo que no debe compararse con datos de proyectiles reales.
+**Proyectil** bidimensional: ojiva tangente, cuerpo cilíndrico y base plana con la esquina redondeada. La punta lleva un redondeo parabólico de radio 0,6 veces el semidiámetro para evitar una singularidad geométrica; donde ese redondeo alcanza el diámetro del cuerpo queda un pequeño codo, hacia x/L ≈ 0,23. Los puntos del contorno se agrupan hacia la nariz y el centro del culote con la ley s − 0,7 sen(2πs)/(2π) del parámetro de longitud de arco: con un reparto uniforme la nariz quedaba resuelta con unas seis celdas y el Cp de remanso se pasaba un 2 % del valor exacto (validación, sección 13). **No es un cuerpo de revolución**: es la sección longitudinal extruida, de modo que no debe compararse con datos de proyectiles reales.
 
 ### Generación
 
@@ -46,7 +48,7 @@ La malla se genera por avance frontal desde la superficie. Cada capa se obtiene 
 
 donde δ₀ es la altura de la primera celda (entre 0,003 y 0,01 cuerdas, según la resolución) y la razón r se ajusta por bisección para que la última capa alcance el radio exterior prescrito. Tras cada avance se aplica un suavizado laplaciano de la capa, con un número de pasadas que aumenta con la distancia a la pared; así la malla, muy ajustada al cuerpo cerca de la pared, se vuelve progresivamente circular en el campo lejano.
 
-El radio exterior es de **10 cuerdas en el solver incompresible** y de **40 cuerdas en el compresible**, donde la influencia del contorno lejano resultó mucho mayor (véase la sección de validación). En Euler se añade además un 10 % de capas radiales.
+El radio exterior es de **10 cuerdas en los modelos incompresibles** (Navier-Stokes y potencial) y de **40 cuerdas en el compresible**, donde la influencia del contorno lejano resultó mucho mayor (véase la sección de validación). En Euler se añade además un 10 % de capas radiales.
 
 ### Resoluciones
 
@@ -245,7 +247,20 @@ No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso 
 - **Coeficiente de fricción** en la pared, y detección de los puntos de separación donde cambia de signo.
 - **Puntos críticos del campo de velocidad**: en la pared, por cambio de signo de la velocidad tangencial en la primera capa de celdas, distinguiendo remanso de separación según el flujo diverja o converja; en el interior, por el **índice de Poincaré** de cada celda, calculado como el giro acumulado del vector velocidad a lo largo de su contorno. Un índice +1 corresponde a un vórtice y −1 a una silla; el signo se corrige con la orientación real de las celdas, que depende de la geometría.
 - **Circulación**: integral de línea de la velocidad sobre una línea de malla a distancia ajustable, comparada con el teorema de Kutta-Joukowski, Cl = 2Γ/(U∞c).
+- **Arranque impulsivo**: el campo inicial es la corriente uniforme, y la primera proyección de presión lo convierte en el flujo potencial **sin circulación**, que es exactamente la condición de partida de un cuerpo puesto en marcha de golpe. Mientras la opción está activa, la malla se genera con un contorno exterior a **30 cuerdas** en lugar de 10, para que la vorticidad desprendida tarde en salir del dominio. Cada 0,05 unidades de tiempo se registran:
+  - la circulación sobre dos líneas de malla: una **cercana**, a distancia ajustable, que encierra el cuerpo pero no la estela, y otra **lejana**, tres capas antes del contorno exterior (a unas 15 cuerdas), que encierra también la vorticidad desprendida. La de la estela se obtiene como diferencia, Γ_estela = Γ_lejano − Γ_cercano;
+  - el **centro de la vorticidad desprendida**, centroide ponderado por área de la vorticidad de signo contrario a la del cuerpo, fuera del contorno cercano y aguas abajo del borde de salida;
+  - el Cl, que se compara con la **función de Wagner** en la aproximación de Jones, φ(s) = 1 − 0,165 e^(−0,0455 s) − 0,335 e^(−0,3 s), con s = 2U∞t/c. La amplitud Cl∞ se ajusta por mínimos cuadrados con los puntos de s ≥ 1, para excluir el pico impulsivo del instante inicial, que corresponde a la masa añadida y en la teoría es una delta.
+- **Volumen de control**: sobre un rectángulo que el usuario dibuja, cada lado se integra con la regla del punto medio en 192 subintervalos, muestreando el campo de la pantalla por interpolación bilineal; los gradientes de velocidad para los esfuerzos viscosos se obtienen por diferencias centradas. Se calculan por lado los flujos de masa, cantidad de movimiento y energía cinética, las fuerzas de presión y viscosas y sus potencias. La fuerza sobre el cuerpo se despeja del balance de cantidad de movimiento, F = −∮p n ds + ∮τ·n ds − ∮ρ(u − U∞)(u·n) ds − d/dt∫ρu dV, con el flujo medido como déficit respecto a la corriente incidente para que el pequeño error de cierre de masa no se multiplique por U∞. El término transitorio se evalúa integrando ρu en el interior y derivando entre instantes separados al menos 0,25 unidades de tiempo; en Euler no se calcula, porque el paso de tiempo local no es físico.
+- **Sonda y número de Strouhal**: la sonda registra en un punto la velocidad, una componente, Cp o la vorticidad. Cuando la señal oscila, el periodo se obtiene de los cruces ascendentes de su media en la segunda mitad de la serie, y St = L/(T·U∞).
+- **Bernoulli a lo largo de una línea de corriente**. La línea se integra sobre el campo muestreado en pantalla, el mismo que usa el volumen de control, con un esquema de Runge-Kutta de segundo orden, dirección normalizada y paso de medio píxel, hacia aguas arriba y hacia aguas abajo del punto pulsado. Se detiene al salir de la vista, al tocar el cuerpo o cuando la velocidad cae por debajo del 2 % de U∞; si el extremo tiene menos del 15 % de U∞ se considera un punto de remanso. En cada punto se interpolan p, u, v, ρ y la vorticidad. En Euler, la presión total isentrópica es p₀ = p(1 + (γ−1)/2·M²)^(γ/(γ−1)), con la presión absoluta y M = |V|/√(γp/ρ). El aviso de flujo no estacionario compara la presión total media a lo largo de la línea entre fotogramas: salta si varía más de 0,005 q∞ por unidad de tiempo adimensional.
+- **Balance de energía en el volumen de control**. Se separa la ecuación de la energía cinética de la de la interna. Los flujos se integran sobre los lados del rectángulo con la misma regla de 192 puntos que la cantidad de movimiento; los términos de volumen, sumando sobre las celdas de la malla cuyo centro cae dentro:
+  - **p∇·v**: la divergencia de cada celda se obtiene con Green-Gauss sobre sus caras (flujo nulo en las de pared); las contribuciones negativas (compresión) y positivas (expansión) se acumulan por separado. En Euler se usa la presión absoluta, igual que en la potencia de presión y en ρe = pₐ/(γ − 1).
+  - **Disipación en Navier-Stokes**: φᵥ = ν[2(∂u/∂x)² + 2(∂v/∂y)² + (∂u/∂y + ∂v/∂x)²] con los gradientes de la malla, por el área de la celda. El residuo del balance de energía cinética es la disipación numérica del esquema.
+  - **Disipación en Euler**: no hay viscosidad, pero sí producción de entropía en choques y por el esquema. Para cada celda se calcula el balance de T∞s = ln(γp/ρ^γ)/(γ(γ − 1)) con flujos de cara centrados, y se multiplica por T/T∞ = γp/ρ para obtener ρT·Ds/Dt. Se atribuye a un choque cuando la celda se comprime con fuerza (−∇·v·h/a > 0,05) y el Mach de ella o de alguna vecina supera 1; el resto se cuenta como numérica. Como contraste, el flujo de entropía por el contorno, T∞∮ρ(s − s∞)(V·n)ds, se compara con D·U∞ (teorema de Oswatitsch).
+  - **Corrección de masa**: en los modelos incompresibles la presión solo está definida salvo una constante, y si el muestreo de los lados deja un caudal residual Σṁ = ∮V·n ds ≠ 0, el balance arrastra un término p₀·Σṁ. Se descuenta, con p₀ medida como la media de p + ½V² sobre el contorno.
 - **Schlieren numérico**: módulo del gradiente de densidad, análogo a una visualización schlieren.
+- **Compresión y expansión p∇·v** (solo Euler): presión absoluta por la divergencia de cada celda, obtenida con Green-Gauss y dividida por su área. Es la densidad del término de intercambio reversible entre energía cinética e interna.
 - **Trazador pasivo**: un escalar φ transportado por el flujo, que resuelve
 
   ```
