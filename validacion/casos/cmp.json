@@ -1,0 +1,1 @@
+[{"tag": "cmp_ns_slip", "code": "2412", "al": 8, "nu": 0.001, "res": 2, "T": 30, "slip": true}, {"tag": "cmp_eu_M05", "code": "2412", "al": 8, "M": 0.5, "res": 2, "it": 20000}]

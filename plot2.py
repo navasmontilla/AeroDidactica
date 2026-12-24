@@ -100,16 +100,12 @@ def fig_transonic():
     xl = np.array([x['xShockLo'] for x in d])
     ax[2].plot(h, xu, 'o-', color=C['sim'], label='extradós')
     ax[2].plot(h, xl, 's-', color=C['alt'], label='intradós')
-    # extrados: no monotono -> banda de dispersion de las 3 mallas mas finas
-    lo, hi = xu[-3:].min(), xu[-3:].max()
-    ax[2].axhspan(lo, hi, color=C['sim'], alpha=.13)
-    ax[2].annotate(f'{xu[-3:].mean():.3f} ± {(hi-lo)/2:.3f}', (0.004, hi), fontsize=7,
-                   color=C['sim'], va='bottom')
-    # intrados: monotono -> extrapolacion lineal en h
-    p = np.polyfit(h[-3:], xl[-3:], 1)
-    ax[2].plot(0, p[1], '*', ms=11, color=C['alt'])
-    ax[2].annotate(f'{p[1]:.3f}', (0, p[1]), fontsize=7, color=C['alt'],
-                   xytext=(5, -9), textcoords='offset points')
+    # ninguno de los dos choques converge de forma monotona: banda de dispersion de las 3 mallas mas finas
+    for xs, col, va in [(xu, C['sim'], 'bottom'), (xl, C['alt'], 'top')]:
+        lo, hi = xs[-3:].min(), xs[-3:].max()
+        ax[2].axhspan(lo, hi, color=col, alpha=.13)
+        ax[2].annotate(f'{xs[-3:].mean():.3f} ± {(hi-lo)/2:.3f}'.replace('.', ','), (0.004, hi if va == 'bottom' else lo),
+                       fontsize=7, color=col, va=va)
     ax[2].set(xlabel=r'$1/\sqrt{N_{celdas}}$', ylabel='x/c del choque',
               title='(c) Posición del choque', xlim=(-.002, None), ylim=(.25, .72))
     ax[2].legend(fontsize=7.5)

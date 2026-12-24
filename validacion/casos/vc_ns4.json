@@ -1,0 +1,1 @@
+[{"tag": "vc_naca_m1", "hash": "shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc", "steps": 3000, "rects": [{"c": "body", "s": [1.04, 0.66]}, {"c": "body", "s": [1.1, 0.66]}]}]

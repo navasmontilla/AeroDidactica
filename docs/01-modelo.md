@@ -46,7 +46,7 @@ La malla se genera por avance frontal desde la superficie. Cada capa se obtiene 
 δⱼ = δ₀ · r^j
 ```
 
-donde δ₀ es la altura de la primera celda (entre 0,003 y 0,01 cuerdas, según la resolución) y la razón r se ajusta por bisección para que la última capa alcance el radio exterior prescrito. Tras cada avance se aplica un suavizado laplaciano de la capa, con un número de pasadas que aumenta con la distancia a la pared; así la malla, muy ajustada al cuerpo cerca de la pared, se vuelve progresivamente circular en el campo lejano.
+donde δ₀ es la altura de la primera celda (entre 0,003 y 0,01 cuerdas, según la resolución) y la razón r se ajusta por bisección para que la última capa alcance el radio exterior prescrito. Tras cada avance se aplica un suavizado laplaciano de la capa, con un número de pasadas que aumenta con la distancia a la pared. Como el suavizado encoge la capa, después se reescala su avance respecto a la anterior para que su radio medio sea el de la capa sin suavizar; sin ese paso el radio real del contorno se quedaba en 6,3 cuerdas en lugar de 10, y en 23,7 en lugar de 40. Con él queda en 10,2 y 40,2 cuerdas en todas las mallas, con la primera celda en su altura nominal; así la malla, muy ajustada al cuerpo cerca de la pared, se vuelve progresivamente circular en el campo lejano.
 
 El radio exterior es de **10 cuerdas en los modelos incompresibles** (Navier-Stokes y potencial) y de **40 cuerdas en el compresible**, donde la influencia del contorno lejano resultó mucho mayor (véase la sección de validación). En Euler se añade además un 10 % de capas radiales.
 
@@ -85,7 +85,7 @@ con densidad unidad, de modo que p es en realidad p/ρ. **No hay modelo de turbu
 
 ### Discretización temporal
 
-Fórmula de diferenciación regresiva de segundo orden (BDF2) con paso fijo Δt = 0,01:
+Fórmula de diferenciación regresiva de segundo orden (BDF2) con paso fijo Δt = 0,01. El esquema completo no es de segundo orden en el tiempo: el flujo convectivo, el gradiente de presión y la corrección diferida se toman del nivel n y la proyección es incremental, de modo que el acoplamiento es formalmente de primer orden en Δt:
 
 ```
 ( 3·uⁿ⁺¹ − 4·uⁿ + uⁿ⁻¹ ) / (2·Δt) + … = 0
@@ -119,7 +119,7 @@ Método de paso fraccionado (proyección incremental) sobre malla colocada:
    ```
    y se corrigen los flujos de cara y las velocidades en los centros.
 
-El sistema de Poisson se resuelve con **gradiente conjugado precondicionado**, con un precondicionador de línea: una factorización tridiagonal exacta (algoritmo de Thomas) en la dirección radial, que es la de mayor relación de aspecto de la malla. Se limita a 60 iteraciones o a una reducción del residuo de cuatro órdenes de magnitud.
+El sistema de Poisson se resuelve con **gradiente conjugado precondicionado**, con un precondicionador de línea: una factorización tridiagonal exacta (algoritmo de Thomas) en la dirección radial, que es la de mayor relación de aspecto de la malla. Se detiene tras 60 iteraciones o cuando `‖r‖² < 10⁻⁴ ‖r₀‖²`, es decir, cuando la norma del residuo ha bajado **dos** órdenes de magnitud. En la práctica manda casi siempre el tope de iteraciones: el cilindro a Re = 100 consume de media 58 de las 60. Apretar la tolerancia a `10⁻⁶` o `10⁻⁸` deja Cl, Cd y el número de Strouhal iguales en las cuatro primeras cifras —en el cilindro a Re = 100, en el NACA 0012 a 10° y en el arranque impulsivo— y cuesta hasta un 50 % más de iteraciones por paso, que restarían fluidez a la simulación en tiempo real.
 
 ### Condiciones de contorno
 
@@ -145,6 +145,15 @@ Se integran la presión y el esfuerzo viscoso sobre las caras de la pared, y se 
 Cl = (Fy·cos α − Fx·sen α) / (½·ρ·U∞²·L)
 Cd = (Fx·cos α + Fy·sen α) / (½·ρ·U∞²·L)
 ```
+
+Con las mismas fuerzas de cara se integra el **momento de cabeceo** respecto al cuarto de cuerda, positivo a encabritar, y de él sale el **centro de presiones**:
+
+```
+Cm,c/4 = Σ (y·Fx − (x − x_c/4)·Fy) / (½·ρ·U∞²·L²)
+x_cp/c = 1/4 − Cm,c/4 / Cn,        Cn = Fy / (½·ρ·U∞²·L)
+```
+
+con (x, y) el centro de cada cara de pared en ejes del cuerpo y Cn la fuerza normal a la cuerda. El momento es el mismo en ejes de viento o de cuerpo, porque el punto de referencia está sobre el eje de giro. Los tres solvers lo calculan, y en el cilindro no se muestra. El centro de presiones solo aparece cuando |Cn| > 0,05: con fuerza normal casi nula se va al infinito.
 
 ## 3. Solver compresible
 
@@ -197,11 +206,11 @@ Se resuelve la función de corriente ψ en lugar del potencial de velocidades φ
 ```
 nabla^2 psi = 0
 psi = cte            en el cuerpo   (la constante la fija la condicion de Kutta)
-psi = U (y cos a - x sin a) - Gamma/(2 pi) ln r     en el contorno exterior
+psi = U (y cos a - x sin a) + Gamma/(2 pi) ln r     en el contorno exterior
 u =  d psi / dy        v = - d psi / dx
 ```
 
-El operador discreto es **el mismo laplaciano** que usa la proyección de presión del solver incompresible —los coeficientes de dos puntos de cada cara, con la corrección no ortogonal aplicada de forma diferida— pero con Dirichlet en la pared y en el contorno exterior en lugar de Neumann. Se resuelve con el mismo gradiente conjugado precondicionado por líneas radiales, con tolerancia mucho más fina (10⁻¹⁶ en el residuo relativo) porque el resultado se compara con soluciones exactas.
+El operador discreto es **el mismo laplaciano** que usa la proyección de presión del solver incompresible —los coeficientes de dos puntos de cada cara, con la corrección no ortogonal aplicada de forma diferida— pero con Dirichlet en la pared y en el contorno exterior en lugar de Neumann. Se resuelve con el mismo gradiente conjugado precondicionado por líneas radiales, con tolerancia mucho más fina, `‖r‖² < 10⁻¹⁶ ‖r₀‖²` (ocho órdenes de magnitud en la norma del residuo), porque el resultado se compara con soluciones exactas. Apurarla más no cambia la circulación más allá de la sexta cifra.
 
 ### Circulación y condición de Kutta
 
@@ -218,13 +227,13 @@ El valor de λ sale de una condición algebraica:
 - **Perfil NACA y placa plana.** Condición de Kutta: la velocidad ha de ser finita en el borde de fuga, lo que equivale a que las velocidades tangenciales a ambos lados sean iguales. En la malla en O el borde de fuga es el nodo `i = 0`, y las dos celdas de pared que lo flanquean son `i = 0` e `i = ni-1`. Imponiendo que sus derivadas normales de ψ se compensen, λ se despeja de una ecuación lineal.
 - **Cilindro y proyectil.** No hay borde de fuga: lo que fija la circulación es la simetría, Γ = 0, y λ se despeja de la misma forma a partir de la circulación de cada modo.
 
-La circulación se obtiene integrando la derivada normal de ψ sobre la pared, `Gamma = -contorno de (d psi / dn) ds`.
+La circulación se obtiene integrando la derivada normal de ψ sobre la pared, `Gamma = contorno de (d psi / dn) ds`. Como en toda la herramienta, Γ se toma **positiva en sentido horario**, el convenio habitual en aerodinámica: un perfil que sustenta tiene Γ > 0 y Kutta-Joukowski se escribe L' = ρ U∞ Γ.
 
 ### Campo lejano
 
 Imponer en el contorno exterior solo la corriente uniforme introduce error, porque el campo de un vórtice decae como 1/r y su función de corriente crece como ln r: a diez cuerdas todavía pesa. Por eso al contorno se le impone corriente uniforme **más vórtice**, con la circulación de la propia solución. Como esa circulación no se conoce de antemano, el par (solución, campo lejano) se itera: converge en dos o tres pasadas, y el modo ψ₂ no hace falta recalcularlo porque no depende del campo lejano.
 
-Con esa corrección el dominio no necesita ser mayor que el de Navier-Stokes: llevarlo de 10 a 25 cuerdas cambia el Cl en un 0,06 % y en cambio empeora el muestreo cerca del cuerpo, porque reparte las mismas celdas sobre más espacio. Se mantiene por tanto en **10 cuerdas**, con lo que los tres modelos comparten exactamente la misma malla y la comparación entre ellos no arrastra ninguna diferencia de discretización.
+Con esa corrección el dominio no necesita ser mayor que el de Navier-Stokes: llevarlo de 10 a 25 cuerdas cambia el Cl en menos de un 0,05 % y en cambio empeora el muestreo cerca del cuerpo, porque reparte las mismas celdas sobre más espacio. Se mantiene por tanto en **10 cuerdas**, con lo que los tres modelos comparten exactamente la misma malla y la comparación entre ellos no arrastra ninguna diferencia de discretización.
 
 ### Presión y velocidad en la pared
 
@@ -280,7 +289,7 @@ No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso 
 | Viscosidad | física + numérica | solo numérica | ninguna |
 | Rotacionalidad | sí | sí (tras los choques) | nula por hipótesis |
 | Orden espacial | 2 (nominal) | 2 (nominal) | 2 (nominal) |
-| Orden temporal | 2 (BDF2) | 1 en tiempo físico (paso local) | no hay tiempo |
+| Orden temporal | BDF2 en la derivada temporal; 1 en el acoplamiento (flujos y presión en el nivel n) | 1 en tiempo físico (paso local) | no hay tiempo |
 | Circulación | resultado del flujo | resultado del flujo | impuesta por Kutta |
 | Contorno exterior | 10 c | 40 c | 10 c |
 

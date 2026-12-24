@@ -1,0 +1,1 @@
+[{"tag": "cyl_eu_M2_m0_s2", "shape": "cyl", "D": 0.4, "M": 2, "res": 0, "it": 8000}, {"tag": "cyl_eu_M2_m1_s2", "shape": "cyl", "D": 0.4, "M": 2, "res": 2, "it": 10000}, {"tag": "cyl_eu_M2_m2_s2", "shape": "cyl", "D": 0.4, "M": 2, "res": 4, "it": 10000}, {"tag": "cyl_eu_M3_m1_s2", "shape": "cyl", "D": 0.4, "M": 3, "res": 2, "it": 10000}]

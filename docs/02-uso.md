@@ -13,7 +13,7 @@ Todo el cálculo ocurre en el equipo del usuario y en un solo hilo. En un portá
 
 ## Disposición de la pantalla
 
-A la izquierda está la animación, con la barra de color y sus límites debajo, una línea de texto con los valores instantáneos y la fila de descargas. A la derecha, el panel de controles. Debajo de la animación aparecen, cuando se activan, los paneles de las herramientas: capa límite, sonda y series temporales, arranque impulsivo, volumen de control y Bernoulli. En pantallas estrechas el panel de controles se coloca debajo.
+A la izquierda está la animación, con la barra de color y sus límites debajo, una línea de texto con los valores instantáneos y la fila de descargas. A la derecha, el panel de controles, encabezado por el logo, que abre esta documentación en una pestaña nueva. Debajo de la animación aparecen, cuando se activan, los paneles de las herramientas: capa límite, sonda y series temporales, arranque impulsivo, volumen de control y Bernoulli. En pantallas estrechas el panel de controles se coloca debajo.
 
 ![Disposición de la aplicación](img/captura-completa.png)
 
@@ -30,11 +30,11 @@ El tercer modelo existe sobre todo para **comparar**. El mismo perfil, el mismo 
 | modelo | Cl | Cd |
 |---|---|---|
 | Potencial | 1,220 | 0,002 |
-| Navier-Stokes, Re = 1000, pared con deslizamiento | 0,971 | 0,049 |
-| Navier-Stokes, Re = 1000, sin deslizamiento | 0,381 | 0,149 |
-| Euler, M∞ = 0,5 | 1,362 | 0,025 |
+| Navier-Stokes, Re = 1000, pared con deslizamiento | 0,997 | 0,047 |
+| Navier-Stokes, Re = 1000, sin deslizamiento | 0,383 | 0,149 |
+| Euler, M∞ = 0,5 | 1,376 | 0,024 |
 
-Se lee de arriba abajo como un inventario de lo que va añadiendo cada física: el potencial da la sustentación «ideal» y arrastre nulo; quitar la hipótesis de irrotacionalidad pero no la pared libre cuesta un 20 % de sustentación; añadir la condición de no deslizamiento cuesta otro 60 %; y la compresibilidad a M∞ = 0,5 la aumenta un 12 %, cerca del factor de Prandtl-Glauert.
+Se lee de arriba abajo como un inventario de lo que va añadiendo cada física: el potencial da la sustentación «ideal» y arrastre nulo; quitar la hipótesis de irrotacionalidad pero no la pared libre cuesta un 18 % de sustentación; añadir la condición de no deslizamiento cuesta otro 62 %; y la compresibilidad a M∞ = 0,5 la aumenta un 13 %, cerca del factor de Prandtl-Glauert.
 
 **Condición en la pared** (solo en Navier-Stokes; en los otros dos modelos la pared es siempre de deslizamiento) permite comparar no deslizamiento con deslizamiento, lo que equivale a activar o desactivar la capa límite sin cambiar nada más. Es una comparación muy directa para ver cuánto de lo que ocurre se debe a la viscosidad en la pared.
 
@@ -44,7 +44,7 @@ El desplegable **Geometría** ofrece cinco cuerpos, y debajo aparecen solo los c
 
 | Geometría | Controles propios | Notas |
 |---|---|---|
-| Perfil NACA | cuatro dígitos | admite cualquier combinación; el espesor mínimo efectivo es del 4 % |
+| Perfil NACA | cuatro dígitos | curvatura de 0 a 6 %, con su máximo entre 0,2 y 0,8 cuerdas (segundo dígito de 2 a 8; 0 si el perfil es simétrico), y espesor del 4 al 40 %; un código fuera de rango se rechaza con un aviso |
 | Placa plana | espesor, del 1 % al 10 % | bordes redondeados |
 | Perfil en diamante | espesor, del 2 % al 15 % | doble cuña simétrica; pensado para el régimen supersónico |
 | Cilindro | diámetro D | Re, Cl y Cd se definen con D; el ángulo de ataque y la polar se desactivan |
@@ -104,7 +104,7 @@ Los deslizadores limitan la viscosidad entre 4·10⁻⁴ y 5·10⁻², y la velo
 | Sustentación y resistencia por unidad de envergadura | `L' = Cl · ½ρU²c`,  `D' = Cd · ½ρU²c` |
 | Presión en un punto | `p − p∞ = Cp · ½ρU²` |
 | Velocidad local | `V_real = (V_sim / U_sim) · U_real` |
-| Tiempo | `t_real = t* · c/U`, con `t*` el valor «t U/c» que muestra la pantalla |
+| Tiempo | `t_real = t* · c/U`, con `t*` el valor «t U/c» que muestra la pantalla (en el cilindro, `c` es el diámetro D) |
 | Frecuencia de desprendimiento | `f = St · U/L`, con el St que calcula la sonda |
 | Vorticidad | `ω_real = (ω_sim / U_sim) · U_real / c_real` |
 
@@ -136,6 +136,7 @@ Las demás casillas activan los elementos superpuestos:
 
 - **Líneas de corriente** y **partículas**, que muestran la topología y el movimiento del flujo. Las partículas hacen visible que el fluido del extradós y el del intradós no llegan a la vez al borde de salida.
 - **Presiones sobre el perfil**: flechas normales a la superficie, de longitud proporcional al valor absoluto de Cp. Las blancas, hacia fuera, son succión; las rojas, hacia dentro, sobrepresión.
+- **Fuerza resultante (L, D, R)**: la suma de todas esas fuerzas de presión y rozamiento, dibujada como una flecha **R** con origen en el centro de presiones sobre la cuerda y descompuesta en la sustentación **L**, perpendicular a la corriente, y el arrastre **D**, paralelo a ella. Las tres se escalan con Cl y Cd, de modo que la inclinación de R muestra a simple vista la eficiencia L/D. Una línea discontinua marca la recta de acción de R, y un pequeño recuadro en la esquina inferior derecha da la eficiencia L/D. En el cilindro la flecha nace en el centro.
 - **Gráfica Cp(x/c)** en la esquina superior derecha, con el extradós en rojo y el intradós en azul, según la convención aerodinámica de Cp negativo hacia arriba. En modo compresible se añade la línea discontinua de Cp\*, el valor sónico: los puntos por encima tienen flujo local supersónico.
 - **Malla**, para ver el refinamiento real cerca de la pared.
 
@@ -175,7 +176,7 @@ Bajo la animación, siete enlaces discretos descargan los datos en CSV:
 | Enlace | Contenido |
 |---|---|
 | superficie (Cp, Cf) | `x_c`, `y_c`, `Cp`, `Cf` y la cara (extradós o intradós) |
-| polar | `alpha_deg`, `Cl`, `Cd` para cada punto calculado |
+| polar | `alpha_deg`, `Cl`, `Cd`, `Cm_c4` para cada punto calculado |
 | capa límite | `y_c`, `ut_U` y la variable de semejanza `eta` del perfil seleccionado |
 | series temporales | `t_U_c` (o `iteracion`), `Cl`, `Cd` y la señal de la sonda si está colocada |
 | arranque | `t_U_c`, `s_2Ut_c`, `Cl`, `Cd`, las circulaciones cercana, lejana y de la estela, el `Cl` de Wagner ajustado y la distancia del vórtice de arranque |
@@ -254,7 +255,7 @@ La casilla **Puntos de remanso** localiza automáticamente los puntos críticos 
 | Círculo azul | **vórtice**: centro de una recirculación |
 | Aspa roja | **silla**: punto donde se cierra una burbuja o se separan dos recirculaciones |
 
-Los de pared se obtienen del cambio de signo de la velocidad tangencial en la primera capa de celdas, interpolando la posición, y se distinguen entre remanso y separación según el flujo diverja o converja. Los del interior del fluido se obtienen del **índice de Poincaré** de cada celda: se recorre el contorno sumando el giro del vector velocidad, y un giro total de ±360° indica que hay un punto crítico dentro, con el signo diciendo si es un vórtice o una silla.
+Los de pared se obtienen del cambio de signo de la velocidad tangencial en la primera capa de celdas, interpolando la posición, y se distinguen entre remanso y separación según el flujo diverja o converja. En flujo potencial y en Euler, sin capa límite que pueda separarse, todo cambio de signo en la pared se marca como remanso. Los del interior del fluido se obtienen del **índice de Poincaré** de cada celda: se recorre el contorno sumando el giro del vector velocidad, y un giro total de ±360° indica que hay un punto crítico dentro, con el signo diciendo si es un vórtice o una silla.
 
 **Paso a paso**
 
@@ -310,7 +311,7 @@ El flujo de cantidad de movimiento se mide como **déficit respecto a la corrien
 
 El resultado se presenta como `Cd` y `Cl` deducidos del balance, junto a los que la herramienta calcula integrando la presión y la fricción sobre la pared, y la diferencia relativa entre ambos. Son dos caminos independientes hacia la misma fuerza: **la diferencia entre ellos no es un error de la herramienta, sino la medida del error de discretización de la solución**.
 
-**En flujo potencial.** El panel cambia tres filas, porque tres de las magnitudes dejan de tener sentido. Los esfuerzos y la potencia viscosos salen **cero exacto**, no aproximado. El término transitorio aparece como *no aplica*, porque el campo no evoluciona. Y en lugar de la disipación interior se muestra el **cierre de energía**: la misma combinación de flujo de energía cinética y potencia de presión que en los otros modelos daba la disipación, pero que aquí debe anularse, porque Bernoulli se conserva en todo el campo. Lo que se lea en esa casilla es, por tanto, una medida directa del error de muestreo, igual que lo es el arrastre del balance, que también vale cero exactamente. Con un volumen de 2,3 cuerdas sobre el NACA 2412 a 8°, el arrastre del balance sale −0,000 y el cierre de energía 9·10⁻⁵ una vez descontado el error de masa, mientras los tres caminos hacia la sustentación —pared, balance y Kutta-Joukowski— coinciden dentro del 0,5 %.
+**En flujo potencial.** El panel cambia tres filas, porque tres de las magnitudes dejan de tener sentido. Los esfuerzos y la potencia viscosos salen **cero exacto**, no aproximado. El término transitorio aparece como *no aplica*, porque el campo no evoluciona. Y en lugar de la disipación interior se muestra el **cierre de energía**: la misma combinación de flujo de energía cinética y potencia de presión que en los otros modelos daba la disipación, pero que aquí debe anularse, porque Bernoulli se conserva en todo el campo. Lo que se lea en esa casilla es, por tanto, una medida directa del error de muestreo, igual que lo es el arrastre del balance, que también vale cero exactamente. Con un volumen de 2,3 cuerdas sobre el NACA 2412 a 8°, el arrastre del balance sale −0,000 y el cierre de energía 1·10⁻⁴ una vez descontado el error de masa, mientras los tres caminos hacia la sustentación —pared, balance y Kutta-Joukowski— coinciden dentro del 0,7 %.
 
 **Dónde colocar el rectángulo.** El tamaño importa, y no de forma monótona. Si los lados pasan pegados al perfil atraviesan la zona de gradientes fuertes y el balance se degrada mucho: con un volumen de 1,04 × 0,66 cuerdas el error llega al 27 % en el arrastre y al 30 % en la sustentación. A partir de 1,4 cuerdas de anchura la sustentación converge y el resultado deja de depender del tamaño. La herramienta muestra el **margen**, la distancia mínima entre el perfil y los lados, y avisa cuando baja de un cuarto de cuerda.
 
@@ -320,7 +321,7 @@ Además se muestran:
 
 - **Cierre de masa**, con el residuo en porcentaje del caudal.
 - **Término transitorio** `d/dt ∫ρV dV`, que es el que hace falta para cerrar el balance cuando el flujo no es estacionario, como en la calle de Kármán. En el modelo de Euler no se calcula, porque el paso de tiempo local hace que la evolución intermedia no sea física.
-- **Circulación** `Γ = ∮V·dl` sobre el mismo contorno, con el `Cl` que predice Kutta-Joukowski. Es un tercer camino hacia la sustentación, independiente de los otros dos.
+- **Circulación** sobre el mismo contorno, en sentido horario como en el resto de la herramienta (`Γ = −∮V·dl` con el recorrido antihorario, positiva cuando el cuerpo sustenta), con el `Cl` que predice Kutta-Joukowski. Es un tercer camino hacia la sustentación, independiente de los otros dos.
 - **Disipación interior**, despejada del balance de energía mecánica a partir de las tres filas de energía de la tabla:
 
 ```
@@ -356,7 +357,7 @@ Bajo la caja se dan los dos cierres. El de la energía cinética debe anularse; 
 
 ![Pestaña de balance de energía, NACA 0012 a M = 0,8](img/balance_energia.png)
 
-*NACA 0012 en Euler, M = 0,8, α = 2°. La compresión y la expansión (ámbar) son los términos mayores y casi se cancelan; la disipación (rosa) sale en un 92 % del choque.*
+*NACA 0012 en Euler, M = 0,8, α = 2°. La compresión y la expansión (ámbar) son los términos mayores y casi se cancelan; la disipación (rosa) sale en un 90 % del choque.*
 
 ![Pestaña de diagrama de flujos de energía, mismo caso](img/flujos_energia.png)
 
@@ -379,7 +380,7 @@ La diferencia entre ambos Cl no es un error del programa: Kutta-Joukowski es un 
 
 ### Arranque impulsivo
 
-La casilla **Arranque impulsivo** (solo en Navier-Stokes) reinicia el flujo desde el reposo, como si el cuerpo se pusiera en marcha de golpe, y sigue lo que ocurre en los primeros instantes. Mientras está activa el contorno exterior se aleja a 30 cuerdas, para que la vorticidad desprendida no salga del dominio antes de tiempo; al desmarcarla, la malla vuelve a la normal y el flujo se reinicia.
+La casilla **Arranque impulsivo** (solo en Navier-Stokes) reinicia el flujo desde el reposo, como si el cuerpo se pusiera en marcha de golpe, y sigue lo que ocurre en los primeros instantes. Mientras está activa el contorno exterior se aleja a 30 cuerdas, para que la vorticidad desprendida no salga del dominio antes de tiempo; al desmarcarla, la malla vuelve a la normal y el flujo se reinicia. Cambiar el ángulo de ataque con la casilla activa es un arranque nuevo: el flujo vuelve al reposo y las curvas empiezan de cero.
 
 Sobre la animación aparece un contorno discontinuo amarillo, el **contorno cercano**, cuya distancia fija el mismo deslizador que la casilla de circulación, y un recuadro con el tiempo adimensional, la variable s = 2U∞t/c (semicuerdas recorridas), la circulación en el contorno cercano, la de la estela y la total, y la distancia del centro de la vorticidad desprendida al borde de salida, que se marca en rosa mientras está a la vista. Debajo se abre un panel con dos gráficas frente a s:
 
@@ -420,7 +421,7 @@ Las semillas de las líneas viajan en el enlace del caso, en el parámetro `brs`
 
 ![Panel de Bernoulli del mismo caso](img/bernoulli_ns.png)
 
-*NACA 2412 a 8°, Re = 1000. La línea blanca pasa junto al intradós y entra en la estela: pierde un 55 % de la presión total. La magenta, por encima, la conserva ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=T&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,145,20,95)).*
+*NACA 2412 a 8°, Re = 1000. La línea blanca pasa junto al intradós y entra en la estela: pierde un 56 % de la presión total. La magenta, por encima, la conserva ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=T&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,145,20,95)).*
 
 ![Panel de Bernoulli en el diamante a M = 2](img/bernoulli_diamante.png)
 
@@ -428,7 +429,7 @@ Las semillas de las líneas viajan en el enlace del caso, en el parámetro `brs`
 
 ## Lectura de los valores
 
-La línea bajo la animación muestra, en incompresible, el número de Reynolds, Cl, Cd, el arrastre y la sustentación con dimensiones y el tiempo adimensional transcurrido; en compresible, el Mach, Cl, Cd y el número de iteración; en flujo potencial, Cl, Cd, la circulación Γ y el Cl que da Kutta-Joukowski con ella.
+La línea bajo la animación muestra, en incompresible, el número de Reynolds, Cl, Cd, el arrastre y la sustentación con dimensiones y el tiempo adimensional transcurrido; en compresible, el Mach, Cl, Cd y el número de iteración; en flujo potencial, Cl, Cd, la circulación Γ (horaria) y el Cl que da Kutta-Joukowski con ella. En los tres, salvo en el cilindro, añade el coeficiente de momento respecto al cuarto de cuerda, Cm c/4, y la posición del centro de presiones, x_cp/c.
 
 Los botones del final del panel gobiernan la sesión: **Reiniciar flujo** vuelve a empezar el cálculo con la configuración actual, **Reiniciar configuración** devuelve además todos los controles a sus valores iniciales y borra la polar, el punto de capa límite, la sonda y las series acumuladas, y **Pausar** detiene el avance sin perder nada.
 
@@ -470,7 +471,7 @@ El resultado es contraintuitivo y merece discutirse en clase: sin fricción en l
 
 **Onda de proa del proyectil.** Con la geometría de proyectil, modo Euler y el campo de schlieren numérico, subir el Mach desde 1,2 hasta 3. La punta es redondeada, así que la onda de proa está siempre separada; conviene fijarse en cómo la distancia de separación se reduce y la onda se cierra sobre el cuerpo al aumentar M. Lejos del proyectil, las ondas débiles tienden al ángulo de Mach: midiendo su inclinación sobre la pantalla y comparándola con μ = arcsin(1/M∞) —30° a M = 2, 19,5° a M = 3— se obtiene una verificación cuantitativa inmediata.
 
-**Arrastre de onda.** Con el mismo proyectil a α = 0°, anotar Cd a M = 0,6 y a M = 2: pasa de 0,062 a 0,234. No hay viscosidad en el modelo, de manera que ese aumento es arrastre de onda puro, la energía que se lleva el sistema de choques. Es un buen punto de partida para discutir por qué un proyectil o un avión supersónico necesitan mucha más potencia que su equivalente subsónico. Conviene advertir que el valor subsónico no es cero porque el culote es romo: el flujo no se cierra detrás y aparece arrastre de base, otra discusión interesante en sí misma.
+**Arrastre de onda.** Con el mismo proyectil a α = 0°, anotar Cd a M = 0,6 y a M = 2: pasa de 0,062 a 0,233. No hay viscosidad en el modelo, de manera que ese aumento es arrastre de onda puro, la energía que se lleva el sistema de choques. Es un buen punto de partida para discutir por qué un proyectil o un avión supersónico necesitan mucha más potencia que su equivalente subsónico. Conviene advertir que el valor subsónico no es cero porque el culote es romo: el flujo no se cierra detrás y aparece arrastre de base, otra discusión interesante en sí misma.
 
 **Choque oblicuo y teoría de Ackeret.** Perfil en diamante del 6 % a M = 2 y α = 4°, con el campo de Mach local. En el borde de ataque nacen dos choques oblicuos, más fuerte el del intradós, que desvía la corriente 7,4°, y en los hombros dos abanicos de expansión de Prandtl-Meyer; la gráfica de Cp muestra las cuatro caras como cuatro mesetas. El alumnado puede medir el ángulo del choque sobre la pantalla y compararlo con el diagrama θ-β-M: 36,6° según la teoría. Después, barrer α de 0° a 10°: el Cl crece linealmente como predice Ackeret, Cl = 4α/√(M² − 1), y el Cd, que es arrastre de onda puro, crece con α², con un mínimo en α = 0 que no es nulo porque el espesor ya cuesta 4(t/c)²/√(M² − 1). A α = 10° y M = 3 la teoría lineal ya se queda un 4 % corta en sustentación y un 6 % en arrastre, mientras la de choque-expansión sigue a la simulación al 0,3 %. La pregunta para el alumnado: ¿por qué el arrastre de onda de un perfil supersónico depende del cuadrado del espesor? Para cerrar, el caso límite: con el diamante del 12 % a M = 1,5 y α = 8°, el intradós desvía la corriente 14,8°, más que los 12,1° que admite un choque oblicuo a ese Mach, y el choque se desprende del borde de ataque ([abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=1.5&al=8&U=1&nu=-2.8&res=2&wall=slip&fld=s&tp=2&td=12&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=gp)).
 
@@ -480,15 +481,15 @@ El resultado es contraintuitivo y merece discutirse en clase: sin fricción en l
 
 **El balance de fuerzas, comprobado.** Con un NACA 2412 a 8° y Re = 1000, activar el volumen de control y dibujar un rectángulo amplio que encierre el perfil con holgura, de unas dos cuerdas de ancho. La herramienta ofrece entonces tres caminos independientes hacia la sustentación: integrar la presión y la fricción sobre la pared, aplicar el balance integral sobre el contorno, y Kutta-Joukowski a partir de la circulación. Los tres coinciden dentro del 2 %. La tabla es la primera pestaña del panel, «Flujos, fuerzas y potencias»; sus filas de energía y potencia, marcadas con color, alimentan las dos actividades siguientes. Conviene recorrerla término a término y preguntar de dónde sale cada número: qué lado aporta el flujo de masa que entra, cuál lo devuelve, por qué la suma de la fila de masa debe anularse y qué significaría que no lo hiciera. Es una de las pocas ocasiones en que el alumnado ve que el teorema del momento que ha estudiado en pizarra da el mismo número que la fuerza sobre el cuerpo.
 
-**Adónde va la energía.** Con el mismo caso y el mismo volumen, abrir la pestaña «Balance de energía». Entra energía cinética por el flujo neto, 0,013, y sobre todo por la potencia de presión, 0,056: el aire se frena contra el perfil y la presión trabaja sobre él. Como el fluido es incompresible, p∇·v vale cero, y la única vía de la energía cinética hacia la interna es la disipación viscosa, la flecha rosa, que siempre baja. La herramienta la calcula con los gradientes de la malla: 0,050, frente a 0,069 que según el balance pierde la energía cinética. La diferencia es la disipación numérica del esquema, y el alumnado puede comprobarlo moviendo el deslizador de malla: pasa del 45 % al 27 % y al 15 % de la pérdida. Dos preguntas para cerrar: por qué la disipación solo puede ir de cinética a interna, y adónde va el tercio de D·U∞ que no se disipa dentro del rectángulo. La respuesta a la segunda está en el lado derecho: sale como déficit de energía cinética de la estela, que se disiparía más abajo ([abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1&vcv=a)).
+**Adónde va la energía.** Con el mismo caso y el mismo volumen, abrir la pestaña «Balance de energía». Entra energía cinética por el flujo neto, 0,011, y sobre todo por la potencia de presión, 0,057: el aire se frena contra el perfil y la presión trabaja sobre él. Como el fluido es incompresible, p∇·v vale cero, y la única vía de la energía cinética hacia la interna es la disipación viscosa, la flecha rosa, que siempre baja. La herramienta la calcula con los gradientes de la malla: 0,050, frente a 0,069 que según el balance pierde la energía cinética. La diferencia es la disipación numérica del esquema, y el alumnado puede comprobarlo moviendo el deslizador de malla: pasa del 45 % al 27 % y al 15 % de la pérdida. Dos preguntas para cerrar: por qué la disipación solo puede ir de cinética a interna, y adónde va el tercio de D·U∞ que no se disipa dentro del rectángulo. La respuesta a la segunda está en el lado derecho: sale como déficit de energía cinética de la estela, que se disiparía más abajo ([abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.vc&vcr=33.6,24.3,432.0,251.1&vcv=a)).
 
-**Compresión y expansión.** Diamante del 6 % en Euler a M = 2 y α = 4°, con el campo «Compresión y expansión p∇·v» y el mismo volumen. El campo pinta de azul donde el gas se comprime y cede energía cinética a la interna, en los choques de los bordes de ataque y de salida, y de rojo donde se expande y la devuelve, en los abanicos de los hombros. En la pestaña «Balance de energía» esas dos zonas son las dos flechas ámbar de sentido opuesto: compresión 0,474 y expansión 0,511, veinte veces la disipación, que vale 0,025 y sale en un 72 % de los choques. El diagrama de flujos lo deja aún más claro: la banda de expansión es la única que vuelve de la energía interna a la cinética. La idea que conviene fijar es que p∇·v es un intercambio **reversible**, en los dos sentidos y casi compensado, mientras que la disipación solo va en uno. Para el alumnado: si compresión y expansión casi se cancelan, ¿qué término obliga al perfil a gastar potencia? Un matiz que sale solo: dentro del volumen se disipa un tercio de D·U∞; el resto sale con las ondas por arriba y por abajo, y se disiparía lejos ([abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=k&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=vc&vcr=33.6,24.3,432.0,251.1&vcv=a)).
+**Compresión y expansión.** Diamante del 6 % en Euler a M = 2 y α = 4°, con el campo «Compresión y expansión p∇·v» y el mismo volumen. El campo pinta de azul donde el gas se comprime y cede energía cinética a la interna, en los choques de los bordes de ataque y de salida, y de rojo donde se expande y la devuelve, en los abanicos de los hombros. En la pestaña «Balance de energía» esas dos zonas son las dos flechas ámbar de sentido opuesto: compresión 0,469 y expansión 0,510, veinte veces la disipación, que vale 0,025 y sale en un 74 % de los choques. El diagrama de flujos lo deja aún más claro: la banda de expansión es la única que vuelve de la energía interna a la cinética. La idea que conviene fijar es que p∇·v es un intercambio **reversible**, en los dos sentidos y casi compensado, mientras que la disipación solo va en uno. Para el alumnado: si compresión y expansión casi se cancelan, ¿qué término obliga al perfil a gastar potencia? Un matiz que sale solo: dentro del volumen se disipa un tercio de D·U∞; el resto sale con las ondas por arriba y por abajo, y se disiparía lejos ([abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=k&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=vc&vcr=33.6,24.3,432.0,251.1&vcv=a)).
 
-**Influencia de la forma del volumen de control.** Con el mismo caso, el balance en el eje vertical da la sustentación como suma de dos términos: el flujo neto de cantidad de movimiento vertical a través de los lados y la integral de presión sobre ellos. Con un volumen de 2,3 × 1,3 cuerdas el reparto es 38 % y 62 %. Con uno ancho y bajo, de 2,6 × 0,6 cuerdas, cuyos lados superior e inferior pasan más cerca del perfil, la sustentación total no cambia —0,381 frente a 0,381— pero el reparto pasa a 16 % y 84 %. El reparto depende solo de dónde se colocan las fronteras; no dice nada sobre el origen físico de la sustentación. Para el alumnado: ¿cómo cambiará con un volumen alto y estrecho? Basta con dibujarlo y comprobarlo.
+**Influencia de la forma del volumen de control.** Con el mismo caso, el balance en el eje vertical da la sustentación como suma de dos términos: el flujo neto de cantidad de movimiento vertical a través de los lados y la integral de presión sobre ellos. Con un volumen de 2,3 × 1,3 cuerdas el reparto es 37 % y 63 %. Con uno ancho y bajo, de 2,6 × 0,6 cuerdas, cuyos lados superior e inferior pasan más cerca del perfil, la sustentación total no cambia —0,383 frente a 0,383— pero el reparto pasa a 14 % y 86 %. El reparto depende solo de dónde se colocan las fronteras; no dice nada sobre el origen físico de la sustentación. Para el alumnado: ¿cómo cambiará con un volumen alto y estrecho? Basta con dibujarlo y comprobarlo.
 
 ![El mismo caso con un volumen ancho y bajo](img/volumen_control_ancho.png)
 
-*El mismo caso con un volumen de 2,6 × 0,6 cuerdas: la sustentación total no cambia, pero el flujo de cantidad de movimiento pasa de aportar el 38 % al 16 %.*
+*El mismo caso con un volumen de 2,6 × 0,6 cuerdas: la sustentación total no cambia, pero el flujo de cantidad de movimiento pasa de aportar el 37 % al 14 %.*
 
 **Dónde falla el balance.** Partiendo del caso anterior, encoger el rectángulo hasta que los lados pasen casi rozando el perfil. Con 1,04 × 0,66 cuerdas el balance da Cl = 0,27 frente a 0,38, un error del 30 %. Los lados cruzan entonces la región de gradientes fuertes, donde la malla y el muestreo pierden precisión. Agrandándolo poco a poco se ve recuperar el valor correcto y estabilizarse. La lección es que un balance integral vale lo que valga la resolución de la frontera por donde se integra.
 
@@ -510,9 +511,13 @@ El resultado es contraintuitivo y merece discutirse en clase: sin fricción en l
 
 **Una polar sin pérdida.** NACA 2412 en potencial. Pulsar «Calcular polar» y esperar unos ocho segundos: el barrido completo de −4° a 20°. La polar sale perfectamente recta hasta los 20°, paralela a la teoría de perfil delgado y un poco por encima de ella por el espesor del perfil. No hay pérdida, ni la habrá por mucho que se suba el ángulo: el modelo no tiene ningún mecanismo con el que producirla, porque la pérdida nace de la separación y la separación nace de la viscosidad.
 
+### Fuerza resultante y eficiencia
+
+**Cuánto cuesta sustentar.** NACA 2412 a 4°, Re ≈ 2500, el máximo de la herramienta, sin deslizamiento, con «Presiones sobre el perfil» y «Fuerza resultante» activadas. Anotar L/D cuando se estabilice, pasar después la pared a deslizamiento y, por último, el solver a flujo potencial. La flecha amarilla R es la suma de todas las flechas de presión y rozamiento. Nace en el centro de presiones y se descompone en L, perpendicular a la corriente, y D, paralela a ella. Sin deslizamiento, a un Reynolds tan bajo, la capa límite es gruesa: el arrastre llega a casi la mitad de la sustentación y R se inclina 23° hacia atrás (L/D = 2,3; Cl 0,200, Cd 0,086). Con deslizamiento la sustentación se triplica, el arrastre se divide por cinco y R queda casi vertical, a 1,4° (L/D = 40; Cl 0,636, Cd 0,016): así es un perfil eficiente. En potencial el arrastre desaparece y R es perpendicular a la corriente (Cl 0,742, Cd < 0,001). El centro de presiones pasa de 0,28 c a 0,34 c y 0,33 c. Un perfil real a Reynolds de vuelo alcanza eficiencias del orden de 100, más cerca del caso con deslizamiento que del viscoso de la herramienta. Pregunta para el alumnado: L/D es también el planeo, los metros que avanza un velero por cada metro que desciende; ¿cuánto avanzaría desde 1000 m con cada uno de los tres perfiles?
+
 ### Todos los casos, con su enlace
 
-Las veintisiete actividades tienen enlace que abre el simulador ya configurado. Sirven para repartir en clase un caso montado, para pegarlos en un guion de prácticas o para volver a uno concreto más adelante. Los de la 16 a la 20 llevan además el rectángulo del volumen de control ya colocado, y los de la 17 y la 18 abren directamente la pestaña del balance de energía.
+Las veintiocho actividades tienen enlace que abre el simulador ya configurado. Sirven para repartir en clase un caso montado, para pegarlos en un guion de prácticas o para volver a uno concreto más adelante. Los de la 16 a la 20 llevan además el rectángulo del volumen de control ya colocado, y los de la 17 y la 18 abren directamente la pestaña del balance de energía.
 
 | # | Actividad | Qué se monta | Caso |
 |---|---|---|---|
@@ -543,6 +548,7 @@ Las veintisiete actividades tienen enlace que abre el simulador ya configurado. 
 | 25 | La paradoja de d'Alembert | Por qué el flujo ideal no arrastra | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-3.00&res=2&wall=slip&fld=q&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.cp2) |
 | 26 | Kutta, de cerca | Qué fija la circulación | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=0012&solver=p&mach=0.8&al=10&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.cp2.gc) |
 | 27 | Una polar sin pérdida | El límite del modelo ideal | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=p&mach=0.8&al=14&U=1&nu=-3.00&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx) |
+| 28 | Cuánto cuesta sustentar | Fuerza resultante y eficiencia L/D | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=4&U=1&nu=-3.40&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.fx.dp.fr) |
 
 Las actividades 22 y 23 no se apoyan en una configuración única: el enlace abre un punto de partida razonable, el cilindro al Reynolds más alto que alcanza la herramienta en un caso y el transónico en la malla más gruesa en el otro.
 

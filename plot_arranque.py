@@ -18,7 +18,7 @@ ax[1].set_xlabel('s = 2Ut/c'); ax[1].set_ylabel('Γ'); ax[1].legend(fontsize=7.5
 for k,col,lab in [('r3',C['sim'],'malla 160 × 54'),('r1',C['third'],'malla 96 × 38')]:
     H=[q for q in d[k]['H'] if q[4] is not None and 2*q[0]<=22]; t=np.array([q[0] for q in H]); x=np.array([q[4] for q in H])
     ax[2].plot(t,x,color=col,label=lab)
-t=np.linspace(0,11,50); ax[2].plot(t,t,'--',color=C['ref'],lw=1,label='U t'); ax[2].plot(t,.75*t,':',color=C['ref'],lw=1,label='0,75 U t')
+t=np.linspace(0,11,50); ax[2].plot(t,t,'--',color=C['ref'],lw=1,label='U t'); ax[2].plot(t,.7*t,':',color=C['ref'],lw=1,label='0,7 U t')
 ax[2].set_xlabel('t U/c'); ax[2].set_ylabel('distancia al borde de salida (c)'); ax[2].legend(fontsize=7.5); ax[2].set_title('(c) Centro de la vorticidad desprendida',fontsize=9)
 fig.savefig('docs/img/arranque_wagner.png',bbox_inches='tight')
 for k in d:
