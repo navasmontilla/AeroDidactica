@@ -1,0 +1,1 @@
+[{"tag": "t_a3_r2_T", "shape": "cyl", "D": 0.4, "nu": 0.02, "om": 3, "res": 2, "T": 150}, {"tag": "t_a3_r2_R25_T", "shape": "cyl", "D": 0.4, "nu": 0.02, "om": 3, "res": 2, "T": 150, "rpns": 25}, {"tag": "t_a3_r2_R5_T", "shape": "cyl", "D": 0.4, "nu": 0.02, "om": 3, "res": 2, "T": 150, "rpns": 5}]

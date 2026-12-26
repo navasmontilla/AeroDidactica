@@ -79,3 +79,7 @@ Otros ficheros:
 - `pot_*.json`, `cmp_*.json`, `naca_eu_M08_R*.json`, `cyl_eu_*_s2.json`: flujo potencial, comparación entre modelos, contorno exterior en Euler y onda de proa con la medida interpolada.
 
 Todos se generan con los scripts de [`../validacion`](../validacion).
+
+## `giro/`: cilindro giratorio
+
+`g<Re>_a<α>_r<malla>.json` con Navier-Stokes (Re = 20, 100, 200 y 1000), `gpot_a<α>_r<malla>.json` con el flujo potencial, `geu_a1.json` el caso de Euler sin efecto y `g100_a1_slip.json` el de pared con deslizamiento. Además de Cl, Cd y su historia, guardan `Cmz` (par sobre el eje, horario positivo, entre ½ρU∞²D²), `om` (ΩR/U∞), `ClAmp`, `CdAmp` y `St`. `t_a3_r2_*_T.json` es el estudio del contorno exterior a Re = 20 y α = 3 (R5 y R25: radio exterior de 5 y 25 cuerdas), y `vc_res.json` y `vcpot_res.json`, los balances del volumen de control. La figura `docs/img/giro_validacion.png` se genera con `plot_giro.py`.

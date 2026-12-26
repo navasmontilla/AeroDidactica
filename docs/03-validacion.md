@@ -59,6 +59,12 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | Bernoulli, cilindro Euler, M = 2 | p₀/p₀∞ tras el choque de proa | 0,7235 | 0,7209 (choque normal) | +0,4 % | teoría |
 | Bernoulli, diamante Euler, M = 2 | p₀/p₀∞ tras el choque oblicuo | 0,9929 | 0,9934 | −0,05 % | teoría |
 | Bernoulli, cilindro potencial | Cp₀ a lo largo de la línea | 0,993 – 1,000 | 1 | ≤ 0,8 % | teoría |
+| Cilindro giratorio NS, Re = 100, α = 1 | Cl y Cd medios | 2,485 y 1,089 | 2,488 y 1,093 | −0,1 % y −0,4 % | [21] |
+| Cilindro giratorio NS, Re = 100 y 200 | giro que apaga el desprendimiento | 1,8–1,9 y 1,9–2 | 1,8 y 1,91 | coincide | [21], [22] |
+| Cilindro giratorio NS, Re = 200, α = 2,5 y 3 | Cl | 7,53 y 10,16 | 7,63 y 10,37 | −1,4 % y −2,0 % | [22] |
+| Cilindro giratorio NS, Re = 20, α = 0,5 – 3 | Cl | 1,356 – 9,785 | 1,283 – 9,074 | +2 a +8 % | [24] |
+| Cilindro giratorio NS, Re = 1000, α = 3 | par sobre el eje | 0,122 | 0,118 | +3,4 % | [23] |
+| Cilindro giratorio, potencial | Cl = 2πα | — | 2πα | −0,05 % | teoría |
 
 ---
 
@@ -100,6 +106,10 @@ Cada enlace abre el simulador con la configuración exacta del caso, de modo que
 | Bernoulli, Euler subsónico | cilindro, M = 0,5 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=0.5&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135) | [16](#16-ecuación-de-bernoulli-a-lo-largo-de-líneas-de-corriente) |
 | Bernoulli, Euler supersónico | cilindro, M = 2 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135,20,95) | [16](#16-ecuación-de-bernoulli-a-lo-largo-de-líneas-de-corriente) |
 | Bernoulli, Euler supersónico | diamante 6 %, M = 2, α = 4° | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=k&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,150,20,120) | [16](#16-ecuación-de-bernoulli-a-lo-largo-de-líneas-de-corriente) |
+| Cilindro giratorio, Navier-Stokes | Re = 100, α = 1 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.40&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=1&k=sl.pt.fx.sd) | [17](#17-cilindro-giratorio-efecto-magnus) |
+| Cilindro giratorio, Navier-Stokes | Re = 200, α = 3 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.70&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=3&k=sl.pt.fx) | [17](#17-cilindro-giratorio-efecto-magnus) |
+| Cilindro giratorio, Navier-Stokes | Re = 20, α = 3 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-1.70&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=3&k=sl.pt.fx) | [17](#17-cilindro-giratorio-efecto-magnus) |
+| Cilindro giratorio, potencial | α = 2,5, puntos de remanso | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-3.00&res=2&wall=slip&fld=p&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=2.5&k=sl.pt.fx.cp2) | [17](#17-cilindro-giratorio-efecto-magnus) |
 
 Los enlaces apuntan a la versión publicada en GitHub Pages y funcionan igual sobre una copia local del archivo, sustituyendo la parte anterior al `#`. Dentro del visor de artefactos de Claude la dirección no conserva estos parámetros.
 
@@ -817,9 +827,123 @@ Lecturas:
 - **Euler subsónico.** Sin choques, la presión total isentrópica no cambia en toda la línea, hasta el remanso. La combinación incompresible, en cambio, crece de 1,014 a 1,066: es el error de usar Bernoulli incompresible a M = 0,5, que en el remanso vale aproximadamente M²/4 ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=0.5&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=p&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135)).
 - **Euler supersónico.** En la línea central del cilindro la presión total isentrópica cae en el choque de proa a 0,7235 de su valor, frente a 0,7209 de la relación de choque normal a M = 2; en el diamante, la caída en el choque oblicuo del borde de ataque, 0,9929, coincide con la teórica, 0,9934, en la tercera cifra, y el Mach detrás del choque en la cuarta. Por encima del perfil la línea cruza abanicos de expansión sin perder presión total, y la pierde de nuevo en los choques del borde de salida ([cilindro](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,135,20,95) · [diamante](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=k&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.br&brs=20,150,20,120)).
 
-## 17. Reproducibilidad
+## 17. Cilindro giratorio: efecto Magnus
+
+El cilindro puede girar con un cociente α = ΩR/U∞ entre −3 y 3 ([modelo](01-modelo.md)). Se ha validado en los regímenes de la bibliografía de Reynolds bajo: estacionario (Re = 20), con un desprendimiento que el giro acaba suprimiendo (Re = 100 y 200) y un caso a Re = 1000. Diámetro D = 0,4, promedios sobre el último 30 % de 150 tiempos convectivos D/U∞ (80 a Re = 1000). C_M es el par del fluido sobre el eje, horario positivo, dividido por ½ρU∞²D²; en la bibliografía se publica su valor absoluto.
+
+### Una corrección necesaria: el contorno exterior
+
+La primera tanda de cálculos reveló que **el arrastre dependía del tamaño del dominio**, y mucho, cuando el giro es alto. A Re = 20 y α = 3, con el contorno a 13, 25 y 63 diámetros:
+
+| Contorno exterior | 13 D | 25 D (el de la herramienta) | 63 D |
+|---|---|---|---|
+| Corriente uniforme, p = 0 en la salida (T = 40) | 1,92 | 1,28 | 1,03 |
+| Con el torbellino de Γ en la entrada (T = 150) | 1,34 | 1,07 | 0,91 |
+| Con el torbellino y la presión de Bernoulli en la salida (T = 150) | **0,786** | **0,767** | **0,796** |
+| Cl con la corrección completa | 9,81 | 9,74 | 9,71 |
+
+La causa es física. Un Cl de 10 corresponde a una circulación cuyo torbellino todavía inclina la corriente unos 2° a 25 diámetros, y una condición de corriente uniforme lo ignora: la fuerza se inclina con la corriente y una parte de la sustentación aparece como arrastre. La herramienta incluye ahora, solo con el cilindro girando, el torbellino de su circulación en la entrada y la presión de Bernoulli correspondiente en la salida, como ya hacía el solver potencial. Con ello el arrastre deja de depender del dominio, dentro del 4 %, y la sustentación dentro del 1 %. Todos los resultados que siguen se han obtenido con esta corrección. En los perfiles, con Cl < 1,5, el efecto es del orden del 1 % del arrastre y no se aplica.
+
+### Re = 20: flujo estacionario y convergencia de malla
+
+| α | Cl, 64 × 30 | Cl, 128 × 46 | Cl, 192 × 62 | Ingham y Tang [24] | Cd, 192 × 62 | Ingham y Tang | C_M, 192 × 62 |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 2,044 | 1,995 | 0 |
+| 0,5 | 1,351 | 1,354 | 1,356 | 1,283 | 1,999 | 1,973 | −0,205 |
+| 1 | 2,734 | 2,746 | 2,751 | 2,617 | 1,866 | 1,925 | −0,411 |
+| 2 | 5,777 | 5,825 | 5,842 | 5,719 | 1,382 | 1,627 | −0,832 |
+| 3 | 9,607 | 9,739 | 9,785 | 9,074 | 0,742 | 1,396 | −1,273 |
+
+La sustentación converge muy deprisa: entre la malla gruesa y la fina cambia un 0,6 % a α = 1 y un 1,9 % a α = 3. Queda entre un 2 y un 8 % por encima de los valores de Ingham y Tang. El arrastre a α = 0 coincide con el consenso actual, 2,05 (sección 1), mientras que el de esa referencia es un 2,5 % menor; con el giro, la diferencia crece hasta casi la mitad a α = 3. Nuestro arrastre es independiente del dominio entre 13 y 63 diámetros, como se acaba de ver, y converge en malla (0,851, 0,767 y 0,742). La referencia, de 1990, no permite saber si arrastraba el mismo efecto del contorno exterior que se ha corregido aquí. Lo prudente es dar por validada la sustentación y tratar el arrastre a giro alto como verificado, pero no contrastado.
+
+**Simetría.** Con α = −1 la sustentación cambia exactamente de signo (−2,7456 frente a 2,7456), el arrastre es idéntico (1,8733) y el par también cambia de signo.
+
+### Re = 100: desprendimiento y supresión de la calle de Kármán
+
+Malla 128 × 46:
+
+| α | Cl | Cd | C_M | amplitud de Cl | St | 2πα |
+|---|---|---|---|---|---|---|
+| 0 | 0,000 | 1,317 | 0 | 0,318 | 0,157 | 0 |
+| 0,5 | 1,210 | 1,263 | −0,065 | 0,330 | 0,158 | 3,14 |
+| 1 | 2,473 | 1,098 | −0,132 | 0,344 | 0,159 | 6,28 |
+| 1,5 | 3,859 | 0,825 | −0,200 | 0,286 | 0,158 | 9,42 |
+| 1,7 | 4,446 | 0,681 | −0,228 | 0,188 | 0,156 | 10,7 |
+| 1,8 | 4,754 | 0,603 | −0,242 | 0,091, decrece muy despacio | 0,155 | 11,3 |
+| 1,9 | 5,096 | 0,550 | −0,256 | 0,013, se extingue | — | 11,9 |
+| 2 | 5,461 | 0,508 | −0,271 | 0 | — | 12,6 |
+| 2,5 | 7,496 | 0,318 | −0,346 | 0 | — | 15,7 |
+| 3 | 9,963 | 0,166 | −0,425 | 0 | — | 18,8 |
+
+Frente a Kang, Choi y Lee [21], a α = 1:
+
+| | 64 × 30 | 128 × 46 | 192 × 62 | Kang et al. |
+|---|---|---|---|---|
+| Cl medio | 2,421 | 2,473 | 2,485 (−0,1 %) | 2,488 |
+| Cd medio | 1,110 | 1,098 | 1,089 (−0,4 %) | 1,093 |
+| amplitud de Cl | 0,324 | 0,344 | 0,325 (−10 %) | 0,363 |
+| St | 0,155 | 0,159 | 0,159 (−4 %) | 0,166 |
+
+Los coeficientes medios coinciden en la malla fina dentro del 0,5 %. La amplitud y el Strouhal heredan el déficit que ya tiene el cilindro fijo a este Reynolds (sección 1). **El giro apaga la calle de Kármán** entre α = 1,8, donde la oscilación aún tarda decenas de periodos en decaer, y α = 1,9, donde se extingue: Kang et al. dan α_L = 1,8 a Re = 100. El Strouhal apenas cambia con el giro, y el arrastre cae a la octava parte entre α = 0 y α = 3. La sustentación viscosa es del orden de la mitad de la potencial en todo el intervalo, de 0,39 a 0,53 veces 2πα.
+
+### Re = 200 y Re = 1000
+
+| α | Cl, 128 × 46 | Cl, 192 × 62 | Referencia | Cd, 192 × 62 | Referencia | C_M, 128 × 46 | St |
+|---|---|---|---|---|---|---|---|
+| 0,5 | 1,208 | — | — | — | — | −0,043 | 0,185 |
+| 1 | 2,460 | — | — | — | — | −0,086 | 0,184 |
+| 1,5 | 3,812 | — | — | — | — | −0,133 | 0,181 |
+| 1,9 | 5,011 | — | — | — | — | −0,172 | 0,175 |
+| 2 | 5,310 | — | — | — | — | −0,182 | 0,177, se extingue |
+| 2,5 | 7,449 | 7,526 (−1,4 %) | 7,63 [22] | 0,180 | — | −0,234 | — |
+| 3 | 10,018 | 10,155 (−2,0 %) | 10,37 [22] | 0,076 | 0,035 [22]; 0,012 [23] | −0,289 | — |
+| 3, Re = 1000 | — | 10,214 (−3,6 %) | 10,60 [23] | 0,103 | −0,016 [23] | −0,122 (192 × 62; +3,4 %) | — |
+
+A Re = 200 el desprendimiento persiste a α = 1,9 y se extingue entre 1,9 y 2: Mittal y Kumar [22] dan α_L = 1,91. El Strouhal decrece ligeramente con el giro, como encuentran ellos. A α = 2,5 y 3 la sustentación queda un 1,4 y un 2 % por debajo de la referencia y se acerca a ella al refinar. El arrastre es ahí muy pequeño, una diferencia entre cantidades grandes, y las referencias discrepan entre sí en un factor tres; el valor obtenido no cae lejos. A Re = 1000, con la malla fina, el par sobre el eje queda a un 3,4 % del de Padrino y Joseph [23] y la sustentación a un 3,6 %.
+
+### Flujo potencial con giro
+
+La circulación impuesta, Γ = 2πR·ΩR, da **Cl = 2πα con un error de −0,05 %** en la malla 128 × 46, que cae del −0,18 % al −0,01 % entre la malla gruesa y la fina. Los puntos de remanso, detectados con la casilla de puntos críticos:
+
+| α | θ medido | θ teórico, sen θ = −α/2 | r/R medido | r/R teórico |
+|---|---|---|---|---|
+| 0,5 | −14,5° y −165,5° | −14,48° | 1 | 1 |
+| 1 | −30,0° y −150,0° | −30,00° | 1 | 1 |
+| 1,5 | −48,6° y −131,4° | −48,59° | 1 | 1 |
+| 1,9 | −71,9° y −108,1° | −71,81° | 1 | 1 |
+| 2,1 | silla en −88,6° | −90° | 1,349 | 1,370 |
+| 2,5 | silla en −88,6° | −90° | 1,928 | 2,000 |
+| 3 | silla en −91,4° | −90° | 2,625 | 2,618 |
+
+Para α > 2 el remanso se despega del cilindro y queda en r/R = (α + √(α² − 4))/2; el error de la posición medida, del 0,3 al 3,6 %, es el tamaño de la celda donde se detecta.
+
+### Comprobaciones independientes
+
+**Balance de cantidad de movimiento.** El volumen de control no toca la pared, de modo que comprueba de forma independiente cómo se calculan las fuerzas con la pared en movimiento:
+
+| Caso | Volumen | Cl balance | Cl pared | Cd balance | Cd pared |
+|---|---|---|---|---|---|
+| Re = 20, α = 1 | 5,8 × 3,1 D | 2,758 | 2,746 | 1,863 | 1,875 |
+| Re = 20, α = 1 | 2,5 × 2,5 D | 2,757 | 2,746 | 1,876 | 1,875 |
+| Re = 20, α = 3 | 5,8 × 3,1 D | 9,766 | 9,739 | 0,758 | 0,766 |
+| Re = 20, α = 3 | 2,5 × 2,5 D | 9,764 | 9,739 | 0,764 | 0,766 |
+| Re = 100, α = 2 | 5,8 × 3,1 D | 5,479 | 5,461 | 0,503 | 0,507 |
+
+Coinciden dentro del 0,4 % en sustentación y del 1 % en arrastre.
+
+**Kutta-Joukowski no vale con contornos cercanos.** La circulación medida sobre esos mismos contornos da Cl = 2Γ/(U∞D) de 4,85 y 3,75 a α = 1, frente a 2,75, y depende del contorno. En potencial la misma herramienta da 6,31 frente a 6,28, así que no es un error de medida: en el flujo viscoso la circulación cerca del cuerpo incluye la de la pared en movimiento y la vorticidad de la capa límite y de la estela que el contorno corta. La sustentación solo se relaciona con la circulación de un contorno lejano; el balance de cantidad de movimiento, en cambio, vale con cualquier contorno. Es una buena ilustración de la diferencia entre ambos teoremas.
+
+**Sin viscosidad, sin efecto.** En Euler a M = 2 y en Navier-Stokes con pared de deslizamiento, con α = 1, la sustentación sale 0,0000 y 0,0004: la pared no transmite el giro.
+
+![Cilindro giratorio](img/giro_validacion.png)
+
+*Izquierda, sustentación media frente a α en los tres Reynolds, con la teoría potencial y las referencias. Centro, arrastre medio. Derecha, amplitud de la oscilación de Cl: el giro apaga el desprendimiento hacia α = 1,8–1,9 a Re = 100 y hacia α = 1,9–2 a Re = 200. Datos en `datos/giro/`, figura con `plot_giro.py`.*
+
+## 18. Reproducibilidad
 
 Los resultados se obtuvieron sobre la página real, abierta en Chromium sin interfaz con Playwright mediante los scripts de la carpeta [`validacion/`](../validacion), que incluye también los ficheros de casos, promediando el último 30 % de cada ventana temporal en los casos incompresibles y las últimas iteraciones en los compresibles. Los tiempos de integración fueron de 40 a 150 tiempos convectivos en Navier-Stokes y entre 8 000 y 40 000 iteraciones en Euler, suficientes para que los coeficientes se estabilizaran salvo donde se indica expresamente lo contrario.
+
+Los scripts de validación, la ejecución de los casos y el análisis de los resultados se prepararon con Claude Opus 5.5 (Anthropic), bajo la dirección y con la revisión de los autores. Además, la validación publicada se sometió a una **validación cruzada externa** con otra herramienta de IA independiente, que repitió por su cuenta varias comprobaciones. Gracias a ella se detectaron, entre otros, el error de medida de la convergencia del cilindro potencial (sección 10) y la contracción del dominio al refinar la malla, ya corregidos; la lista completa está en [limitaciones](04-limitaciones.md).
 
 Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren el simulador con la configuración de cada caso. Cada uno se guardó además en un fichero JSON con la configuración, los coeficientes, la historia temporal y las distribuciones de Cp y Cf en la pared, incluidos en [`datos/`](../datos). Las gráficas se generan con los scripts [`plot.py`](../plot.py), [`plot2.py`](../plot2.py), [`plot_arranque.py`](../plot_arranque.py) y [`plot_supersonico.py`](../plot_supersonico.py) a partir de esos ficheros, y [`teoria_supersonica.py`](../teoria_supersonica.py) calcula las referencias teóricas del diamante (θ-β-M, choque-expansión y Ackeret); `blasius.npy` contiene la solución de semejanza reintegrada. Los balances de energía (sección 15) y la herramienta de Bernoulli (sección 16) se leyeron de la misma forma, con el caso en pausa tras el número de pasos indicado; sus enlaces reproducen la configuración.
 
@@ -845,5 +969,10 @@ Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren e
 18. Anderson, J. D. (2021). *Modern Compressible Flow: With Historical Perspective*, 4.ª ed. McGraw-Hill. Relación θ-β-M, expansión de Prandtl-Meyer y teoría de choque-expansión del perfil en diamante.
 19. Ackeret, J. (1925). *Luftkräfte auf Flügel, die mit größerer als Schallgeschwindigkeit bewegt werden.* Zeitschrift für Flugtechnik und Motorluftschiffahrt 16, 72–74. Teoría lineal del perfil supersónico.
 20. Oswatitsch, K. (1956). *Gas Dynamics.* Academic Press. Relación entre el arrastre y el flujo de entropía a través de una superficie que encierra el cuerpo, D·U∞ = T∞Ṡ. Una exposición moderna está en Drela, M. (2014), *Flight Vehicle Aerodynamics*, MIT Press, cap. 5.
+
+21. Kang, S., Choi, H. y Lee, S. (1999). *Laminar flow past a rotating circular cylinder.* Physics of Fluids 11, 3312–3321. A Re = 100 y α = 1: Cd = 1,0933, Cl = 2,4881, amplitudes 0,0993 y 0,3630, St = 0,1656; α_L = 1,4, 1,8 y 1,9 a Re = 60, 100 y 160.
+22. Mittal, S. y Kumar, B. (2003). *Flow past a rotating cylinder.* Journal of Fluid Mechanics 476, 303–334. A Re = 200: α_L = 1,91, Cl = 7,63 a α = 2,5 y 10,37 a α = 3, Cd = 0,035 a α = 3.
+23. Padrino, J. C. y Joseph, D. D. (2006). *Numerical study of the steady-state uniform flow past a rotating cylinder.* Journal of Fluid Mechanics 557, 191–223. Recoge los valores de Mittal y Kumar y da, a Re = 1000 y α = 3, Cl = 10,60, Cd = −0,016 y un par de 0,118.
+24. Ingham, D. B. y Tang, T. (1990). *A numerical investigation into the steady flow past a rotating circular cylinder at low and intermediate Reynolds numbers.* Journal of Computational Physics 87, 91–107. Cl y Cd a Re = 5 y 20 para α entre 0 y 3.
 
 [← Guía de uso](02-uso.md) · [Índice](../README.md) · [Siguiente: limitaciones →](04-limitaciones.md)

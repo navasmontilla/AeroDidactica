@@ -21,6 +21,7 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles**, las de **Euler comp
 - **Cinco geometrías.** Perfil NACA de 4 dígitos, placa plana de espesor variable, perfil supersónico en diamante, cilindro y proyectil, cada una con sus parámetros propios.
 - **Ver el flujo.** Líneas de corriente, partículas, trazador pasivo inyectado con el ratón y mapas de velocidad, presión, presión total, vorticidad, Mach local, schlieren numérico o compresión-expansión p∇·v.
 - **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, momento de cabeceo respecto al cuarto de cuerda y centro de presiones, polar Cl-α, series temporales con una sonda, balance en volumen de control, ecuación de Bernoulli a lo largo de líneas de corriente y arranque impulsivo con el vórtice de arranque frente a la función de Wagner.
+- **Cilindro giratorio.** Efecto Magnus con giro ΩR/U∞ entre −3 y 3: sustentación, par y potencia de giro en Navier-Stokes, circulación impuesta en potencial, y la supresión de la calle de Kármán.
 - **Recorrer regímenes.** Desde la estela adherida y la calle de Kármán hasta el Mach crítico, la onda de choque en el extradós y la onda de proa supersónica.
 - **Llevarse el resultado.** Figuras en PNG, datos en CSV, el campo completo en VTK para ParaView y un enlace que reproduce exactamente el caso.
 
@@ -65,6 +66,7 @@ Resumen de lo contrastado con datos publicados, con el detalle en la [página de
 | Volumen de control, balance de fuerzas | muy bueno en sustentación (0,2 % frente a la pared); el arrastre de perfiles fuselados, un 5–15 % alto por cancelación numérica |
 | Volumen de control, balance de energía | coherente en los tres modelos de flujo: el residuo de Navier-Stokes es disipación numérica (baja con la malla); en Euler transónico se cumple Oswatitsch al 9 % |
 | Bernoulli a lo largo de líneas de corriente | muy bueno (pérdida de presión total en choques normal y oblicuo a 0,4 % y 0,05 % de la teoría) |
+| Cilindro giratorio (efecto Magnus) | muy bueno en sustentación (Re = 100: Cl y Cd a menos del 0,5 % de Kang et al.; Re = 200 y 1000: a un 2–4 %); giro que apaga la estela como en la bibliografía; arrastre a giro alto sin referencia concluyente |
 
 Todos los casos pueden repetirse con los scripts de [`validacion/`](validacion), que abren la propia página en un navegador sin interfaz; los resultados están en [`datos/`](datos).
 
@@ -82,4 +84,8 @@ Departamento de Ciencia y Tecnología de Materiales y Fluidos · Escuela Univers
 
 ## Uso de IA generativa
 
-El código, los casos de validación y esta documentación se desarrollaron con asistencia de Claude (Anthropic). Los autores revisaron el resultado y asumen la responsabilidad sobre su contenido.
+AeroDidáctica se ha desarrollado con **Claude Opus 5.5** (Anthropic), un modelo de inteligencia artificial generativa, que se ha utilizado en la programación del simulador, la preparación y ejecución de los casos de validación, el análisis de resultados y la redacción de la documentación, la memoria y las presentaciones.
+
+Los autores han guiado el desarrollo de forma muy exhaustiva en todas sus fases: han fijado los objetivos docentes, los modelos físicos y los métodos numéricos, han decidido qué casos validar y frente a qué referencias, han planteado las actividades y han revisado los resultados y los textos. Asumen la responsabilidad sobre su contenido.
+
+Además, la herramienta y su documentación se han sometido a una **validación cruzada externa** con otra herramienta de IA, independiente de la utilizada en el desarrollo, que auditó el código, los métodos, la validación publicada y la documentación. Sus hallazgos se comprobaron uno a uno, se corrigieron los errores confirmados y se repitió después la validación completa ([errores corregidos](docs/04-limitaciones.md)).

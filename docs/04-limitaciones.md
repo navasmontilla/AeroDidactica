@@ -42,7 +42,7 @@ Es el modelo más restrictivo de los tres y conviene que el alumnado sepa exacta
 
 **Transitorio no físico en Euler.** El paso de tiempo local acelera la convergencia pero destruye la coherencia temporal. Solo el estado final tiene sentido; la animación intermedia no representa una evolución real.
 
-**Dominio finito.** El contorno exterior está a 10 cuerdas en incompresible (30 con el arranque impulsivo activado) y a 40 en compresible, sin corrección de vórtice en el campo lejano; el modelo potencial, a 10 cuerdas, sí la incluye. La validación mostró que en Euler la influencia es grande: a M = 0,8 el Cl pasó de 0,288 a 0,344 al ampliar el dominio de 10 a 40 cuerdas. En incompresible el efecto no se ha cuantificado y podría ser una fuente de error apreciable.
+**Dominio finito.** El contorno exterior está a 10 cuerdas en incompresible (30 con el arranque impulsivo activado) y a 40 en compresible, sin corrección de vórtice en el campo lejano salvo con el cilindro girando; el modelo potencial, a 10 cuerdas, sí la incluye. La validación mostró que en Euler la influencia es grande: a M = 0,8 el Cl pasó de 0,288 a 0,344 al ampliar el dominio de 10 a 40 cuerdas. En incompresible el efecto no se ha cuantificado y podría ser una fuente de error apreciable.
 
 **Resolución del choque.** La posición del choque detectada está cuantizada por el tamaño de celda, que en la zona del choque vale entre 0,022 y 0,015 cuerdas. Esa cuantización es del mismo orden que la dispersión observada entre mallas, de modo que la posición del choque del extradós no converge de forma monótona y solo puede darse con una incertidumbre de ese orden.
 
@@ -51,6 +51,8 @@ Es el modelo más restrictivo de los tres y conviene que el alumnado sepa exacta
 **Balance de energía del volumen de control.** Mezcla dos discretizaciones: los flujos se muestrean sobre los lados del rectángulo, a partir del campo interpolado en pantalla, y los términos de volumen se suman sobre las celdas de la malla cuyo centro cae dentro. Los bordes de los dos dominios no coinciden exactamente, y en Euler eso se nota porque compresión y expansión son dos términos grandes que casi se cancelan: los cierres quedan en torno al 2-3 % del mayor término, no en el cero de máquina. La disipación de Euler, deducida de la producción de entropía de cada celda, incluye la del esquema; el reparto entre choques y esquema depende de un sensor de compresión y es orientativo. El rectángulo tiene que quedar entero dentro del área dibujada: si algún lado sale del lienzo, las integrales de ese lado pierden sentido y el balance se rompe.
 
 **Herramienta de Bernoulli.** La línea de corriente se integra sobre la imagen, con la resolución de la pantalla, de modo que hereda su error de interpolación: en un punto de remanso, donde la velocidad cae a cero, la presión total se queda a un 1 % del valor exacto. La línea se corta en el borde de la vista, así que A no está en el infinito aguas arriba; en Navier-Stokes la presión de referencia del dominio deja, además, una presión total de partida de 1,01 a 1,04 q∞ en lugar de 1. El aviso de flujo no estacionario es una comprobación sencilla entre fotogramas: con el caso en pausa no puede saltar.
+
+**Cilindro giratorio.** El giro está limitado a |ΩR/U∞| ≤ 3: más allá la capa límite que arrastra la pared se adelgaza y con giro 3 ya ocupa pocas celdas. El arrastre a giro alto es pequeño y sensible a la malla (a Re = 20 y α = 3 baja de 0,85 a 0,74 entre la malla gruesa y la fina), y no hay una referencia concluyente con la que contrastarlo. Cerca del giro que apaga la calle de Kármán la oscilación decae muy despacio, y una simulación corta puede dar por estacionario lo que todavía oscila. La circulación medida con un contorno cercano no da la sustentación por Kutta-Joukowski: incluye la vorticidad de la capa límite y de la estela (validación, sección 17). En potencial la circulación del giro es un dato impuesto, no un resultado.
 
 **Precisión de la condición de deslizamiento.** El término de curvatura se anula en aristas vivas, como el borde de salida de un perfil, para evitar una curvatura infinita. En esa zona la condición es, por tanto, aproximada.
 
@@ -69,6 +71,19 @@ Se documentan porque explican diferencias con resultados obtenidos en versiones 
 | Punta del proyectil demasiado afilada | divergencia en Navier-Stokes | pequeño redondeo y límite en el deslizador |
 | Balance de energía incompresible sin corregir el cierre de masa | residuo del 25 % en flujo potencial | se descuenta el término p₀·Σṁ |
 | Puntas de flecha invertidas en el diagrama de flujos de energía | las salidas parecían entradas | puntas en el sentido del flujo |
+| «Reiniciar flujo» en potencial no recalculaba la solución | el campo quedaba uniforme hasta tocar otro control | el reinicio fuerza el recálculo |
+| Corriente uniforme en el contorno con el cilindro girando | Cd a α = 3 de 1,92 a 1,03 según el tamaño del dominio | torbellino de la circulación en la entrada y presión de Bernoulli en la salida |
+| *Revisión externa (diciembre de 2026)* | | |
+| Contracción del dominio al refinar la malla | el radio exterior real era de 6,3 c en lugar de 10 (23,7 c en lugar de 40 en Euler) en la malla fina | cada capa suavizada recupera el radio medio de la capa sin suavizar |
+| Convergencia del cilindro potencial mal medida | errores de exactamente 8/n_i y orden 0,998: se comparaba en los nodos y no en los centros de cara | evaluación en los centros de cara; el error real es entre 20 y 170 veces menor |
+| Ejes del déficit de masa en el volumen de control | sesgo en Cl y Cd que crecía con α | corriente libre (U∞, 0) en ejes laboratorio |
+| Tolerancia del gradiente conjugado | `‖r‖² < 10⁻⁴‖r₀‖²` son dos órdenes de reducción, no cuatro | documentado; apretarla no cambia Cl, Cd ni St en cuatro cifras |
+| Dos convenios de signo para Γ | la barra del potencial y el volumen de control daban el signo contrario que la casilla de circulación | convenio horario único |
+| Tiempo adimensional sin dividir por L | en el cilindro, St calculado desde el CSV salía 2,5 veces mayor | t·U/L en la barra, la gráfica y el CSV; coordenadas divididas por L |
+| Flujo nulo en el contorno exterior para el trazador | el escalar no salía del dominio en potencial y Euler | flujos exteriores calculados y proyectados |
+| Disipación viscosa del volumen de control | condición de entrada y salida invertida | corregida; vorticidad con la misma condición de pared en todas partes |
+| Remanso trasero como separación en Euler | el cilindro subsónico mostraba una separación | en Euler los puntos de pared son remansos |
+| Errores menores | aviso de Bernoulli inoperante en Euler, pérdida de p₀ sin descontar el cierre de masa, VTK de potencial con viscosidad, giro de α sin rotar la cantidad de movimiento en Euler, códigos NACA truncados o con celdas invertidas | corregidos; los NACA fuera de rango se rechazan con un aviso |
 
 Quien haya anotado polares o coeficientes con la condición de deslizamiento antes de la corrección del término de curvatura debe recalcularlos.
 

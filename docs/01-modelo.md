@@ -34,7 +34,7 @@ aplicada perpendicularmente a la línea media. Los puntos se distribuyen con ley
 
 **Perfil en diamante**: doble cuña simétrica con el espesor máximo t/c en la mitad de la cuerda, ajustable entre el 2 % y el 15 %; cada cara forma con la cuerda un ángulo δ = arctan(t/c). Es el perfil supersónico clásico, con aristas vivas en los bordes de ataque y de salida y en los dos hombros. Los puntos se reparten con ley de coseno en cada una de las cuatro caras, para concentrar nodos en las cuatro aristas.
 
-**Cilindro** de diámetro D ajustable. Las magnitudes adimensionales (Re, Cl, Cd) se definen con D.
+**Cilindro** de diámetro D ajustable. Las magnitudes adimensionales (Re, Cl, Cd) se definen con D. Puede **girar** sobre su eje con la velocidad de superficie que fija el cociente α = ΩR/U∞, entre −3 y 3; α > 0 es giro horario, que con la corriente hacia la derecha da sustentación hacia arriba. La geometría y la malla no cambian: el giro solo entra por la condición de pared (secciones 2 y 4).
 
 **Proyectil** bidimensional: ojiva tangente, cuerpo cilíndrico y base plana con la esquina redondeada. La punta lleva un redondeo parabólico de radio 0,6 veces el semidiámetro para evitar una singularidad geométrica; donde ese redondeo alcanza el diámetro del cuerpo queda un pequeño codo, hacia x/L ≈ 0,23. Los puntos del contorno se agrupan hacia la nariz y el centro del culote con la ley s − 0,7 sen(2πs)/(2π) del parámetro de longitud de arco: con un reparto uniforme la nariz quedaba resuelta con unas seis celdas y el Cp de remanso se pasaba un 2 % del valor exacto (validación, sección 13). **No es un cuerpo de revolución**: es la sección longitudinal extruida, de modo que no debe compararse con datos de proyectiles reales.
 
@@ -127,6 +127,14 @@ El sistema de Poisson se resuelve con **gradiente conjugado precondicionado**, c
 
 *No deslizamiento*: u = v = 0, con el esfuerzo viscoso tratado implícitamente, y ∂p/∂n = 0. Es la condición física de un fluido viscoso.
 
+En el **cilindro giratorio** el fluido junto a la pared se mueve con ella: la velocidad impuesta en la cara de pared de centro (x, y), con el origen en el eje, es
+
+```
+u_w = Ω·y,   v_w = −Ω·x,   Ω = α·U∞/R      (α > 0: giro horario)
+```
+
+Entra en el término difusivo implícito de la primera celda y en el valor de pared con que se calculan los gradientes. La pared sigue siendo impermeable, porque esa velocidad es tangente a la superficie, así que la ecuación de la presión no cambia. La circulación no se impone: la crea la viscosidad, que arrastra el fluido a favor del giro de un lado y lo frena del otro.
+
 *Deslizamiento*: impermeabilidad (u·n = 0) y **esfuerzo cortante nulo**. En una pared curva esto no equivale a anular la derivada normal de la velocidad tangencial, porque
 
 ```
@@ -136,6 +144,8 @@ El sistema de Poisson se resuelve con **gradiente conjugado precondicionado**, c
 con κ la curvatura local. El código incorpora ese término de curvatura, calculado cara a cara y anulado en aristas vivas como el borde de salida. En las fuerzas se incluye además el esfuerzo **normal** viscoso `2μ·∂u_n/∂n`, que no se anula aunque la cortadura lo haga. Ambas correcciones se añadieron tras detectar en la validación del cilindro que su ausencia subestimaba el arrastre en un factor próximo a dos.
 
 **En el contorno exterior** se distingue entre caras de entrada y de salida según el signo de U∞·n. En las de entrada se impone la velocidad incidente y gradiente de presión nulo; en las de salida, p = 0 y velocidad convectada con gradiente nulo.
+
+Con el **cilindro girando** la corriente lejana incluye además el torbellino de su circulación, como en el solver potencial: en las caras de entrada la velocidad es U∞ más la inducida por Γ en el centro del cilindro, y en las de salida la presión es la de Bernoulli de esa corriente, p = ½(U∞² − |V_lejana|²). La circulación se estima por Kutta-Joukowski, Γ = Cl·U∞·D/2, suavizada con una constante de tiempo de cinco tiempos convectivos. Con Cl de hasta 10, el torbellino aún inclina la corriente unos 2° a 25 diámetros, y sin esta corrección el arrastre dependía del tamaño del dominio: a Re = 20 y α = 3 pasaba de 1,34 a 0,91 al llevar el contorno de 13 a 63 diámetros; con ella queda entre 0,77 y 0,80 ([validación, sección 18](03-validacion.md#17-cilindro-giratorio-efecto-magnus)). En los perfiles, con Cl < 1,5 y el contorno a 10 cuerdas, el efecto es del orden del 1 % del arrastre y no se aplica.
 
 ### Fuerzas
 
@@ -153,7 +163,16 @@ Cm,c/4 = Σ (y·Fx − (x − x_c/4)·Fy) / (½·ρ·U∞²·L²)
 x_cp/c = 1/4 − Cm,c/4 / Cn,        Cn = Fy / (½·ρ·U∞²·L)
 ```
 
-con (x, y) el centro de cada cara de pared en ejes del cuerpo y Cn la fuerza normal a la cuerda. El momento es el mismo en ejes de viento o de cuerpo, porque el punto de referencia está sobre el eje de giro. Los tres solvers lo calculan, y en el cilindro no se muestra. El centro de presiones solo aparece cuando |Cn| > 0,05: con fuerza normal casi nula se va al infinito.
+con (x, y) el centro de cada cara de pared en ejes del cuerpo y Cn la fuerza normal a la cuerda. El esfuerzo viscoso se calcula siempre con la velocidad **relativa a la pared**, que en el cilindro giratorio es u − u_w.
+
+En el cilindro giratorio se integra además el **par sobre el eje**, que solo recibe la cortadura, y la potencia necesaria para mantener el giro:
+
+```
+C_M = M / (½·ρ·U∞²·D²)      (par del fluido sobre el cilindro, horario positivo)
+C_P = −Ω·M / (½·ρ·U∞³·D) = −2·α·C_M
+```
+
+C_M es negativo cuando el fluido frena el giro, y C_P es la potencia de giro adimensionalizada como el arrastre: el coste energético de la sustentación por efecto Magnus. No incluye la potencia que hay que gastar contra el arrastre para remolcar el cilindro, que es C_D. El momento es el mismo en ejes de viento o de cuerpo, porque el punto de referencia está sobre el eje de giro. Los tres solvers lo calculan, y en el cilindro no se muestra. El centro de presiones solo aparece cuando |Cn| > 0,05: con fuerza normal casi nula se va al infinito.
 
 ## 3. Solver compresible
 
@@ -191,7 +210,7 @@ Runge-Kutta de dos etapas con **paso de tiempo local**, calculado celda a celda 
 
 ### Condiciones de contorno
 
-**Pared**: condición de deslizamiento exacta para flujo no viscoso, aplicada mediante la presión en la celda adyacente (solo contribución normal al flujo de cantidad de movimiento).
+**Pared**: condición de deslizamiento exacta para flujo no viscoso, aplicada mediante la presión en la celda adyacente (solo contribución normal al flujo de cantidad de movimiento). Por eso el giro del cilindro no tiene efecto en Euler: sin viscosidad la pared no puede transmitir el movimiento al fluido, y la circulación, nula al principio, sigue nula por el teorema de Kelvin. El control se desactiva y lo explica; lo mismo ocurre en Navier-Stokes con pared de deslizamiento.
 
 **Contorno exterior**: tratamiento característico basado en los invariantes de Riemann. En caras supersónicas se impone el estado aguas arriba o se extrapola el interior según el signo de la velocidad normal; en caras subsónicas se combinan los invariantes entrante y saliente y se reconstruye el estado de contorno conservando la entropía del lado correspondiente.
 
@@ -226,6 +245,7 @@ El valor de λ sale de una condición algebraica:
 
 - **Perfil NACA y placa plana.** Condición de Kutta: la velocidad ha de ser finita en el borde de fuga, lo que equivale a que las velocidades tangenciales a ambos lados sean iguales. En la malla en O el borde de fuga es el nodo `i = 0`, y las dos celdas de pared que lo flanquean son `i = 0` e `i = ni-1`. Imponiendo que sus derivadas normales de ψ se compensen, λ se despeja de una ecuación lineal.
 - **Cilindro y proyectil.** No hay borde de fuga: lo que fija la circulación es la simetría, Γ = 0, y λ se despeja de la misma forma a partir de la circulación de cada modo.
+- **Cilindro giratorio.** El potencial no sabe cuánta circulación crea el giro, porque eso lo decide la viscosidad. Se impone la idealización de los textos, como si el giro arrastrara el fluido sin pérdidas: **Γ = 2πR·ΩR = 2πR·U∞·α**, que da Cl = 2πα. Los remansos están en sen θ = −α/2; a α = 2 se juntan en la parte inferior del cilindro y por encima se despegan del cuerpo, hasta r/R = (α + √(α² − 4))/2. La herramienta lo indica como idealización bajo el control.
 
 La circulación se obtiene integrando la derivada normal de ψ sobre la pared, `Gamma = contorno de (d psi / dn) ds`. Como en toda la herramienta, Γ se toma **positiva en sentido horario**, el convenio habitual en aerodinámica: un perfil que sustenta tiene Γ > 0 y Kutta-Joukowski se escribe L' = ρ U∞ Γ.
 
@@ -290,7 +310,8 @@ No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso 
 | Rotacionalidad | sí | sí (tras los choques) | nula por hipótesis |
 | Orden espacial | 2 (nominal) | 2 (nominal) | 2 (nominal) |
 | Orden temporal | BDF2 en la derivada temporal; 1 en el acoplamiento (flujos y presión en el nivel n) | 1 en tiempo físico (paso local) | no hay tiempo |
-| Circulación | resultado del flujo | resultado del flujo | impuesta por Kutta |
+| Circulación | resultado del flujo | resultado del flujo | impuesta por Kutta (o por el giro del cilindro) |
+| Cilindro giratorio | pared móvil, circulación por viscosidad | sin efecto | Γ = 2πR·ΩR impuesta |
 | Contorno exterior | 10 c | 40 c | 10 c |
 
 [← Índice](../README.md) · [Siguiente: guía de uso →](02-uso.md)

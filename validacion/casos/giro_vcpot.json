@@ -1,0 +1,1 @@
+[{"tag": "vcpot_a1", "hash": "shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-1.69897&res=2&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=1&k=sl.fx.vc", "steps": 1, "rects": [{"c": [240, 136.35], "s": [2.3, 1.24]}, {"c": "body", "s": [1.0, 1.0]}]}]
