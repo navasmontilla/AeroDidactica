@@ -38,6 +38,8 @@ aplicada perpendicularmente a la línea media. Los puntos se distribuyen con ley
 
 **Proyectil** bidimensional: ojiva tangente, cuerpo cilíndrico y base plana con la esquina redondeada. La punta lleva un redondeo parabólico de radio 0,6 veces el semidiámetro para evitar una singularidad geométrica; donde ese redondeo alcanza el diámetro del cuerpo queda un pequeño codo, hacia x/L ≈ 0,23. Los puntos del contorno se agrupan hacia la nariz y el centro del culote con la ley s − 0,7 sen(2πs)/(2π) del parámetro de longitud de arco: con un reparto uniforme la nariz quedaba resuelta con unas seis celdas y el Cp de remanso se pasaba un 2 % del valor exacto (validación, sección 13). **No es un cuerpo de revolución**: es la sección longitudinal extruida, de modo que no debe compararse con datos de proyectiles reales.
 
+**Disco actuador** (con los solvers de Euler y potencial): un disco de diámetro D = 1 perpendicular a la corriente, que en 2D es una franja. En Euler se construye con la placa plana de espesor 1 % de D girada 90°, pero sus caras no son pared: forman una **interfaz permeable** con un salto de presión impuesto (ver [3. Solver compresible](#disco-actuador)), y el Mach se limita a 0,6. En potencial el disco salta la presión total y toda su vorticidad está en dos láminas libres que limitan la estela (ver [4. Solver potencial](#disco-actuador-en-flujo-potencial)); la malla solo sirve para mostrar el campo. En los dos el ángulo de ataque y la polar se desactivan.
+
 ### Generación
 
 La malla se genera por avance frontal desde la superficie. Cada capa se obtiene desplazando la anterior en dirección normal una distancia que crece geométricamente,
@@ -208,6 +210,37 @@ que da segundo orden en las zonas suaves y conserva la monotonía en los choques
 
 Runge-Kutta de dos etapas con **paso de tiempo local**, calculado celda a celda con un CFL de 0,9 a partir del radio espectral. Esto acelera mucho la convergencia al estado estacionario, pero significa que **el transitorio que se ve en pantalla no es físicamente temporal**: solo el estado final converge a la solución estacionaria. El simulador compresible no debe usarse para fenómenos no estacionarios como el buffet transónico.
 
+### Disco actuador
+
+El disco reproduce la teoría de cantidad de movimiento de Rankine-Froude: el fluido lo atraviesa y la presión salta
+
+```
+p(aguas abajo) − p(aguas arriba) = J = ± C_T · ½ρ∞U∞²
+```
+
+con signo positivo en **hélice** (el disco empuja el fluido y le añade energía) y negativo en **turbina** (lo frena y le extrae energía). C_T = T/(½ρ∞U∞²D) es el coeficiente de empuje, que se fija con un control (de 0 a 2 en hélice y de 0 a 0,95 en turbina).
+
+**Geometría.** La placa de espesor 1 % de D tiene sus puntos de malla enfrentados: el punto k de la cara de aguas arriba está a la misma altura que el n − k de la de aguas abajo, de modo que cada cara i forma pareja con la cara n − 1 − i. Cada cara se descompone en dos partes: su proyección sobre el plano del disco (normal +x) es permeable y lleva el salto; la componente a lo largo del disco, que solo existe en las puntas redondeadas, se trata como pared, como el canto de una placa de espesor finito. El salto se aplica completo en el 96 % central del disco y se anula de forma gradual (coseno al cuadrado) en el 4 % de cada extremo, para evitar la singularidad de un salto brusco en la punta; por eso el C_T aplicado es un 2 % menor que el nominal, y la línea de valores muestra el aplicado.
+
+**Flujo a través de la interfaz.** En cada pareja de caras se resuelve un problema de Riemann entre el estado de aguas arriba y el de aguas abajo **llevado a aguas arriba** con las condiciones de salto del disco ideal, que es isentrópico:
+
+```
+Δp = J/(1 − Mₙ²),   p* = p − Δp,   ρ* = ρ (p*/p)^(1/γ),   ρ* uₙ* = ρ uₙ,   componente tangencial continua
+```
+
+Así, en el estado de equilibrio los dos estados del problema de Riemann coinciden y el salto impuesto no se interpreta como una onda. La celda de aguas arriba recibe el flujo resultante; la de aguas abajo, ese mismo flujo más J·A en la cantidad de movimiento normal y J·uₙ·A en la energía, que es la potencia que el disco añade (o extrae). Los estados se reconstruyen con MUSCL a cada lado, con la celda contigua y la siguiente en dirección x, de modo que la interfaz es de segundo orden como el resto de caras. La masa se conserva exactamente; el empuje sobre el fluido es T = ΣJ·A y la potencia, P = ΣJ·uₙ·A.
+
+**Flujo numérico y bajo Mach.** Con el disco, el flujo HLL se sustituye por **HLLC** (Toro), que restaura la onda de contacto y conserva las capas de cortadura que limitan la estela: con HLL la estela se difuminaba en dos o tres diámetros. Además se aplica la **corrección de bajo Mach** de Thornber et al. (2008), que reduce el salto de velocidad reconstruido en cada cara por el Mach local: a Mach bajo la disipación de los esquemas compresibles es proporcional a la velocidad del sonido y no a la del flujo, y frenaba la estela. Ninguno de los dos cambios afecta al resto de geometrías.
+
+**Lecturas.** La línea de valores muestra el C_T aplicado, la velocidad media en el disco u_disco/U∞ (el caudal que lo atraviesa dividido por D), y además el rendimiento propulsivo η = T·U∞/P en hélice, o el coeficiente de potencia extraída C_P = P/(½ρ∞U∞³D) en turbina. Junto a cada una aparece la **teoría de cantidad de movimiento compresible** al Mach del cálculo (tubo de corriente unidimensional, isentrópico fuera del disco, con el mismo salto que impone el solver) y la incompresible, a la que tiende cuando M → 0:
+
+```
+turbina: u_disco = U∞(1 − a),  C_T = 4a(1 − a),  C_P = 4a(1 − a)²,  máximo 16/27 en a = 1/3 (Betz)
+hélice:  u_disco = U∞(1 + a'), C_T = 4a'(1 + a'), η = 1/(1 + a') = 2/(1 + √(1 + C_T))
+```
+
+A M∞ = 0,3 la diferencia entre ambas teorías es del 1 al 3 %: el flujo se acelera o se frena lo bastante como para que la densidad cambie.
+
 ### Condiciones de contorno
 
 **Pared**: condición de deslizamiento exacta para flujo no viscoso, aplicada mediante la presión en la celda adyacente (solo contribución normal al flujo de cantidad de movimiento). Por eso el giro del cilindro no tiene efecto en Euler: sin viscosidad la pared no puede transmitir el movimiento al fluido, y la circulación, nula al principio, sigue nula por el teorema de Kelvin. El control se desactiva y lo explica; lo mismo ocurre en Navier-Stokes con pared de deslizamiento.
@@ -265,6 +298,40 @@ p = 1/2 ( U^2 - |V|^2 )
 
 La velocidad en el interior se obtiene del gradiente de ψ por Green-Gauss. En la **primera capa de celdas**, sin embargo, ese gradiente pierde precisión porque la capa es muy delgada y la celda tiene una relación de aspecto grande; allí se usa en su lugar la derivada normal de ψ a la pared, `(psi_c - psi_pared) / d_n`, que es justo la velocidad tangencial y resulta mucho más exacta.
 
+### Disco actuador en flujo potencial
+
+Con el solver potencial, el disco es el de la teoría de cantidad de movimiento en su forma más pura: incompresible, sin viscosidad y con la estela limitada por dos **láminas de vorticidad libres**. El disco (x = 0, |y| < D/2) salta la presión total
+
+```
+p0_abajo − p0_arriba = J = ±C_T · ½ρU∞²        (+ hélice, − turbina)
+```
+
+con la velocidad continua: no tiene vorticidad propia. Cada línea de corriente que lo atraviesa lleva desde entonces su nueva presión total, de modo que dentro de la estela p₀ vale p₀∞ + J y fuera, p₀∞. En la frontera, la presión estática debe ser la misma a ambos lados (la lámina no soporta fuerza), lo que con Bernoulli a cada lado fija el salto de velocidad tangencial:
+
+```
+½(q_dentro² − q_fuera²) = J/ρ   ⇒   γ = q_dentro − q_fuera = J / (ρ q̄),     q̄ = (q_dentro + q_fuera)/2
+```
+
+Es decir, J = ρ γ q̄: el teorema de Kutta-Joukowski aplicado a la lámina. Cada lámina es además línea de corriente, y su forma no se conoce de antemano.
+
+**Cálculo.** La velocidad en cualquier punto es la de la corriente libre más la que inducen las dos láminas (Biot-Savart), sin malla:
+
+- Cada lámina se discretiza en segmentos rectos desde la punta del disco hasta 1000 D aguas abajo, con longitudes en progresión geométrica (0,25 % de D en la punta y un 6 % más cada segmento: unos 175), más una cola recta hasta x = 10⁵. La intensidad varía linealmente a lo largo de cada segmento y es continua en los nodos; la velocidad y la función de corriente de cada segmento se integran de forma exacta. Con intensidad constante a trozos, los saltos de intensidad en los nodos inducían una velocidad normal singular y la lámina dejaba pasar caudal: un 0,9 % a 20 D en la turbina más cargada, frente al 0,05 % con intensidad lineal.
+- La forma y la intensidad se iteran desde las láminas rectas de la teoría unidimensional: cada segmento se orienta según la velocidad en su punto medio, que es la media de los dos lados (valor principal, que incluye la contribución del propio segmento), y la intensidad en cada nodo se ajusta a γ = J/q̄, con q̄ la media de los puntos medios vecinos. Con relajación 0,7, converge en 13 a 47 iteraciones, entre 0,15 y 0,6 s.
+- El caudal por el disco se integra en x = 0 con 400 puntos agrupados hacia las puntas; la velocidad de la estela lejana se lee en el eje a 500 D.
+- Velocidad y presión se evalúan en los centros de celda para dibujar el campo, con p = p₀ − ½ρ|V|² y p₀ según el lado. La presión total se colorea píxel a píxel, porque su frontera son las láminas; el volumen de control evalúa el campo exacto en cada punto de sus lados, porque la interpolación entre celdas emborronaría los saltos de las láminas.
+
+Por construcción, este modelo **no tiene difusión numérica en la estela**, que es lo que en Euler impide reproducir el máximo de Betz. Su error es el de la discretización de las láminas, de primer orden en el crecimiento de los segmentos: en u_disco, 1,1 · 10⁻⁴ U∞ cerca del óptimo de Betz, 1,8 · 10⁻⁴ U∞ en C_T = 0,95 y 2,3 · 10⁻⁴ U∞ en la hélice con C_T = 2 (ver [validación](03-validacion.md#19-disco-actuador-en-flujo-potencial)). El empuje es el que impone el disco, T = J·D, y la potencia, P = J·Q, con Q el caudal por el disco. La línea de valores las compara con la teoría unidimensional incompresible.
+
+**Vista lejana y tubo de corriente.** La malla del disco en potencial llega a 150 D del disco, porque solo sirve para dibujar, y el selector «Vista» abre la ventana a 5, 20 o 100 D (en Euler, la vista de 100 D muestra el dominio entero, de radio 40 D). El **tubo de corriente** es un volumen de control limitado por las dos líneas de corriente que pasan por las puntas del disco y por dos caras verticales, la entrada y la salida, a distancias de 0,5 a 400 D. Las líneas de corriente se obtienen resolviendo ψ(x, y) = ψ_punta en 111 estaciones a cada lado, con la función de corriente exacta de las láminas y el método de falsa posición con la modificación de Illinois, robusto aunque ψ tenga un quiebro en la lámina. En cada cara se integran con 600 puntos el caudal, el flujo de energía cinética, la potencia de la presión, el flujo de cantidad de movimiento x y la fuerza de presión; sobre las paredes laterales, la fuerza de presión. Con ellos se comprueban
+
+```
+energía:                 Δ[∫(p − p∞)u dy] + Δ[∫½ρV²u dy] = J·Q
+cantidad de movimiento:  Δ[∫ρu² dy] = J·D + F_presión,caras + F_presión,laterales
+```
+
+Lejos del disco la presión en las caras tiende a la ambiente y quedan las fórmulas de los problemas de clase, P = ½ρQ(u_e² − U∞²) y T = ρQ(u_e − U∞).
+
 ### Lo que esto implica
 
 No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso completo tarda entre 0,1 y 2,3 segundos según la malla, y la polar entera, trece ángulos, unos ocho segundos, frente a los varios minutos del solver viscoso. El mismo enlace devuelve siempre exactamente el mismo campo, cosa que no ocurre en los otros dos modelos, donde lo que se ve depende de cuánto se haya dejado converger.
@@ -283,6 +350,7 @@ No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso 
 - **Volumen de control**: sobre un rectángulo que el usuario dibuja, cada lado se integra con la regla del punto medio en 192 subintervalos, muestreando el campo de la pantalla por interpolación bilineal; los gradientes de velocidad para los esfuerzos viscosos se obtienen por diferencias centradas. Se calculan por lado los flujos de masa, cantidad de movimiento y energía cinética, las fuerzas de presión y viscosas y sus potencias. La fuerza sobre el cuerpo se despeja del balance de cantidad de movimiento, F = −∮p n ds + ∮τ·n ds − ∮ρ(u − U∞)(u·n) ds − d/dt∫ρu dV, con el flujo medido como déficit respecto a la corriente incidente para que el pequeño error de cierre de masa no se multiplique por U∞. El término transitorio se evalúa integrando ρu en el interior y derivando entre instantes separados al menos 0,25 unidades de tiempo; en Euler no se calcula, porque el paso de tiempo local no es físico.
 - **Sonda y número de Strouhal**: la sonda registra en un punto la velocidad, una componente, Cp o la vorticidad. Cuando la señal oscila, el periodo se obtiene de los cruces ascendentes de su media en la segunda mitad de la serie, y St = L/(T·U∞).
 - **Bernoulli a lo largo de una línea de corriente**. La línea se integra sobre el campo muestreado en pantalla, el mismo que usa el volumen de control, con un esquema de Runge-Kutta de segundo orden, dirección normalizada y paso de medio píxel, hacia aguas arriba y hacia aguas abajo del punto pulsado. Se detiene al salir de la vista, al tocar el cuerpo o cuando la velocidad cae por debajo del 2 % de U∞; si el extremo tiene menos del 15 % de U∞ se considera un punto de remanso. En cada punto se interpolan p, u, v, ρ y la vorticidad. En Euler, la presión total isentrópica es p₀ = p(1 + (γ−1)/2·M²)^(γ/(γ−1)), con la presión absoluta y M = |V|/√(γp/ρ). El aviso de flujo no estacionario compara la presión total media a lo largo de la línea entre fotogramas: salta si varía más de 0,005 q∞ por unidad de tiempo adimensional.
+- **Corte lineal**: el segmento dibujado se muestrea en 401 puntos equiespaciados con la misma interpolación bilineal del campo de pantalla que el volumen de control (y la solución exacta en el disco potencial). De las variables primitivas interpoladas (u, v, p y, en Euler, ρ) se deducen las demás: |V|, Cp, la presión total incompresible Cp₀ = Cp + |V|²/U∞², la vorticidad del mismo campo que usa Bernoulli y, en Euler, M = |V|/√(γp/ρ), p/p∞ = γp, ρ/ρ∞, T/T∞ = γp/ρ, T₀/T₀∞ = (T/T∞)(1 + (γ−1)/2·M²)/(1 + (γ−1)/2·M∞²), p₀/p₀∞ isentrópica y (s − s∞)/c_v = ln(γp/ρ^γ), con p la presión absoluta adimensionalizada con ρ∞a∞². Las magnitudes derivadas se calculan de las primitivas interpoladas, no se interpolan: a través de un choque, donde las primitivas tienen pendiente fuerte, la diferencia entre ambas maneras es del orden del error de interpolación.
 - **Balance de energía en el volumen de control**. Se separa la ecuación de la energía cinética de la de la interna. Los flujos se integran sobre los lados del rectángulo con la misma regla de 192 puntos que la cantidad de movimiento; los términos de volumen, sumando sobre las celdas de la malla cuyo centro cae dentro:
   - **p∇·v**: la divergencia de cada celda se obtiene con Green-Gauss sobre sus caras (flujo nulo en las de pared); las contribuciones negativas (compresión) y positivas (expansión) se acumulan por separado. En Euler se usa la presión absoluta, igual que en la potencia de presión y en ρe = pₐ/(γ − 1).
   - **Disipación en Navier-Stokes**: φᵥ = ν[2(∂u/∂x)² + 2(∂v/∂y)² + (∂u/∂y + ∂v/∂x)²] con los gradientes de la malla, por el área de la celda. El residuo del balance de energía cinética es la disipación numérica del esquema.
@@ -312,6 +380,7 @@ No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso 
 | Orden temporal | BDF2 en la derivada temporal; 1 en el acoplamiento (flujos y presión en el nivel n) | 1 en tiempo físico (paso local) | no hay tiempo |
 | Circulación | resultado del flujo | resultado del flujo | impuesta por Kutta (o por el giro del cilindro) |
 | Cilindro giratorio | pared móvil, circulación por viscosidad | sin efecto | Γ = 2πR·ΩR impuesta |
+| Disco actuador | no disponible | interfaz permeable con salto de presión (HLLC, corrección de bajo Mach) | salto de presión total y láminas de vorticidad libres (Biot-Savart), sin malla |
 | Contorno exterior | 10 c | 40 c | 10 c |
 
 [← Índice](../README.md) · [Siguiente: guía de uso →](02-uso.md)

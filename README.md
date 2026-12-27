@@ -20,8 +20,9 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles**, las de **Euler comp
 - **Tres modelos de flujo.** Navier-Stokes incompresible, Euler compresible o flujo potencial sobre la misma malla, y pared con o sin deslizamiento.
 - **Cinco geometrías.** Perfil NACA de 4 dígitos, placa plana de espesor variable, perfil supersónico en diamante, cilindro y proyectil, cada una con sus parámetros propios.
 - **Ver el flujo.** Líneas de corriente, partículas, trazador pasivo inyectado con el ratón y mapas de velocidad, presión, presión total, vorticidad, Mach local, schlieren numérico o compresión-expansión p∇·v.
-- **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, momento de cabeceo respecto al cuarto de cuerda y centro de presiones, polar Cl-α, series temporales con una sonda, balance en volumen de control, ecuación de Bernoulli a lo largo de líneas de corriente y arranque impulsivo con el vórtice de arranque frente a la función de Wagner.
+- **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, momento de cabeceo respecto al cuarto de cuerda y centro de presiones, polar Cl-α, series temporales con una sonda, balance en volumen de control, ecuación de Bernoulli a lo largo de líneas de corriente, corte lineal de cualquier variable a lo largo de un segmento y arranque impulsivo con el vórtice de arranque frente a la función de Wagner.
 - **Cilindro giratorio.** Efecto Magnus con giro ΩR/U∞ entre −3 y 3: sustentación, par y potencia de giro en Navier-Stokes, circulación impuesta en potencial, y la supresión de la calle de Kármán.
+- **Disco actuador** (solvers de Euler y potencial). Teoría de cantidad de movimiento de una hélice o una turbina: empuje y potencia, teorema de Froude, rendimiento propulsivo y límite de Betz, con el volumen de control y Bernoulli para los balances integrales. En Euler es una placa permeable con salto de presión, calculada sobre la malla; en potencial, el modelo ideal, con la estela limitada por dos láminas de vorticidad libres, que reproduce el límite de Betz, con una vista de hasta 100 diámetros y un volumen de control en forma de tubo de corriente para los balances de clase.
 - **Recorrer regímenes.** Desde la estela adherida y la calle de Kármán hasta el Mach crítico, la onda de choque en el extradós y la onda de proa supersónica.
 - **Llevarse el resultado.** Figuras en PNG, datos en CSV, el campo completo en VTK para ParaView y un enlace que reproduce exactamente el caso.
 
@@ -34,7 +35,7 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles**, las de **Euler comp
 | Página | Contenido |
 |---|---|
 | [1. Modelos matemáticos y numéricos](docs/01-modelo.md) | Ecuaciones, generación de malla, discretización, condiciones de contorno |
-| [2. Guía de uso](docs/02-uso.md) | Controles, visualizaciones, herramientas de análisis y las 28 actividades docentes con su enlace |
+| [2. Guía de uso](docs/02-uso.md) | Controles, visualizaciones, herramientas de análisis y las 39 actividades docentes con su enlace |
 | [3. Casos de validación](docs/03-validacion.md) | Comparación con la bibliografía y con solución analítica, orden de convergencia, gráficas |
 | [4. Limitaciones y trabajo futuro](docs/04-limitaciones.md) | Qué no modela, errores conocidos, mejoras pendientes |
 
@@ -66,7 +67,10 @@ Resumen de lo contrastado con datos publicados, con el detalle en la [página de
 | Volumen de control, balance de fuerzas | muy bueno en sustentación (0,2 % frente a la pared); el arrastre de perfiles fuselados, un 5–15 % alto por cancelación numérica |
 | Volumen de control, balance de energía | coherente en los tres modelos de flujo: el residuo de Navier-Stokes es disipación numérica (baja con la malla); en Euler transónico se cumple Oswatitsch al 9 % |
 | Bernoulli a lo largo de líneas de corriente | muy bueno (pérdida de presión total en choques normal y oblicuo a 0,4 % y 0,05 % de la teoría) |
+| Corte lineal | muy bueno (cilindro potencial: velocidad a 0,5 % de la exacta junto a la pared; choque oblicuo del diamante: posición exacta y salto de presión a 0,3 % de la teoría) |
 | Cilindro giratorio (efecto Magnus) | muy bueno en sustentación (Re = 100: Cl y Cd a menos del 0,5 % de Kang et al.; Re = 200 y 1000: a un 2–4 %); giro que apaga la estela como en la bibliografía; arrastre a giro alto sin referencia concluyente |
+| Disco actuador | excelente en hélice (velocidad en el disco a menos del 0,2 % de la teoría compresible de Rankine-Froude) y en turbina hasta C_T ≈ 0,6 (< 1 %); en turbina muy cargada frena menos el fluido (3,6 % cerca del óptimo de Betz), por la mezcla numérica de la estela; el volumen de control recupera el empuje dentro del 2 % |
+| Disco actuador en flujo potencial | excelente: converge a la teoría de Rankine-Froude en todo el rango (≤ 0,03 %), reproduce el máximo de Betz, y un cálculo independiente lo confirma; el volumen de control recupera empuje y potencia dentro del 0,1 %, y el tubo de corriente muestra la convergencia a los balances de clase al alejar las caras |
 
 Todos los casos pueden repetirse con los scripts de [`validacion/`](validacion), que abren la propia página en un navegador sin interfaz; los resultados están en [`datos/`](datos).
 

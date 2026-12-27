@@ -40,7 +40,7 @@ Se lee de arriba abajo como un inventario de lo que va añadiendo cada física: 
 
 ## Elegir la geometría
 
-El desplegable **Geometría** ofrece cinco cuerpos, y debajo aparecen solo los controles del que esté seleccionado.
+El desplegable **Geometría** ofrece cinco cuerpos y, con los solvers de Euler y potencial, el disco actuador; debajo aparecen solo los controles del que esté seleccionado.
 
 | Geometría | Controles propios | Notas |
 |---|---|---|
@@ -49,6 +49,7 @@ El desplegable **Geometría** ofrece cinco cuerpos, y debajo aparecen solo los c
 | Perfil en diamante | espesor, del 2 % al 15 % | doble cuña simétrica; pensado para el régimen supersónico |
 | Cilindro | diámetro D, giro ΩR/U∞ | Re, Cl y Cd se definen con D; el ángulo de ataque y la polar se desactivan; el giro, a cero por defecto, se describe en [Cilindro giratorio](#cilindro-giratorio) |
 | Proyectil | diámetro/longitud, longitud de la ojiva | sección 2D, no cuerpo de revolución |
+| Disco actuador | funcionamiento (hélice o turbina), C_T | con Euler o potencial: con Navier-Stokes la opción está desactivada; diámetro D = 1; se describe en [Disco actuador](#disco-actuador) |
 
 Al cambiar de geometría se reinicia el flujo y se borra la polar.
 
@@ -73,6 +74,20 @@ Con el cilindro aparece el control **Giro del cilindro ΩR/U∞**, entre −3 y 
 - **Euler, o Navier-Stokes con deslizamiento**: sin viscosidad la pared no arrastra nada y la circulación sigue nula (teorema de Kelvin). El control se desactiva y lo explica.
 
 Con el cilindro girando cambian algunas lecturas: la fricción de la gráfica de capa límite se mide respecto a la pared, pero Cf = 0 ya no marca la separación y la herramienta no la indica; y los puntos de remanso se despegan de la superficie, de modo que se detectan en el fluido, como sillas.
+
+### Disco actuador
+
+Con los solvers de **Euler** y **potencial**; con Navier-Stokes la opción aparece desactivada, y si se cambia a ese solver con el disco elegido se vuelve al perfil NACA. Es un disco de diámetro D = 1, perpendicular a la corriente, que el fluido atraviesa y en el que la presión salta Δp = C_T·½ρ∞U∞². Sus controles son:
+
+- **Funcionamiento**: **hélice**, en la que el disco empuja el fluido y le añade energía (la presión sube al cruzarlo y la estela se acelera y se estrecha), o **turbina**, en la que lo frena y le extrae energía (la presión baja y la estela se frena y se ensancha).
+- **Coeficiente de empuje C_T** = T/(½ρ∞U∞²D), de 0 a 2 en hélice y de 0 a 0,95 en turbina. Se puede mover con el cálculo en marcha.
+
+En los dos solvers, el ángulo de ataque y la polar se desactivan, igual que la fuerza resultante, la gráfica de Cp, la capa límite y el trazador pasivo, que no tienen sentido en un disco permeable; al volver a otra geometría se recuperan el Mach y las casillas que hubiera. La ventana se amplía a cinco diámetros para ver el tubo de corriente y la estela, y el selector **Vista** la abre a 20 o a 100 diámetros para mirar lejos del disco; al cambiar de vista, el volumen de control y las líneas de Bernoulli conservan su posición en el flujo. Los dos modelos se complementan:
+
+- **Con Euler** el disco es una placa permeable en la malla y el flujo se calcula con el solver compresible. Al elegirlo el Mach pasa a 0,3 si era mayor de 0,5, y queda limitado a 0,6. La **línea de valores** muestra el C_T aplicado, la velocidad media en el disco u_disco/U∞ y el rendimiento propulsivo η = T·U∞/P (hélice) o el coeficiente de potencia C_P = P/(½ρ∞U∞³D) (turbina), cada uno junto a la teoría de cantidad de movimiento compresible al Mach del cálculo y la incompresible. El cálculo tarda en converger: conviene esperar a que la iteración pase de unas 5000 antes de leer valores. Es la opción para ver el disco como lo ve un código de CFD, con sus balances integrales sobre un campo calculado.
+- **Con el solver potencial** el disco es el modelo ideal de la teoría: incompresible, sin viscosidad, con toda la vorticidad en las dos **láminas libres** que salen de sus puntas y limitan la estela, dibujadas con línea discontinua ámbar. Su forma e intensidad se calculan en menos de medio segundo, sin malla y sin difusión numérica. La línea de valores muestra u_disco/U∞, la velocidad de la estela lejana y η o C_P, junto a la teoría unidimensional incompresible. Con este solver aparecen además el **tubo de corriente**, un volumen de control para los balances de clase (ver [Tubo de corriente](#tubo-de-corriente-disco-actuador-en-potencial)), y la vista de 100 D tiene campo en toda la ventana. El volumen de control evalúa este campo exacto en cada punto de sus lados y, si encierra el disco, muestra junto a la fuerza su potencia, J·Q: la energía que no cierra. Es la opción para el límite de Betz y el teorema de Froude, que reproduce dentro del 0,03 %.
+
+Con Euler, en hélice y en turbina hasta C_T ≈ 0,6, la simulación coincide con la teoría dentro del 1 %; en turbina muy cargada frena menos el fluido de lo que predice la teoría (un 3,6 % cerca del óptimo de Betz), porque la estela lejana se mezcla numéricamente. El modelo potencial converge a la teoría unidimensional en todo el rango, con un error de discretización por debajo del 0,03 %. Ver la validación, secciones [18](03-validacion.md#18-disco-actuador) y [19](03-validacion.md#19-disco-actuador-en-flujo-potencial).
 
 ## Variables adimensionales y casos reales
 
@@ -181,7 +196,7 @@ El motivo es la condición de salida, que impone presión nula y extrapola la ve
 
 Eso no afecta a nada que se mida: los coeficientes se integran sobre la pared, el caudal neto a través de cualquier circunferencia se conserva dentro del 0,2 %, y la zona afectada queda muy fuera de lo que muestra la pantalla. En ParaView, un `Threshold` sobre `capa_radial` menor que el número de capas menos tres deja el 93,5 % del dominio y devuelve el módulo de velocidad a su rango físico. Conviene hacerlo antes de ajustar las escalas de color, porque si no esas pocas celdas se llevan todo el rango.
 
-Bajo la animación, siete enlaces discretos descargan los datos en CSV:
+Bajo la animación, ocho enlaces discretos descargan los datos en CSV:
 
 | Enlace | Contenido |
 |---|---|
@@ -192,16 +207,17 @@ Bajo la animación, siete enlaces discretos descargan los datos en CSV:
 | arranque | `t_U_c`, `s_2Ut_c`, `Cl`, `Cd`, las circulaciones cercana, lejana y de la estela, el `Cl` de Wagner ajustado y la distancia del vórtice de arranque |
 | volumen de control | las integrales de cada lado y su suma, la fuerza del balance frente a la de la pared y todos los términos del balance de energía (ver [Volumen de control](#volumen-de-control)) |
 | Bernoulli | el perfil a lo largo de cada línea de corriente: distancia, posición, velocidad, Cp, presión dinámica, presión total, vorticidad y, en Euler, Mach y presión total isentrópica |
+| corte lineal | a lo largo del segmento: `s`, `x`, `y` en unidades de L y todas las variables del solver (Cp, velocidad y sus componentes, presión total, vorticidad y, en Euler, Mach, p/p∞, ρ/ρ∞, T/T∞, T₀/T₀∞, p₀/p₀∞ y entropía) |
 
 Los puntos de remanso y el trazador no se exportan como datos, pero el botón **Guardar PNG** los incluye tal como se ven, con la leyenda y la barra de color.
 
-La polar, la capa límite, las series y el arranque se activan cuando hay, respectivamente, una polar calculada, un punto de capa límite seleccionado, series acumuladas o un arranque en marcha. Los del volumen de control y Bernoulli avisan si la herramienta no está definida. Todos los ficheros empiezan con líneas de comentario precedidas de `#` que registran la geometría, el solver, el Reynolds o el Mach, el ángulo, la condición de pared, la malla y los coeficientes, de modo que un fichero suelto sigue siendo interpretable meses después.
+Cada enlace solo se puede pulsar cuando su herramienta está activa y tiene datos del caso que se está viendo; mientras tanto aparece atenuado y, al pasar el ratón por encima, dice qué falta. La superficie está disponible siempre, salvo con el disco actuador, que no tiene superficie sólida; las series, en cuanto el cálculo ha dado unos pasos. La polar, cuando se ha calculado para el caso actual: si después se cambia el perfil, el solver, el Reynolds o el Mach, se desactiva. La capa límite, con su casilla marcada, un punto de pared seleccionado y Navier-Stokes con no deslizamiento. El arranque, con el arranque impulsivo en marcha. El volumen de control, con su casilla marcada y el rectángulo completo, con sus dos clics. Bernoulli, con su casilla marcada y al menos una línea trazada. El corte lineal, con su casilla marcada y el segmento completo. Al desmarcar una herramienta, su enlace vuelve a desactivarse. Todos los ficheros empiezan con líneas de comentario precedidas de `#` que registran la geometría, el solver, el Reynolds o el Mach, el ángulo, la condición de pared, la malla y los coeficientes, de modo que un fichero suelto sigue siendo interpretable meses después.
 
 El formato usa coma como separador y punto decimal, así que `pandas.read_csv("archivo.csv", comment="#")` lo lee directamente. En Excel conviene importarlo con el asistente de datos si la configuración regional usa la coma como separador decimal.
 
 ### Compartir un caso
 
-El último enlace, **copiar enlace del caso**, no descarga nada: guarda toda la configuración actual en la dirección de la página y la copia al portapapeles. Quien abra ese enlace encuentra la geometría y sus parámetros, incluido el giro del cilindro, el solver, el ángulo, el Reynolds o el Mach, la malla, la pared, el campo de color, las casillas, el rectángulo del volumen de control con su pestaña y las líneas de Bernoulli tal como estaban, lo que permite repartir en clase un caso ya montado o volver a uno concreto más adelante.
+El último enlace, **copiar enlace del caso**, no descarga nada: guarda toda la configuración actual en la dirección de la página y la copia al portapapeles. Quien abra ese enlace encuentra la geometría y sus parámetros, incluido el giro del cilindro, el solver, el ángulo, el Reynolds o el Mach, la malla, la pared, el campo de color, las casillas, el rectángulo del volumen de control con su pestaña, las líneas de Bernoulli y el segmento del corte lineal con su variable, tal como estaban, lo que permite repartir en clase un caso ya montado o volver a uno concreto más adelante.
 
 El enlace funciona en la versión publicada en un servidor web y en el archivo abierto en local; dentro del visor de artefactos de Claude la dirección no conserva estos parámetros. El botón **Reiniciar configuración** vuelve siempre a los valores de fábrica del programa, no a los del enlace con el que se abrió la página: para recuperar ese caso basta con recargar.
 
@@ -351,7 +367,7 @@ Las otras dos pestañas presentan el balance de energía del volumen separando l
 d/dt ∫ρ½V² dV = −∮ρ½V²(V·n)ds − ∮p(V·n)ds + ∮(τ·n)·V ds + ∫p∇·v dV − ∫φᵥ dV
        (1)              (2)            (3)              (4)           (5)          (6)
 
-∮ρe(V·n)ds = −∫p∇·v dV + ∫φᵥ dV
+d/dt ∫ρe dV = −∮ρe(V·n)ds − ∫p∇·v dV + ∫φᵥ dV
 ```
 
 (1) variación, (2) flujo neto de energía cinética, (3) potencia de presión, (4) potencia viscosa, (5) trabajo de compresión y expansión, (6) disipación. El convenio es el de las transparencias: es positivo lo que **gana** la energía cinética del volumen. Los términos (2) a (4) salen de los lados del rectángulo; (5) y (6), de sumar sobre las celdas de la malla cuyo centro queda dentro.
@@ -380,7 +396,7 @@ Qué buscar en cada modelo:
 - **Euler transónico y supersónico.** Compresión y expansión son las bandas más anchas y casi se cancelan. En transónico el choque concentra la disipación y se cumple Oswatitsch; en supersónico solo se disipa una fracción, porque la potencia de arrastre se va con las ondas.
 - **Potencial.** Lo que entra como energía cinética sale como potencia de presión, sin disipación: es Bernoulli, y la paradoja de d'Alembert vista desde la energía.
 
-El rectángulo viaja en el enlace del caso dentro del parámetro `vcr`, con las dos esquinas en coordenadas del lienzo, así que un enunciado puede fijar también el volumen de control y todos los alumnos parten del mismo: [abrir un caso con el volumen ya definido](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.fx.vc&vcr=33.6,24.3,432.0,251.1). Las coordenadas son internas del lienzo y no de la pantalla, de modo que el rectángulo se restaura idéntico aunque la ventana tenga otro tamaño. El botón **volumen de control** de la fila de descargas guarda toda la tabla en CSV, con las filas de energía interna y entropía en Euler y, al final, todos los términos del balance de energía: compresión, expansión, disipación (con su reparto entre choques y esquema en Euler), flujo de entropía, corrección de masa y los dos residuos.
+El rectángulo viaja en el enlace del caso dentro del parámetro `vcr`, con las dos esquinas en coordenadas del lienzo, así que un enunciado puede fijar también el volumen de control y todos los alumnos parten del mismo: [abrir un caso con el volumen ya definido](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=i&mach=0.8&al=8&U=1&nu=-3.00&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.fx.vc&vcr=33.6,24.3,432.0,251.1). Las coordenadas son internas del lienzo y no de la pantalla, de modo que el rectángulo se restaura idéntico aunque la ventana tenga otro tamaño. El botón **volumen de control** de la fila de descargas guarda toda la tabla en CSV, con las filas de energía interna y entropía en Euler y, al final, todos los términos del balance de energía: compresión, expansión, disipación (con su reparto entre choques y esquema en Euler), flujo de entropía, corrección de masa y los dos residuos. Con el disco actuador, el enlace guarda también la vista (`zm`), para que esas coordenadas correspondan al mismo lugar del flujo.
 
 ### Circulación
 
@@ -407,7 +423,7 @@ Conviene saber que el vórtice de arranque sale del campo de visión en algo má
 
 ### Bernoulli a lo largo de una línea de corriente
 
-La casilla **Bernoulli (clic en el flujo)** traza la línea de corriente que pasa por el punto pulsado, aguas arriba y aguas abajo, y analiza sobre ella la ecuación de Bernoulli. Un segundo clic añade otra línea para comparar; un tercero empieza de nuevo. Si el volumen de control también está activo, los clics van primero a él hasta que el rectángulo queda cerrado.
+La casilla **Bernoulli (clic en el flujo)** traza la línea de corriente que pasa por el punto pulsado, aguas arriba y aguas abajo, y analiza sobre ella la ecuación de Bernoulli. Un segundo clic añade otra línea para comparar; un tercero empieza de nuevo. Si el volumen de control también está activo, los clics van primero a él hasta que el rectángulo queda cerrado. Con el corte lineal activo, los clics van al corte si fue la última de estas herramientas en activarse.
 
 Sobre el flujo se dibujan las líneas, en blanco la primera y en magenta la segunda, con su extremo de aguas arriba (A), el de aguas abajo (B) y un círculo en el punto pulsado. Bajo la figura aparece un panel con:
 
@@ -436,6 +452,61 @@ Las semillas de las líneas viajan en el enlace del caso, en el parámetro `brs`
 ![Panel de Bernoulli en el diamante a M = 2](img/bernoulli_diamante.png)
 
 *Diamante del 6 % a M = 2 y α = 4°, línea por debajo del perfil. La presión total isentrópica cae un 0,7 % en el choque del borde de ataque, como predice la teoría del choque oblicuo; la incompresible sube un 30 % sin que haya pérdida alguna ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=4&U=1&nu=-2.8&res=2&wall=slip&fld=k&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&k=sl.pt.br&brs=20,150,20,120)).*
+
+### Corte lineal
+
+La casilla **Corte lineal (dos clics)** dibuja un segmento sobre el flujo: el primer clic fija el extremo A y el segundo el B; un tercer clic empieza un segmento nuevo. A lo largo del segmento se representa la variable elegida en el desplegable **Variable del corte**, que aparece al marcar la casilla. Funciona con los tres solvers y con todas las geometrías, también con el disco actuador.
+
+Las variables disponibles dependen del solver; las que no tienen sentido en el solver activo aparecen desactivadas en el desplegable:
+
+| Variable | Navier-Stokes | Euler | Potencial |
+|---|---|---|---|
+| Cp = (p − p∞)/q∞ | sí | sí | sí |
+| \|V\|/U∞, u/U∞, v/U∞ | sí | sí | sí |
+| Presión total Cp₀ = (p₀ − p∞)/q∞ | sí | — | sí |
+| Vorticidad ωL/U∞ | sí | sí | — |
+| Mach local | — | sí | — |
+| p/p∞, ρ/ρ∞, T/T∞ | — | sí | — |
+| Temperatura de remanso T₀/T₀∞ | — | sí | — |
+| Presión total isentrópica p₀/p₀∞ | — | sí | — |
+| Entropía (s − s∞)/c_v = ln[(p/p∞)/(ρ/ρ∞)^γ] | — | sí | — |
+
+u y v son las componentes en los ejes de la corriente incidente: u en la dirección de U∞ y v normal a ella, positiva hacia arriba. L es la longitud de referencia de la geometría: la cuerda c en los perfiles y la placa, el diámetro D en el cilindro y el disco, y la longitud L en el proyectil. En potencial la vorticidad es nula por construcción y no se ofrece; en Euler la presión total incompresible se sustituye por la isentrópica, que es la que se conserva fuera de los choques.
+
+El segmento se muestrea en 401 puntos con la misma interpolación bilineal que el volumen de control y Bernoulli; con el disco actuador en potencial se evalúa la solución exacta. Los puntos que caen dentro del cuerpo o fuera de la vista no tienen valor y la curva se interrumpe allí. El panel muestra:
+
+- **La gráfica** de la variable frente a la distancia desde A, en unidades de L, con una línea de trazos en el valor de la corriente libre (0 para Cp, la vorticidad, v y la entropía; 1 para las demás).
+- **Una tabla** con los valores en A y en B, la diferencia B − A, el mínimo y el máximo con su posición, y la media a lo largo del corte.
+- **El segmento**: las coordenadas de A y B en ejes del cuerpo, su longitud y su inclinación respecto a la corriente incidente, una nota sobre cómo leer la variable y, si parte del segmento queda dentro del cuerpo o fuera de la vista, qué porcentaje.
+
+Si hay varias herramientas de clic activas (volumen de control, Bernoulli y corte lineal), los clics van al corte cuando es la última que se activó; un volumen de control o un segmento a medio dibujar se terminan antes. Para volver a dibujar el segmento basta con desmarcar y marcar de nuevo la casilla. Al cambiar la vista del disco el segmento conserva su posición física, como el volumen de control.
+
+El segmento viaja en el enlace del caso en el parámetro `lcs` (coordenadas de pantalla de A y B, como `vcr`), y la variable en `lcv`. El enlace **corte lineal** de la fila de descargas guarda, para cada punto válido, la distancia desde A, la posición en ejes del cuerpo y **todas las variables del solver**, no solo la que se está viendo.
+
+![Corte lineal bajo el proyectil a M = 2](img/corte_lineal_vista.png)
+
+![Panel del corte lineal: presión p/p∞ a lo largo del segmento](img/corte_lineal_panel.png)
+
+*Proyectil a M = 2 y α = 0°, segmento horizontal a 0,55 L por debajo del eje. La presión salta en el choque de proa hasta 2,15 p∞, cae por debajo de la ambiente con la expansión del cuerpo y empieza a recuperarse al final de la vista: es el principio de la firma de presión que, lejos del cuerpo, da la onda en N del estampido sónico ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=proj&solver=e&mach=2&al=0&res=2&wall=slip&fld=p&dp2=0.2&ln=0.45&lcv=pp&k=sl.lc&lcs=3.4,229.3,474.0,229.3)).*
+
+Algunos usos: el salto de presión, densidad, temperatura y entropía a través de un choque oblicuo, frente a la teoría (sección 20 de la [validación](03-validacion.md#20-corte-lineal)); la corriente ascendente delante de un perfil y la descendente detrás, con v/U∞ en un corte horizontal; el perfil de velocidad de la estela de un cilindro; el salto de presión total a través del disco actuador; o la temperatura de remanso en la nariz de un cuerpo supersónico.
+
+### Tubo de corriente (disco actuador en potencial)
+
+Con el disco actuador y el solver potencial, la casilla **Tubo de corriente (volumen de control)** dibuja en verde azulado el volumen de control de los problemas de clase: sus paredes laterales son las dos líneas de corriente que pasan por las puntas del disco, por las que no pasa caudal, y sus caras son dos segmentos verticales, la **entrada** aguas arriba y la **salida** aguas abajo. Dos deslizadores fijan su distancia al disco, de 0,5 a 400 D en escala logarítmica; con la vista de 100 D se ven caras de hasta unos 28 D aguas arriba y 72 D aguas abajo.
+
+El panel da, para la entrada, la salida y las paredes laterales, la anchura del tubo, el caudal, la presión media (p − p∞)/q∞, el flujo de energía cinética ∫½ρV²u dy, la potencia de la presión ∫(p − p∞)u dy, el flujo de cantidad de movimiento ∫ρu² dy y la fuerza x de la presión sobre el fluido. Debajo comprueba los dos balances:
+
+- **Energía**: la potencia del disco, J·Q, frente a la suma de la diferencia de energía cinética y la de la potencia de la presión, y qué parte explica solo la energía cinética.
+- **Cantidad de movimiento**: la fuerza del disco, J·D, frente al flujo de cantidad de movimiento menos las fuerzas de presión en las caras y en las paredes, y qué parte explica solo el flujo.
+
+Al alejar las caras, la presión en ellas tiende a la ambiente y la energía cinética y el flujo de cantidad de movimiento pasan a explicarlo todo: es la hipótesis de p = p∞ en la entrada y la salida. En 2D la presión cae despacio, como 1/x: en la hélice con C_T = 1, la energía cinética explica el 78 % de la potencia con las caras a 1 D, el 98 % a 10 D y el 99,8 % a 100 D. La fuerza de presión sobre las paredes laterales del tubo es pequeña a cualquier distancia. Las caras viajan en el enlace del caso (`tci`, `tco`, valores de 0 a 100 de los deslizadores; `tc` en la lista de casillas).
+
+![Tubo de corriente con las caras a 20 y 62 D](img/tubo_corriente_vista.png)
+
+![Panel del tubo de corriente](img/tubo_corriente_panel.png)
+
+*Hélice con C_T = 1, vista de 100 D, entrada a 19,8 D y salida a 61,5 D. La presión media en las caras es −0,006 y 0,002 q∞: la energía cinética explica el 99,2 % de la potencia, y el flujo de cantidad de movimiento, el 99,2 % del empuje.*
 
 ## Lectura de los valores
 
@@ -477,7 +548,7 @@ El resultado es contraintuitivo y merece discutirse en clase: sin fricción en l
 
 **Mach crítico.** En modo compresible, subir el Mach observando la gráfica de Cp hasta que la curva del extradós toque la línea Cp\*: ese es el Mach crítico del perfil a ese ángulo.
 
-**Ondas de choque.** A M = 0,8 con NACA 0012 y α = 1,25° aparece el choque del extradós; por encima de M = 1 se forma la onda de proa, muy visible con el campo de schlieren numérico.
+**Ondas de choque.** Con el solver de Euler, a M = 0,8 con NACA 0012 y α = 1,25° aparece el choque del extradós; por encima de M = 1 se forma la onda de proa, muy visible con el campo de schlieren numérico.
 
 **Onda de proa del proyectil.** Con la geometría de proyectil, modo Euler y el campo de schlieren numérico, subir el Mach desde 1,2 hasta 3. La punta es redondeada, así que la onda de proa está siempre separada; conviene fijarse en cómo la distancia de separación se reduce y la onda se cierra sobre el cuerpo al aumentar M. Lejos del proyectil, las ondas débiles tienden al ángulo de Mach: midiendo su inclinación sobre la pantalla y comparándola con μ = arcsin(1/M∞) —30° a M = 2, 19,5° a M = 3— se obtiene una verificación cuantitativa inmediata.
 
@@ -535,9 +606,27 @@ El resultado es contraintuitivo y merece discutirse en clase: sin fricción en l
 
 **Cuánto cuesta girar.** Cilindro a Re = 200 con giro 2,5 y la línea de valores a la vista: muestra el par que el fluido opone al giro, C_M, y la potencia para mantenerlo, C_P = −2α·C_M, adimensionalizada como el arrastre. Anotar Cl, Cd y C_P a α = 1, 2,5 y 3. Cl/Cd sube de 2,3 a 91, pero la eficiencia que cuenta, Cl/(Cd + C_P), solo de 2,0 a 5,4: la potencia de giro crece más deprisa que la sustentación. Pregunta para el alumnado: un barco con rotores Flettner aprovecha el viento para avanzar; ¿por qué le compensa gastar energía en hacer girar los cilindros?
 
+### Con el disco actuador (solvers de Euler y potencial)
+
+Pensadas para una asignatura de propulsión: la hélice es el caso central y la turbina, el contraste. La primera usa Euler, para medir el empuje sobre un campo calculado; las siguientes, el modelo potencial, que reproduce la teoría; la 38 compara los dos, y la 39 pone a prueba la hipótesis de presión ambiente de los problemas de clase.
+
+**El empuje como flujo de cantidad de movimiento** (Euler). Disco actuador con el solver de Euler, hélice con C_T = 1 y el volumen de control alrededor del disco, sin tocarlo. Anotar la fuerza x del balance; agrandar el volumen y repetir. Después, un volumen que encierre solo un trozo de la estela. El balance mide el empuje sin tocar la hélice: es la cantidad de movimiento que sale con la estela menos la que entra, más la presión de las caras. Al agrandar el volumen el resultado no cambia, aunque cambie el reparto entre los dos términos. En la estela el fluido va más deprisa, pero allí no actúa ninguna fuerza y el balance se anula. M∞ = 0,3, C_T = 0,98 aplicado. Con el volumen del enlace (2 × 2,2 D), −0,968 (1,2 %). Con la malla 128 × 51 y volúmenes de 0,8 × 1,4, 2 × 2,2 y 2,6 × 2,6 D: −0,970, −0,959 y −0,965. Solo estela: −0,004. El signo es el de la fuerza del disco sobre el fluido: negativa en hélice, porque el fluido empuja al disco hacia delante. Con el solver potencial el mismo balance da −1,000 frente a −1,000. Pregunta para el alumnado: ¿Por qué en un volumen pequeño pesa tanto la presión de las caras y en uno grande casi todo es flujo de cantidad de movimiento?
+
+**Bernoulli a cada lado del disco** (potencial). Disco actuador con el solver potencial, hélice con C_T = 1, campo de presión total y la herramienta de Bernoulli con una línea que atraviesa el disco y otra que pasa por fuera. En la línea que atraviesa el disco la presión total es constante antes, salta lo que impone el disco y vuelve a ser constante después; en la que pasa por fuera no cambia. Bernoulli vale a cada lado del disco, pero no a través de él: allí se añade energía. La presión estática sube al acercarse, salta en el disco y baja después, mientras la velocidad varía de forma continua. C_T = 1. Cambio de p₀ a lo largo de la línea 1: 1,000 q∞, igual al salto impuesto. Línea 2: p₀ = 1,000 q∞, sin cambio. La velocidad pasa de 1,00 U∞ a 1,41 U∞ sin salto en el disco. Con el solver de Euler el salto es casi el mismo (0,99 q∞), pero la velocidad baja un poco al cruzar el disco: el salto de presión sube la densidad y lo que se conserva es el caudal másico ρu. Pregunta para el alumnado: Si la velocidad es continua a través del disco, ¿de dónde sale la energía que lleva de más la estela?
+
+**Mover mucho aire despacio** (potencial). Disco actuador con el solver potencial, hélice con C_T = 0,5 y luego con C_T = 2, campo de velocidad horizontal. Anotar la velocidad en el disco, la de la estela lejana y el rendimiento propulsivo de la línea de valores. Con más carga la estela es más rápida y más estrecha. La velocidad en el disco es exactamente la media entre la de la corriente libre y la de la estela (teorema de Froude), y el rendimiento propulsivo, η = T·U∞/P = 2/(1 + V_j/U∞), baja al acelerar más el chorro: para un mismo empuje conviene mover mucho aire despacio. C_T = 0,5: u_disco = 1,1124 U∞ (teoría 1,1124), estela 1,2247 U∞, η = 0,899 (0,899). C_T = 2: u_disco = 1,3663 U∞ (1,3660), estela 1,7319 U∞ (1,7321), η = 0,732 (0,732). Es un disco 2D, una franja: las relaciones de la teoría se cumplen, pero los números no son los de un rotor circular. Pregunta para el alumnado: ¿Por qué los turbofanes civiles tienen un índice de derivación tan alto y los cazas no?
+
+**El límite de Betz** (potencial). Disco actuador con el solver potencial, turbina, barriendo C_T de 0,2 a 0,95 y anotando C_P en cada caso; comparar con la curva teórica C_P = 4a(1 − a)². C_P crece con C_T, alcanza su máximo cerca de C_T = 8/9, con el fluido frenado un tercio en el disco, y vuelve a bajar: frenar más el aire aumenta la fuerza, pero reduce el caudal que pasa por el disco. El máximo es el límite de Betz, 16/27 ≈ 0,593. La estela se ensancha tanto más cuanto más se frena. C_T = 0,2: C_P = 0,1894 (teoría 0,1894). C_T = 0,6: 0,4897 (0,4897). C_T = 0,8: 0,5788 (0,5789). C_T = 0,89: 0,5925 (0,5926). C_T = 0,95: 0,5810 (0,5812). Con el solver de Euler la misma turbina no muestra el máximo: la estela se mezcla numéricamente (actividad 38). Pregunta para el alumnado: Si una turbina frenara el aire hasta pararlo, ¿extraería toda su energía? ¿Por qué no?
+
+**La estela, entre dos láminas de vorticidad** (potencial). Disco actuador con el solver potencial y el campo de vorticidad. Hélice con C_T = 1,5 y después turbina con C_T = 0,89; observar las dos láminas que salen de las puntas. Fuera de las láminas el flujo es irrotacional: toda la vorticidad del problema está en ellas, con signo opuesto arriba y abajo. Cada lámina es línea de corriente y no soporta fuerza: la presión estática es la misma a ambos lados, y como dentro p₀ es mayor (hélice) o menor (turbina), la velocidad salta lo justo, γ = J/(ρq̄). El empuje del disco es J = ργq̄, el teorema de Kutta-Joukowski aplicado a la lámina. Turbina, C_T = 0,89, a 500 D: velocidad dentro 0,333 U∞ y fuera 1,000 U∞, salto γ = −0,6674 U∞, igual a J/(ρq̄) = −0,445/0,6667. La presión estática a ambos lados de la lámina difiere en menos de 10⁻⁴ q∞. En el campo de vorticidad las láminas aparecen como bandas del ancho de una celda: es la representación en la malla de una lámina de espesor nulo, que el cálculo trata de forma exacta. Pregunta para el alumnado: ¿Por qué la estela de la hélice se estrecha y la de la turbina se ensancha?
+
+**Del modelo ideal al cálculo** (Euler y potencial). Turbina con C_T = 0,89, primero con el solver de Euler (esperar unas 6000 iteraciones) y después con el potencial. Comparar la velocidad en el disco, C_P y el aspecto de la estela. El modelo potencial reproduce la teoría; Euler frena menos el fluido y da un C_P por encima de Betz. No es un fallo de la teoría, sino del cálculo: en Euler la estela lenta y ancha se mezcla numéricamente con el aire de fuera, se acelera, y en 2D esa estela lejana todavía influye en el disco. Una parte menor de la diferencia es la compresibilidad a M = 0,3. Potencial: u_disco = 0,666 U∞ (teoría 0,666), C_P = 0,5925 (0,5926). Euler, malla 96 × 42: u_disco = 0,699 U∞ (teoría compresible 0,668), C_P = 0,608 (0,582); con la malla 160 × 59, 0,692 y 0,602. Al refinar la malla de Euler la diferencia baja muy despacio: la mezcla numérica de la estela es un error del cálculo, no de la teoría. Pregunta para el alumnado: Si un código de CFD da un C_P por encima del límite de Betz, ¿qué comprobarías antes de creértelo?
+
+**Lejos del disco, la presión es la ambiente** (potencial). Disco actuador con el solver potencial, hélice con C_T = 1, vista de 100 D y el tubo de corriente. Alejar las caras de 1 D a 100 D y anotar la presión media en ellas y qué parte de la potencia y del empuje explican la energía cinética y el flujo de cantidad de movimiento. El tubo es el volumen de control de clase: sus paredes son las líneas de corriente de las puntas. Lejos del disco, la presión en las caras es la ambiente: la potencia sale de la energía cinética, ½ρQ(u_e² − U∞²), y el empuje, del flujo de cantidad de movimiento, ρQ(u_e − U∞). Las paredes laterales apenas cuentan. Hélice, C_T = 1. La energía cinética explica el 77,7 % de J·Q con las caras a 1 D, el 97,8 % a 10 D y el 99,8 % a 98 D; el flujo de cantidad de movimiento, el 77,3, 97,7 y 99,8 % del empuje. Presión media en la entrada: −0,111, −0,011 y −0,001 q∞. En 2D la presión tiende a la ambiente como 1/x: hacen falta decenas de diámetros. En un rotor real decae como 1/x² y bastan unos pocos. Pregunta para el alumnado: ¿Por qué vale p = p∞ en una entrada y una salida lejanas, pero no justo delante o detrás del disco?
+
 ### Todos los casos, con su enlace
 
-Las treinta y dos actividades tienen enlace que abre el simulador ya configurado. Sirven para repartir en clase un caso montado, para pegarlos en un guion de prácticas o para volver a uno concreto más adelante. Los de la 16 a la 20 llevan además el rectángulo del volumen de control ya colocado, y los de la 17 y la 18 abren directamente la pestaña del balance de energía.
+Las treinta y nueve actividades tienen enlace que abre el simulador ya configurado. Sirven para repartir en clase un caso montado, para pegarlos en un guion de prácticas o para volver a uno concreto más adelante. Los de la 16 a la 20 llevan además el rectángulo del volumen de control ya colocado, y los de la 17 y la 18 abren directamente la pestaña del balance de energía.
 
 | # | Actividad | Qué se monta | Caso |
 |---|---|---|---|
@@ -573,6 +662,13 @@ Las treinta y dos actividades tienen enlace que abre el simulador ya configurado
 | 30 | El giro apaga la calle de Kármán | Giro y desprendimiento de torbellinos | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.40&res=2&wall=no&fld=w&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0.5&k=sl.fx.sd) |
 | 31 | Remansos que se despegan | Topología del flujo potencial con giro | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-3.00&res=2&wall=slip&fld=p&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=1.5&k=sl.pt.fx.cp2) |
 | 32 | Cuánto cuesta girar | Potencia de giro y eficiencia | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.70&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=2.5&k=sl.pt.fx.cp2) |
+| 33 | El empuje como flujo de cantidad de movimiento | Balance integral de cantidad de movimiento | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=e&mach=0.3&al=0&U=1&nu=-3.00&res=1&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&dm=h&dct=1&k=sl.pt.vc&vcr=57.6,29.4,249.6,240.6) |
+| 34 | Bernoulli a cada lado del disco | Presión total y energía añadida | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=3&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=T&dm=h&dct=1&k=sl.br&brs=38.4,115.8,38.4,19.8) |
+| 35 | Mover mucho aire despacio | Teorema de Froude y rendimiento propulsivo | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=u&dm=h&dct=0.5&k=sl.pt) |
+| 36 | El límite de Betz | Potencia máxima que extrae una turbina | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&dm=t&dct=0.89&k=sl.pt) |
+| 37 | La estela, entre dos láminas de vorticidad | Láminas de vorticidad libres y Kutta-Joukowski | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=3&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=w&dm=h&dct=1.5&k=sl) |
+| 38 | Del modelo ideal al cálculo | Difusión numérica y límites de un modelo | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=e&mach=0.3&al=0&U=1&nu=-3.00&res=1&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&dm=t&dct=0.89&k=sl.pt) |
+| 39 | Lejos del disco, la presión es la ambiente | Tubo de corriente y balances de clase | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=u&dm=h&dct=1&k=sl.tc&zm=100&tci=55&tco=72) |
 
 Las actividades 22 y 23 no se apoyan en una configuración única: el enlace abre un punto de partida razonable, el cilindro al Reynolds más alto que alcanza la herramienta en un caso y el transónico en la malla más gruesa en el otro.
 

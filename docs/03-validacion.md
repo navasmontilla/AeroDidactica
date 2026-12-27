@@ -38,8 +38,10 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | NACA 0012 Euler, M = 0,8, α = 1,25° | x/c del choque, extradós | 0,642 ± 0,005 | 0,6 – 0,65 (cualitativo) | compatible | [11], [12] |
 | NACA 0012 Euler, M = 0,5, α = 2° | Cl | 0,276 | 0,2865 | −3,8 % | [5] |
 | NACA 0012 Euler, M = 0,5, α = 2° | Cd | 0,0032 | 0 | arrastre espurio | [5] |
+| Corte lineal, cilindro potencial | máx \|Δu\|/U∞ junto a la pared, 160 × 59 | 0,006 | 0 | 0,5 % de la velocidad | teoría |
+| Corte lineal, diamante Euler M = 2 | p/p∞ tras el choque oblicuo | 1,2057 | 1,2091 | −0,3 % | [18] |
 | Puntos críticos, cilindro Re = 40 | ángulo de separación | 53,8° | 53,4 – 54,1° | dentro del rango | [13], [14] |
-| Volumen de control, NACA 2412 Re = 1000 | Cl del balance | 0,3832 | 0,3826 (pared) | +0,2 % | autoconsistencia |
+| Volumen de control, NACA 2412 Re = 1000 | Cl del balance | 0,3831 | 0,3826 (pared) | +0,2 % | autoconsistencia |
 | Volumen de control, NACA 2412 Re = 1000 | Cl de Kutta-Joukowski | 0,381 | 0,383 (pared) | −0,5 % | autoconsistencia |
 | Volumen de control, NACA 2412 Re = 1000 | Cd del balance | 0,166 | 0,149 (pared) | +11,5 % | autoconsistencia |
 | Volumen de control, cilindro Re = 40 | Cd del balance | 1,581 | 1,552 (pared) | +1,8 % | autoconsistencia |
@@ -65,6 +67,14 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | Cilindro giratorio NS, Re = 20, α = 0,5 – 3 | Cl | 1,356 – 9,785 | 1,283 – 9,074 | +2 a +8 % | [24] |
 | Cilindro giratorio NS, Re = 1000, α = 3 | par sobre el eje | 0,122 | 0,118 | +3,4 % | [23] |
 | Cilindro giratorio, potencial | Cl = 2πα | — | 2πα | −0,05 % | teoría |
+| Disco actuador, hélice, C_T = 0,5 – 2 | u_disco/U∞ | 1,124 – 1,435 | 1,124 – 1,432 | ≤ 0,2 % | [25] |
+| Disco actuador, turbina, C_T ≤ 0,6 | u_disco/U∞ | 0,816 – 0,945 | 0,810 – 0,944 | ≤ 0,7 % | [25] |
+| Disco actuador, turbina, C_T = 0,87 (óptimo de Betz) | u_disco/U∞ y C_P | 0,692 y 0,602 | 0,668 y 0,582 | +3,6 % | [25] |
+| Disco actuador, volumen de control | empuje recuperado | 0,959 – 0,970 (hélice) | 0,980 | ≤ 2 % | balance |
+| Disco actuador potencial, turbina y hélice, C_T ≤ 2 | u_disco/U∞ | 0,6116 – 1,3663 | 0,6118 – 1,3660 | ≤ 0,03 % | [25] |
+| Disco actuador potencial, óptimo de Betz | C_P máximo | 0,5925 en C_T ≈ 0,89 | 16/27 = 0,5926 en 8/9 | −0,02 % | [25] |
+| Disco actuador potencial, volumen de control | empuje y potencia | J·D y J·Q | J·D y J·Q | ≤ 0,1 % | balance |
+| Disco actuador potencial, tubo de corriente a 100 D | ΔEc / J·Q y Δ(ρu²) / J·D | 99,0 – 99,8 % | 100 % con p = p∞ en las caras | ≤ 1,3 % | balance |
 
 ---
 
@@ -110,6 +120,11 @@ Cada enlace abre el simulador con la configuración exacta del caso, de modo que
 | Cilindro giratorio, Navier-Stokes | Re = 200, α = 3 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-2.70&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=3&k=sl.pt.fx) | [17](#17-cilindro-giratorio-efecto-magnus) |
 | Cilindro giratorio, Navier-Stokes | Re = 20, α = 3 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=i&mach=0.8&al=0&U=1&nu=-1.70&res=2&wall=no&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=3&k=sl.pt.fx) | [17](#17-cilindro-giratorio-efecto-magnus) |
 | Cilindro giratorio, potencial | α = 2,5, puntos de remanso | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=0&U=1&nu=-3.00&res=2&wall=slip&fld=p&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=2.5&k=sl.pt.fx.cp2) | [17](#17-cilindro-giratorio-efecto-magnus) |
+| Disco actuador, hélice | C_T = 1 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=e&mach=0.3&al=0&U=1&nu=-3.00&res=1&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&dm=h&dct=1&k=sl.pt) | [18](#18-disco-actuador) |
+| Disco actuador, turbina | C_T = 0,89 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=e&mach=0.3&al=0&U=1&nu=-3.00&res=1&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&dm=t&dct=0.89&k=sl.pt) | [18](#18-disco-actuador) |
+| Disco actuador, volumen de control | hélice, C_T = 1 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=e&mach=0.3&al=0&U=1&nu=-3.00&res=1&wall=slip&fld=v&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&dm=h&dct=1&k=sl.pt.vc&vcr=57.6,29.4,249.6,240.6) | [18](#18-disco-actuador) |
+| Disco actuador potencial, turbina | C_T = 0,89 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&dm=t&dct=0.89&k=sl.pt) |
+| Disco actuador potencial, hélice | C_T = 2 | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=u&dm=h&dct=2&k=sl.pt) |
 
 Los enlaces apuntan a la versión publicada en GitHub Pages y funcionan igual sobre una copia local del archivo, sustituyendo la parte anterior al `#`. Dentro del visor de artefactos de Claude la dirección no conserva estos parámetros.
 
@@ -396,11 +411,11 @@ Malla 128 × 46, rectángulos centrados en el perfil, salvo el de 2,32 × 1,32 c
 
 | Volumen (cuerdas) | Cl balance | Cl pared | Desv. | Cd balance | Cd pared | Desv. |
 |---|---|---|---|---|---|---|
-| 1,04 × 0,66 | 0,3817 | 0,3826 | −0,2 % | 0,156 | 0,149 | +4,6 % |
-| 1,40 × 0,81 | 0,3818 | 0,3826 | −0,2 % | 0,172 | 0,149 | +15,1 % |
+| 1,04 × 0,66 | 0,3818 | 0,3826 | −0,2 % | 0,156 | 0,149 | +4,7 % |
+| 1,40 × 0,81 | 0,3819 | 0,3826 | −0,2 % | 0,172 | 0,149 | +15,1 % |
 | 1,85 × 1,06 | 0,3823 | 0,3826 | −0,1 % | 0,169 | 0,149 | +13,7 % |
-| 2,32 × 1,32 | 0,3832 | 0,3826 | +0,2 % | 0,166 | 0,149 | +11,2 % |
-| 2,62 × 1,40 | 0,3832 | 0,3825 | +0,2 % | 0,164 | 0,149 | +10,3 % |
+| 2,32 × 1,32 | 0,3831 | 0,3826 | +0,2 % | 0,166 | 0,149 | +11,1 % |
+| 2,62 × 1,40 | 0,3835 | 0,3827 | +0,2 % | 0,164 | 0,149 | +10,4 % |
 
 La sustentación del balance queda dentro del 0,2 % de la de pared en todos los volúmenes, también en el más ajustado, de 1,04 cuerdas, siempre que encierre el perfil entero.
 
@@ -415,7 +430,7 @@ Volumen de 2,32 × 1,32 cuerdas:
 | Malla | Cl balance | Cl pared | Cd balance | Cd pared | Desv. Cd |
 |---|---|---|---|---|---|
 | 64 × 30 | 0,4229 | 0,4221 | 0,183 | 0,159 | +15,5 % |
-| 128 × 46 | 0,3832 | 0,3826 | 0,166 | 0,149 | +11,2 % |
+| 128 × 46 | 0,3831 | 0,3826 | 0,166 | 0,149 | +11,1 % |
 | 192 × 62 | 0,3949 | 0,3927 | 0,157 | 0,149 | +5,0 % |
 
 Al refinar, la diferencia en el arrastre cae a un tercio, lo que confirma que se trata de error de discretización y no de un defecto del planteamiento. En la malla fina el flujo ya no es del todo estacionario y desprende vórtices débiles; el balance se lee entonces con dos pasos entre lecturas, para que el término transitorio corresponda al instante y no a una media.
@@ -426,8 +441,8 @@ El balance en el eje vertical separa la sustentación en flujo de cantidad de mo
 
 | Volumen (cuerdas) | Flujo de momento | Presión | Cl total | Cl pared |
 |---|---|---|---|---|
-| 2,32 × 1,32 | 0,143 (37 %) | 0,241 (63 %) | 0,383 | 0,383 |
-| 2,63 × 0,63 | 0,053 (14 %) | 0,330 (86 %) | 0,383 | 0,383 |
+| 2,32 × 1,32 | 0,143 (37 %) | 0,240 (63 %) | 0,383 | 0,383 |
+| 2,63 × 0,63 | 0,053 (14 %) | 0,329 (86 %) | 0,383 | 0,382 |
 
 El total es el mismo y el reparto no: depende de dónde se colocan las fronteras del volumen, y por sí solo no dice nada sobre el origen físico de la sustentación.
 
@@ -755,7 +770,7 @@ La **presión total en la pared** es la comprobación más exigente. A M = 2 y e
 
 ## 14. Calidad de la malla
 
-El generador se ha comprobado sistemáticamente en busca de celdas invertidas o de área negativa, para todas las resoluciones disponibles, los tres modelos y las cinco geometrías, placas del 1 % al 10 % de espesor, diamantes del 2 % al 15 %, cilindros de D entre 0,2 y 0,6 y proyectiles en todo el rango de los deslizadores. También se ha barrido la familia NACA de 4 dígitos completa: 990 códigos, con curvatura de 0 a 9, posición de 1 a 9 y espesores de 4 a 40 %. Aparecen celdas invertidas en 65 de ellos, todos con curvatura del 6 % o más y su máximo en x/c = 0,1 o 0,9; el 9940, por ejemplo, invierte 33 celdas de 11 904 en la malla fina. Por eso el campo NACA admite solo curvaturas de 0 a 6 %, con el máximo entre 0,2 y 0,8 cuerdas, y espesores del 4 al 40 %, rango en el que no aparece ninguna celda invertida. Los códigos fuera de él se rechazan con un aviso.
+El generador se ha comprobado sistemáticamente en busca de celdas invertidas o de área negativa, para todas las resoluciones disponibles, los tres modelos y las seis geometrías, placas del 1 % al 10 % de espesor, diamantes del 2 % al 15 %, cilindros de D entre 0,2 y 0,6, proyectiles en todo el rango de los deslizadores y el disco actuador en las cinco resoluciones de Euler. También se ha barrido la familia NACA de 4 dígitos completa: 990 códigos, con curvatura de 0 a 9, posición de 1 a 9 y espesores de 4 a 40 %. Aparecen celdas invertidas en 65 de ellos, todos con curvatura del 6 % o más y su máximo en x/c = 0,1 o 0,9; el 9940, por ejemplo, invierte 33 celdas de 11 904 en la malla fina. Por eso el campo NACA admite solo curvaturas de 0 a 6 %, con el máximo entre 0,2 y 0,8 cuerdas, y espesores del 4 al 40 %, rango en el que no aparece ninguna celda invertida. Los códigos fuera de él se rechazan con un aviso.
 
 **Con esa acotación, ninguna configuración accesible desde la interfaz produce celdas invertidas.** El margen, sin embargo, no es grande: una malla experimental de 256 × 120 con primera celda de 0,0025 cuerdas sí genera 660 celdas invertidas sobre 30 720, y la simulación diverge. Por eso las resoluciones disponibles están acotadas al conjunto validado.
 
@@ -939,7 +954,205 @@ Coinciden dentro del 0,4 % en sustentación y del 1 % en arrastre.
 
 *Izquierda, sustentación media frente a α en los tres Reynolds, con la teoría potencial y las referencias. Centro, arrastre medio. Derecha, amplitud de la oscilación de Cl: el giro apaga el desprendimiento hacia α = 1,8–1,9 a Re = 100 y hacia α = 1,9–2 a Re = 200. Datos en `datos/giro/`, figura con `plot_giro.py`.*
 
-## 18. Reproducibilidad
+## 18. Disco actuador
+
+El disco actuador solo existe con el solver de Euler ([modelo](01-modelo.md#disco-actuador)). Se compara con la **teoría de cantidad de movimiento de Rankine-Froude**, que para un disco con salto de presión uniforme es exacta en media en flujo no viscoso: la velocidad media en el disco y la de la estela lejana quedan fijadas por C_T, sea el disco circular o, como aquí, una franja 2D. Como el solver es compresible, la referencia principal es la misma teoría en versión compresible al Mach del cálculo, M∞ = 0,3 (tubo de corriente unidimensional, isentrópico fuera del disco, con el mismo salto que impone el solver; `validacion/disco/teoria_comp.py`). Se indica también la incompresible, a la que tiende cuando M → 0. Todos los casos llegan al estado estacionario en 6000 a 10 000 iteraciones.
+
+### Barrido de C_T en tres mallas
+
+Velocidad media en el disco, u_disco/U∞. C_T es el aplicado, un 2 % menor que el nominal porque el salto se anula en las puntas:
+
+| Funcionamiento | C_T | Teoría, M = 0,3 | Teoría incompresible | 96 × 42 | 128 × 51 | 160 × 59 | Error, malla fina |
+|---|---|---|---|---|---|---|---|
+| Turbina | 0,196 | 0,9438 | 0,9483 | 0,9447 | 0,9447 | 0,9445 | +0,1 % |
+| Turbina | 0,392 | 0,8815 | 0,8899 | 0,8845 | 0,8842 | 0,8839 | +0,3 % |
+| Turbina | 0,588 | 0,8097 | 0,8209 | 0,8173 | 0,8164 | 0,8156 | +0,7 % |
+| Turbina | 0,784 | 0,7202 | 0,7323 | 0,7393 | 0,7368 | 0,7347 | +2,0 % |
+| Turbina | 0,872 | 0,6676 | 0,6786 | 0,6988 | 0,6948 | 0,6916 | +3,6 % |
+| Turbina | 0,931 | 0,6227 | 0,6312 | 0,6690 | 0,6636 | 0,6593 | +5,9 % |
+| Hélice | 0,490 | 1,1241 | 1,1103 | 1,1239 | 1,1237 | 1,1239 | −0,02 % |
+| Hélice | 0,980 | 1,2341 | 1,2036 | 1,2351 | 1,2344 | 1,2345 | +0,03 % |
+| Hélice | 1,960 | 1,4322 | 1,3603 | 1,4376 | 1,4357 | 1,4351 | +0,2 % |
+
+En **hélice** el resultado coincide con la teoría compresible dentro del 0,2 % en las tres mallas, y el rendimiento propulsivo η = T·U∞/P queda a menos del 1 % de 1/(1 + a′): 0,888, 0,807 y 0,692 frente a 0,890, 0,810 y 0,698. Nótese que a M = 0,3 la diferencia entre la teoría compresible y la incompresible ya es del 2 al 5 %, y la simulación sigue a la primera.
+
+En **turbina** con carga baja y moderada, hasta C_T ≈ 0,6, el acuerdo es igual de bueno (error por debajo del 1 %). Con carga alta la simulación **frena menos el fluido** de lo que predice la teoría: el error crece al 2 % en C_T = 0,78, al 3,6 % cerca del óptimo de Betz y al 6 % en C_T = 0,93, y se reduce despacio al refinar la malla. En consecuencia, el coeficiente de potencia C_P = C_T·u_disco/U∞ queda por encima de la teoría cerca del óptimo, 0,602 frente a 0,582 en C_T = 0,87 con la malla fina, y sigue creciendo hasta C_T = 0,93 (0,612): la simulación **no reproduce el máximo de Betz** dentro del intervalo de C_T admitido.
+
+### Por qué falla la turbina muy cargada
+
+En 2D la velocidad que la estela induce en el disco decae solo como h/x con la distancia x a la que está cada tramo de estela (h es el semidiámetro): las láminas de vorticidad situadas a diez diámetros aún aportan un 1 o 2 % de la inducción. La malla en O se ensancha hacia fuera y la difusión numérica acaba mezclando la estela a unos diez o quince diámetros, de modo que la estela lejana «falta» y el disco frena menos el fluido. El efecto crece con la carga porque la estela de una turbina muy cargada es lenta, ancha (casi el doble que el disco en C_T = 0,89) y con capas de cortadura intensas, mientras que la de la hélice es rápida y estrecha. Los estudios hechos durante el desarrollo, en turbina con C_T = 0,87, lo confirman (`datos/disco/desarrollo_*.json`; corresponden a versiones intermedias del esquema, que se indican):
+
+| Estudio | Resultado, u_disco/U∞ (teoría 0,6676) |
+|---|---|
+| Flujo numérico, malla 96 × 42: HLL, HLLC, HLLC con corrección de bajo Mach | 0,721; 0,715; 0,699 |
+| Cinco mallas, HLLC sin corrección de bajo Mach (64 a 192 puntos sobre el disco) | 0,722; 0,715; 0,708; 0,703; 0,698 |
+| Contorno exterior a 20, 40 y 80 diámetros (HLLC, malla 128 × 51) | 0,711; 0,708; 0,707 |
+| M∞ = 0,30 y 0,45 (versión final, malla 96 × 42; teorías 0,6676 y 0,6523) | 0,700; 0,681 (+4,8 % y +4,4 %) |
+
+El contorno exterior apenas influye (0,1 % entre 40 y 80 diámetros), el Mach tampoco cambia el error relativo, y lo que más lo reduce es conservar la estela: HLLC frente a HLL, la corrección de bajo Mach y la malla. También se probó a añadir capas radiales a la malla: la estela llega más lejos, pero la convergencia al estado estacionario se vuelve muy lenta y el resultado depende de cuántas iteraciones se den, por lo que se descartó.
+
+### Volumen de control y Bernoulli
+
+El **volumen de control** no toca el disco, así que comprueba de forma independiente que la fuerza que se le ha impuesto al fluido se recupera como flujo de cantidad de movimiento (malla 128 × 51):
+
+| Caso | Volumen (D) | Encierra el disco | Fuerza del balance, C_x | Empuje aplicado | Cierre de masa |
+|---|---|---|---|---|---|
+| Hélice, C_T = 0,98 | 0,8 × 1,4 | sí | −0,970 | −0,980 | 0,00 % |
+| Hélice, C_T = 0,98 | 2,0 × 2,2 | sí | −0,959 | −0,980 | 0,03 % |
+| Hélice, C_T = 0,98 | 2,6 × 2,6 | sí | −0,965 | −0,980 | 0,10 % |
+| Hélice, C_T = 0,98 | 1,4 × 1,6, solo estela | no | −0,008 | 0 | 0,26 % |
+| Turbina, C_T = 0,59 | 0,8 × 1,4 | sí | 0,589 | 0,588 | 0,02 % |
+| Turbina, C_T = 0,59 | 2,0 × 2,2 | sí | 0,585 | 0,588 | 0,05 % |
+| Turbina, C_T = 0,59 | 2,6 × 2,6 | sí | 0,593 | 0,588 | 0,13 % |
+| Turbina, C_T = 0,59 | 1,4 × 1,6, solo estela | no | −0,005 | 0 | 0,06 % |
+| Turbina, C_T = 0,87 | 2,0 × 2,2 | sí | 0,873 | 0,872 | 0,12 % |
+
+El balance reproduce el empuje dentro del 2 % en hélice y del 1 % en turbina, sea cual sea el tamaño del volumen, y da prácticamente cero si el volumen deja fuera el disco. El balance de energía mecánica también recoge la potencia del disco: en turbina con C_T = 0,59 el volumen pierde entre 0,49 y 0,51 (en unidades de ½ρU∞³D) frente a la potencia extraída de 0,479, y en hélice gana 1,14 frente a la aportada de 1,215. La diferencia, del 3 al 6 %, es razonable para un balance mecánico que no cuenta la energía que, en flujo compresible, pasa a energía interna.
+
+La herramienta de **Bernoulli**, con una línea de corriente que atraviesa el disco, muestra la presión total constante antes y después, y un salto en el disco igual al que este impone en su parte central (C_T nominal): +1,03 q∞ en hélice (salto impuesto 1,00 q∞; con la malla 96 × 42, +0,99) y −0,58 q∞ en turbina (salto 0,60 q∞), con la definición isentrópica de p₀ a M = 0,3. En la turbina con C_T = 0,87 el salto medido al final de la vista es −0,82 q∞, un 6 % por debajo, coherente con la mezcla numérica de la estela descrita arriba. Una línea que pasa por fuera del disco conserva su presión total.
+
+![Disco actuador](img/disco_validacion.png)
+
+*Izquierda, potencia extraída por la turbina frente a C_T, con la teoría compresible e incompresible y el límite de Betz. Centro, velocidad media en el disco en turbina y en hélice. Derecha, rendimiento propulsivo ideal de la hélice. Datos en `datos/disco/`, figura con `plot_disco.py`.*
+
+## 19. Disco actuador en flujo potencial
+
+El disco del solver potencial ([modelo](01-modelo.md#disco-actuador-en-flujo-potencial)) es el de la teoría de cantidad de movimiento sin más idealizaciones que las suyas: incompresible, no viscoso, con carga uniforme y la estela limitada por dos láminas de vorticidad libres. Se valida en seis frentes: la teoría unidimensional de Rankine-Froude [25], la convergencia con la discretización de las láminas, un cálculo independiente, las condiciones que deben cumplir las láminas, los balances integrales sobre el campo y el tubo de corriente. Todas las cifras son de la página real, salvo las del cálculo independiente.
+
+### Frente a la teoría unidimensional
+
+La teoría unidimensional se deduce para un tubo de corriente. Su predicción para el disco 2D con estela libre no es evidente de antemano: el caudal, el empuje y la potencia son exactos por construcción, pero la relación entre la velocidad en el disco y la de la estela (teorema de Froude) depende de que el balance de cantidad de movimiento cierre sin contribución de la presión en el tubo de corriente. En el límite lineal, con las láminas rectas, el teorema se cumple exactamente: dos láminas semiinfinitas inducen en el disco una velocidad uniforme igual a la mitad de la que inducen lejos aguas abajo [28].
+
+| Funcionamiento | C_T | Teoría u_disco/U∞ | Discretización por defecto | Fina | Muy fina | Richardson | Desviación por defecto | C_P o η (teoría) |
+|---|---|---|---|---|---|---|---|---|
+| Turbina | 0,05 | 0,98734 | 0,98734 | 0,98734 | — | — | 0,000 % | 0,0494 (0,0494) |
+| Turbina | 0,2 | 0,94721 | 0,94722 | 0,94722 | 0,94722 | 0,94722 | 0,000 % | 0,1894 (0,1894) |
+| Turbina | 0,4 | 0,88730 | 0,88730 | 0,88730 | — | — | 0,000 % | 0,3549 (0,3549) |
+| Turbina | 0,6 | 0,81623 | 0,81622 | 0,81622 | 0,81623 | 0,81623 | −0,001 % | 0,4897 (0,4897) |
+| Turbina | 0,8 | 0,72361 | 0,72355 | 0,72358 | — | — | −0,007 % | 0,5788 (0,5789) |
+| Turbina | 0,89 | 0,66583 | 0,66572 | 0,66577 | 0,66580 | 0,66583 | −0,016 % | 0,5925 (0,5926) |
+| Turbina | 0,95 | 0,61180 | 0,61163 | 0,61171 | 0,61176 | 0,61181 | −0,029 % | 0,5810 (0,5812) |
+| Hélice | 0,5 | 1,11237 | 1,11239 | 1,11238 | — | — | 0,001 % | 0,8990 (0,8990) |
+| Hélice | 1 | 1,20711 | 1,20716 | 1,20713 | 1,20712 | 1,20711 | 0,004 % | 0,8284 (0,8284) |
+| Hélice | 2 | 1,36603 | 1,36625 | 1,36612 | 1,36608 | 1,36603 | 0,017 % | 0,7319 (0,7321) |
+
+Discretización por defecto: primer segmento de 0,25 % de D y un 6 % más largo cada uno (175 segmentos hasta 1000 D); fina: 0,0625 % y 3 % (366); muy fina: 0,03 % y 1,5 % (728). Intensidad lineal en cada segmento y continua en los nodos. El error es de primer orden en el crecimiento de los segmentos: se divide por dos al dividir por dos el crecimiento, y la extrapolación de Richardson de las dos más finas cae a menos de 10⁻⁵ U∞ de la teoría en todos los casos. **La teoría unidimensional resulta exacta para el disco 2D de carga uniforme**, también con carga alta, y el modelo la reproduce con su error de discretización, que con la discretización por defecto es inferior al 0,03 % en todo el rango. En particular, **C_P alcanza su máximo, 0,5925 frente a 16/27 = 0,5926, en C_T ≈ 8/9, y baja después**: el límite de Betz se reproduce. A C_T = 0,05 la velocidad en el disco, 0,98734 U∞, coincide también con la del límite lineal, 1 − C_T/4 = 0,98750, hasta el término de segundo orden.
+
+El tamaño de la estela calculada importa poco en el disco y mucho en la estela lejana, porque en 2D la velocidad inducida decae como h/x. Con la turbina a C_T = 0,89, la velocidad en el disco es 0,665992, 0,665789, 0,665730 y 0,665724 U∞ con estelas de 50, 100, 300 y 1000 D, y no cambia en las seis cifras con 3000 y 10 000 D (0,665724 y 0,665723); la velocidad en el eje a la mitad de la estela, 0,357, 0,345, 0,336, 0,333, 0,332 y 0,332 U∞, tiende despacio a la de la teoría, √(1 − C_T) = 0,332 U∞. La herramienta usa 1000 D y lee la estela lejana a 500 D.
+
+### Cálculo independiente
+
+Un segundo cálculo, en Python (`validacion/disco_potencial/ref_vortex.py`), resuelve el mismo problema con otra formulación: las láminas se describen por su ordenada en estaciones x fijas, no por longitud de arco, con intensidad constante en cada tramo; se actualizan integrando la pendiente v/u; y el caudal se obtiene de la función de corriente analítica de los segmentos en las dos puntas del disco, sin cuadratura de la velocidad.
+
+| Funcionamiento | C_T | 130 estaciones | 260 | 520 | Richardson | Teoría |
+|---|---|---|---|---|---|---|
+| Turbina | 0,2 | 0,947215 | 0,947215 | 0,947214 | 0,947214 | 0,947214 |
+| Turbina | 0,6 | 0,816276 | 0,816256 | 0,816247 | 0,816238 | 0,816228 |
+| Turbina | 0,8 | 0,723890 | 0,723762 | 0,723698 | 0,723635 | 0,723607 |
+| Turbina | 0,8889 | 0,667434 | 0,667077 | 0,666893 | 0,666710 | 0,666658 |
+| Turbina | 0,95 | 0,613902 | 0,612945 | 0,612428 | 0,611910 | 0,611803 |
+| Hélice | 0,5 | 1,112377 | 1,112375 | 1,112374 | 1,112374 | 1,112372 |
+| Hélice | 1 | 1,207131 | 1,207119 | 1,207115 | 1,207110 | 1,207107 |
+| Hélice | 2 | 1,366145 | 1,366082 | 1,366053 | 1,366023 | 1,366025 |
+
+Converge también a la teoría, con un error extrapolado inferior a 1,1 · 10⁻⁴ U∞, y confirma de forma independiente que el teorema de Froude es exacto para este problema. Converge más despacio que el de la herramienta porque su intensidad es constante a trozos.
+
+### Condiciones de las láminas
+
+Cada lámina debe ser línea de corriente y no soportar fuerza: la presión estática debe ser la misma a ambos lados. Evaluada a 10⁻⁶ D a cada lado en siete puntos de la lámina superior, la diferencia es inferior a 2 · 10⁻⁴ q∞ en hélice y en turbina con todas las discretizaciones. Que sea línea de corriente lo impone la iteración en los puntos medios de los segmentos; entre ellos, la lámina deja pasar un caudal que mide el error de la discretización: el caudal entre las dos láminas de la turbina a C_T = 0,89 difiere del que atraviesa el disco en un 0,03 % a 0,5 D, un 0,05 % a 20 D y un 0,06 % a 100 D. Con intensidad constante a trozos, como en una versión anterior, la diferencia crecía hasta el 0,9 % a 20 D y el 2,1 % a 100 D, porque los saltos de intensidad en los nodos inducen una velocidad normal singular. En la estela lejana de la turbina a C_T = 0,89 (a 500 D), la velocidad dentro es 0,3330 U∞ y fuera 1,0004 U∞: el salto, −0,6674 U∞, es J/(ρq̄) = −0,445/0,6667.
+
+La velocidad axial a lo largo del disco no es uniforme cerca de las puntas: en la turbina a C_T = 0,89 vale 0,680 U∞ en el centro, 0,659 a 0,4 D y 0,62 a 0,475 D. Es la curvatura de las láminas junto a la punta, que la teoría lineal no tiene y que también aparece en cálculos no lineales de discos actuadores [28]; la teoría unidimensional se cumple en media.
+
+### Balances integrales y Bernoulli
+
+| Caso | Volumen (D) | Encierra el disco | Fuerza del balance, C_x | Empuje impuesto | Potencia del balance | J·Q | Cierre de masa |
+|---|---|---|---|---|---|---|---|
+| Hélice, C_T = 1 | 0,8 × 1,4 | sí | −1,0006 | −1,000 | 1,2078 | 1,2072 | 0,01 % |
+| Hélice, C_T = 1 | 2,0 × 2,2 | sí | −1,0001 | −1,000 | 1,2073 | 1,2072 | 0,00 % |
+| Hélice, C_T = 1 | 2,6 × 2,6 | sí | −1,0001 | −1,000 | 1,2072 | 1,2072 | 0,00 % |
+| Hélice, C_T = 1 | 1,4 × 1,6, solo estela | no | −0,0002 | 0 | 0,0002 | 0 | 0,00 % |
+| Turbina, C_T = 0,6 | 2,0 × 2,2 | sí | 0,5999 | 0,600 | −0,4897 | −0,4897 | 0,00 % |
+| Turbina, C_T = 0,6 | 2,6 × 2,6 | sí | 0,6004 | 0,600 | −0,4901 | −0,4897 | 0,01 % |
+| Turbina, C_T = 0,89 | 0,8 × 1,4 | sí | 0,8901 | 0,890 | −0,5927 | −0,5925 | 0,03 % |
+| Turbina, C_T = 0,89 | 2,0 × 2,2 | sí | 0,8903 | 0,890 | −0,5929 | −0,5925 | 0,04 % |
+| Turbina, C_T = 0,89 | 2,6 × 2,6 | sí | 0,8897 | 0,890 | −0,5924 | −0,5925 | 0,01 % |
+| Turbina, C_T = 0,89 | 1,4 × 1,6, solo estela | no | −0,0013 | 0 | 0,0014 | 0 | 0,12 % |
+
+Fuerza y potencia adimensionalizadas con ½ρU∞²D y ½ρU∞³D. El volumen de control evalúa el campo exacto del modelo en 1536 puntos por lado (el resultado no depende de la malla: es el mismo con las de 96 × 42, 128 × 51 y 160 × 59). Recupera el empuje impuesto, J·D, y la potencia, J·Q, dentro del 0,1 %, cierra la masa mejor que el 0,05 % (el 0,12 % en el volumen de la estela de la turbina, que corta las láminas lejos del disco) y da cero si deja fuera el disco: las láminas no soportan fuerza y el campo es coherente con el salto impuesto. Con 192 puntos por lado, como en el resto de casos, el error crecía hasta el 1,5 %: el salto de velocidad en las láminas cae dentro de un intervalo de integración, y por eso con el disco en potencial se usan más puntos.
+
+La herramienta de **Bernoulli** muestra la presión total constante a cada lado del disco y un salto en él de 1,000 q∞ en hélice con C_T = 1 (−0,600 q∞ en turbina con C_T = 0,6, −0,890 q∞ con C_T = 0,89); una línea que pasa por fuera del disco conserva p₀ = 1,000 q∞. Aquí el salto es exacto por construcción y la herramienta lo muestra; la comprobación está en los balances.
+
+### Tubo de corriente
+
+El volumen de control en forma de tubo de corriente ([modelo](01-modelo.md#disco-actuador-en-flujo-potencial)) comprueba los dos balances de los problemas de clase y lo que hace falta alejarse para que la presión en la entrada y la salida sea la ambiente. Caras simétricas, a la misma distancia d del disco:
+
+| Caso | d (D) | (p − p∞)/q∞ entrada / salida | Balance de energía / J·Q | ΔEc / J·Q | Balance de cantidad de movimiento / J·D | Δ(ρu²) / J·D | F. presión laterales | Caudal salida / entrada |
+|---|---|---|---|---|---|---|---|---|
+| Hélice, C_T = 1 | 1,0 | −0,111 / 0,112 | 1,0002 | 77,7 % | 1,0003 | 77,3 % | −0,0016 | 1,0002 |
+| Hélice, C_T = 1 | 10,1 | −0,011 / 0,011 | 1,0000 | 97,8 % | 0,9999 | 97,7 % | 0,0002 | 1,0000 |
+| Hélice, C_T = 1 | 98,3 | −0,001 / 0,001 | 1,0000 | 99,8 % | 0,9998 | 99,8 % | 0,0002 | 1,0000 |
+| Hélice, C_T = 2 | 1,0 | −0,190 / 0,185 | 1,0003 | 81,3 % | 1,0000 | 80,3 % | −0,0056 | 1,0003 |
+| Hélice, C_T = 2 | 98,3 | −0,002 / 0,002 | 1,0000 | 99,8 % | 0,9995 | 99,8 % | 0,0014 | 1,0000 |
+| Turbina, C_T = 0,6 | 1,0 | 0,112 / −0,099 | 1,0004 | 64,8 % | 1,0003 | 64,2 % | 0,0032 | 0,9998 |
+| Turbina, C_T = 0,6 | 10,1 | 0,014 / −0,015 | 1,0002 | 95,1 % | 1,0000 | 94,9 % | 0,0000 | 0,9999 |
+| Turbina, C_T = 0,6 | 98,3 | 0,002 / −0,002 | 1,0002 | 99,5 % | 1,0000 | 99,5 % | −0,0001 | 0,9999 |
+| Turbina, C_T = 0,89 | 1,0 | 0,219 / −0,146 | 1,0003 | 59,0 % | 0,9993 | 56,6 % | 0,0281 | 0,9995 |
+| Turbina, C_T = 0,89 | 10,1 | 0,033 / −0,036 | 1,0002 | 92,2 % | 0,9993 | 89,9 % | 0,0036 | 0,9995 |
+| Turbina, C_T = 0,89 | 98,3 | 0,004 / −0,005 | 1,0000 | 99,0 % | 0,9992 | 98,7 % | −0,0007 | 0,9996 |
+
+Fuerzas en ½ρU∞²D. Los dos balances cierran dentro del 0,04 % en energía y del 0,08 % en cantidad de movimiento a cualquier distancia, y el caudal se conserva dentro del 0,05 %: las paredes son líneas de corriente del campo calculado. La presión media en las caras decae como 1/d, como corresponde a una perturbación 2D, y con ella la parte de la potencia y del empuje que no explican la energía cinética y el flujo de cantidad de movimiento: con las caras a 1 D esa parte es del 19 al 43 %; a 100 D, inferior al 1,3 %. La fuerza de presión sobre las paredes laterales del tubo es pequeña a cualquier distancia, un 3 % del empuje con la turbina más cargada y las caras a 1 D, y tiende a cero lejos, coherente con que el teorema de Froude sea exacto: en el balance de cantidad de movimiento con las caras en el infinito no queda más fuerza que la del disco.
+
+![Disco actuador en flujo potencial](img/disco_pot_validacion.png)
+
+*Izquierda, potencia extraída por la turbina frente a C_T: teoría unidimensional, modelo potencial y, para comparar, Euler a M∞ = 0,3 con la malla 160 × 59. Centro, convergencia de la velocidad en el disco hacia la teoría al refinar las láminas, de primer orden. Derecha, lámina superior para varias cargas: la estela de la turbina se ensancha y la de la hélice se estrecha. Datos en `datos/disco_potencial/`; figura con `plot_disco_pot.py`.*
+
+Reproducir: [tubo de corriente, hélice, caras a 20 y 62 D](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=u&dm=h&dct=1&k=sl.tc&zm=100&tci=55&tco=72) · [turbina, C_T = 0,89](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&dm=t&dct=0.89&k=sl.pt) · [hélice, C_T = 2](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=u&dm=h&dct=2&k=sl.pt) · [volumen de control, hélice](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=u&dm=h&dct=1&k=sl.vc&vcr=57.6,29.4,249.6,240.6)
+
+## 20. Corte lineal
+
+La herramienta de corte lineal muestrea los campos a lo largo de un segmento con la misma interpolación bilineal que el volumen de control y Bernoulli, y de las variables primitivas interpoladas deduce las demás (Mach, temperatura, entropía, presión total). Se ha contrastado en tres situaciones con solución exacta; los resultados están en [`datos/corte/corte.json`](../datos/corte/corte.json) y el script en [`validacion/corte/corte.js`](../validacion/corte/corte.js).
+
+**Cilindro en flujo potencial.** D = 0,6 y tres segmentos: vertical sobre el centro, de y = 1,04 R a 2,5 R; horizontal aguas arriba, hasta 1,04 R del punto de remanso, y uno oblicuo que pasa por encima del cilindro. Se compara con la solución exacta u − iv = U∞(1 − R²/z²). Los errores máximos son:
+
+| Malla | Segmento | máx \|Δu\|/U∞ | máx \|Δv\|/U∞ | máx \|ΔCp\| | \|Cp\| máximo en el segmento |
+|---|---|---|---|---|---|
+| 128 × 46 | vertical | 0,0078 | 0,0008 | 0,022 | 2,70 |
+| 128 × 46 | horizontal | 0,0028 | 0,0007 | 0,005 | 0,99 |
+| 128 × 46 | oblicuo | 0,0057 | 0,0041 | 0,022 | 2,49 |
+| 160 × 59 | vertical | 0,0060 | 0,0008 | 0,018 | 2,70 |
+| 160 × 59 | horizontal | 0,0023 | 0,0008 | 0,003 | 0,99 |
+| 160 × 59 | oblicuo | 0,0044 | 0,0030 | 0,019 | 2,49 |
+
+El error máximo está siempre junto a la pared, donde el gradiente es mayor, y baja al refinar la malla. Es del orden del 0,5 % de la velocidad y del 0,7 % del Cp.
+
+**Disco actuador en flujo potencial.** Hélice con C_T = 1 y segmento horizontal a y = 0,2 D, de −1,3 D a 3,4 D. Aquí el campo se evalúa exacto, sin interpolar, y la presión total del corte es 1,000000 q∞ en todo el tramo de aguas arriba y 2,000000 q∞ en todo el de aguas abajo: el salto es C_T, sin error apreciable.
+
+**Choque oblicuo en el diamante.** Diamante del 6 % a M = 2 y α = 0°, segmento vertical en x/c = 0,25 (a un cuarto de cuerda del borde de ataque), de y/c = 0,02 a 0,5. Entre la pared y el choque el flujo es uniforme y la teoría del choque oblicuo, con θ = arctan 0,06 = 3,43°, da β = 32,9°. Se compara la media del corte en esa zona:
+
+| Magnitud | Corte | Choque oblicuo | Desviación |
+|---|---|---|---|
+| Posición del choque, y/c | 0,1616 | 0,1616 | 0 |
+| p/p∞ | 1,2057 | 1,2091 | −0,3 % |
+| ρ/ρ∞ | 1,1422 | 1,1451 | −0,3 % |
+| T/T∞ | 1,0556 | 1,0560 | −0,04 % |
+| Mach | 1,879 | 1,877 | +0,1 % |
+| p₀/p₀∞ | 0,9993 | 0,9993 | 0 |
+| T₀/T₀∞ | 1,0004 | 1 | +0,04 % |
+| (s − s∞)/c_v | 0,0009 | 0,0002 | entropía numérica |
+
+Aguas arriba del choque todas las variables valen 1 dentro del 0,1 %. La posición del choque se ha tomado donde p/p∞ cruza la media de sus dos niveles: el esquema lo extiende en unas cuatro celdas, pero su centro coincide con la teoría. La temperatura de remanso se conserva dentro del 0,04 %, como corresponde a un flujo adiabático, también a través del choque.
+
+![Validación del corte lineal](img/corte_validacion.png)
+
+*Izquierda, u/U∞ a lo largo de la vertical sobre el cilindro potencial, en dos mallas, frente a la solución exacta. Derecha, p/p∞, ρ/ρ∞ y T/T∞ a lo largo de la vertical en x/c = 0,25 del diamante a M = 2; en punteado, la teoría del choque oblicuo y su posición.*
+
+Reproducir: [cilindro potencial, corte vertical](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=8&U=1&nu=-2.8&res=3&wall=slip&fld=u&tp=2&td=6&dc=0.6&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&vcv=t&om=0&dm=h&dct=1&zm=5&tci=10&tco=27&lcv=u&k=sl.lc&lcs=137.1,81.5,137.1,6.4) · [diamante a M = 2, corte a través del choque](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&vcv=t&om=0&dm=h&dct=1&zm=5&tci=10&tco=27&lcv=pp&k=sl.lc&lcs=137.1,131.6,137.1,49.3)
+
+## 21. Reproducibilidad
+
+Cada ampliación del simulador se ha comprobado además frente a la versión anterior con los scripts de no regresión de [`validacion/regresion/`](../validacion/regresion): al añadir el disco actuador en Euler y en flujo potencial, los 18 casos de las otras geometrías, con los tres solvers, dan coeficientes, campos, volúmenes de control, líneas de Bernoulli y puntos críticos idénticos bit a bit, y el estado de todos los controles coincide en 45 secuencias de cambios de solver y geometría. Lo mismo se repitió al añadir el corte lineal, que no cambia ningún resultado de los 18 casos ni de los 4 del disco en Euler; la prueba de transiciones aleatorias, ampliada con el corte y su selector de variable, no encontró paneles incoherentes ni errores en 300 pasos.
+
+Tras añadir la vista lejana y el tubo de corriente se repitió además una muestra de 136 casos de validación de todas las secciones, de los tres solvers y de las seis geometrías, y se comparó con los resultados guardados en [`datos/`](../datos) (`validacion/regresion/compara_validacion.py`). Ninguno cambia por las ampliaciones del disco actuador. Las únicas diferencias venían de cambios anteriores y deliberados: el reordenamiento de operaciones en la condición de pared que se hizo al añadir el giro del cilindro, que solo cambia el redondeo (10⁻¹³ en los primeros pasos) pero que, en el NACA 2412 a Re = 1000, ligeramente no estacionario, acaba moviendo la cuarta cifra del volumen de control (tablas de la sección correspondiente, ya actualizadas); el recorte de las líneas de Bernoulli del disco potencial a la ventana visible, y cambios de nombre en los campos de algunos ficheros. Los ficheros afectados de `datos/` se han regenerado.
 
 Los resultados se obtuvieron sobre la página real, abierta en Chromium sin interfaz con Playwright mediante los scripts de la carpeta [`validacion/`](../validacion), que incluye también los ficheros de casos, promediando el último 30 % de cada ventana temporal en los casos incompresibles y las últimas iteraciones en los compresibles. Los tiempos de integración fueron de 40 a 150 tiempos convectivos en Navier-Stokes y entre 8 000 y 40 000 iteraciones en Euler, suficientes para que los coeficientes se estabilizaran salvo donde se indica expresamente lo contrario.
 
@@ -959,7 +1172,7 @@ Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren e
 8. Gokhale, N., Nikiforakis, N. y Klein, R. (2018). *A dimensionally split Cartesian cut cell method for the compressible Navier-Stokes equations.* Preprint enviado a Journal of Computational Physics. Tabla comparativa de Cd y St del cilindro a Re = 40 y 100 frente a estudios previos. [arXiv:1806.01721](https://arxiv.org/pdf/1806.01721)
 9. Blasius, H. (1908). *Grenzschichten in Flüssigkeiten mit kleiner Reibung.* Z. Math. Phys. 56, 1. La solución de semejanza se ha reintegrado numéricamente para esta validación, con f''(0) = 0,332057.
 10. Relación de Rayleigh-Pitot para la presión de remanso detrás de una onda de choque normal, solución exacta de las ecuaciones de Rankine-Hugoniot con γ = 1,4.
-11. Arias, O., Falcinelli, O., Fico Jr., N. y Elaskar, S. (2007). *Finite volume simulation of a flow over a NACA 0012 using Jameson, MacCormack, Shu and TVD schemes.* Mecánica Computacional XXVI(36), 3097–3116. Compara las distribuciones de Cp del caso M = 0,8 y α = 1,25° entre varios esquemas y con las soluciones de Pulliam (1986) y Jameson-Mavriplis. [CIMEC](https://cimec.org.ar/ojs/index.php/mc/article/download/1260/1203)
+11. Arias, O., Falcinelli, O., Fico Jr., N. y Elaskar, S. (2007). *Finite volume simulation of a flow over a NACA 0012 using Jameson, MacCormack, Shu and TVD schemes.* Mecánica Computacional XXVI(36), 3097–3116. Compara las distribuciones de Cp del caso M = 0,8 y α = 1,25° entre varios esquemas y con las soluciones de Pulliam (1986) y Jameson-Mavriplis. [AMCA](https://amcaonline.org.ar/ojs/index.php/mc/article/download/1260/1203)
 12. Peng, Y.-X., Wang, B., Sun, P.-N. y Zhang, A.-M. (2024). *High-order Discontinuous Galerkin solver based on Jacobi polynomial expansion for compressible flows on unstructured meshes.* Describe cualitativamente el choque fuerte del extradós y el débil del intradós para este mismo caso. [arXiv:2411.15699](https://arxiv.org/pdf/2411.15699)
 13. Coutanceau, M. y Bouard, R. (1977). *Experimental determination of the main features of the viscous flow in the wake of a circular cylinder in uniform translation. Part 1. Steady flow.* Journal of Fluid Mechanics 79, 231. Medidas experimentales del ángulo de separación y de la posición de los vórtices de la burbuja.
 14. Gautier, R., Biau, D. y Lamballais, E. (2013). *A reference solution of the flow over a circular cylinder at Re = 40.* Computers & Fluids. Da `L_w/D = 2,236` y θs = 53,7°. [arXiv:1310.6641](https://arxiv.org/pdf/1310.6641)
@@ -974,5 +1187,10 @@ Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren e
 22. Mittal, S. y Kumar, B. (2003). *Flow past a rotating cylinder.* Journal of Fluid Mechanics 476, 303–334. A Re = 200: α_L = 1,91, Cl = 7,63 a α = 2,5 y 10,37 a α = 3, Cd = 0,035 a α = 3.
 23. Padrino, J. C. y Joseph, D. D. (2006). *Numerical study of the steady-state uniform flow past a rotating cylinder.* Journal of Fluid Mechanics 557, 191–223. Recoge los valores de Mittal y Kumar y da, a Re = 1000 y α = 3, Cl = 10,60, Cd = −0,016 y un par de 0,118.
 24. Ingham, D. B. y Tang, T. (1990). *A numerical investigation into the steady flow past a rotating circular cylinder at low and intermediate Reynolds numbers.* Journal of Computational Physics 87, 91–107. Cl y Cd a Re = 5 y 20 para α entre 0 y 3.
+
+25. Rankine, W. J. M. (1865). *On the mechanical principles of the action of propellers.* Transactions of the Institution of Naval Architects 6, 13–39; Froude, R. E. (1889). *On the part played in propulsion by differences of fluid pressure.* Transactions of the Institution of Naval Architects 30, 390–405; Betz, A. (1920). *Das Maximum der theoretisch möglichen Ausnützung des Windes durch Windmotoren.* Zeitschrift für das gesamte Turbinenwesen 26, 307–309. Teoría de cantidad de movimiento del disco actuador y límite de Betz.
+26. Toro, E. F., Spruce, M. y Speares, W. (1994). *Restoration of the contact surface in the HLL-Riemann solver.* Shock Waves 4, 25–34. Flujo numérico HLLC.
+27. Thornber, B., Mosedale, A., Drikakis, D., Youngs, D. y Williams, R. J. R. (2008). *An improved reconstruction method for compressible flows with low Mach number features.* Journal of Computational Physics 227, 4873–4894. Corrección de bajo Mach.
+28. Madsen, H. A. (2023). *An analytical linear two-dimensional actuator disc model and comparisons with computational fluid dynamics (CFD) simulations.* Wind Energy Science 8, 1853–1872. Disco actuador 2D lineal: con carga uniforme, velocidad uniforme en el disco; en cálculos no lineales, más inducción hacia las puntas.
 
 [← Guía de uso](02-uso.md) · [Índice](../README.md) · [Siguiente: limitaciones →](04-limitaciones.md)

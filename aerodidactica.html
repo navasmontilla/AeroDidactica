@@ -24,16 +24,18 @@ select,input[type=text],button{font:inherit;background:var(--bg);color:var(--ink
 #dls button:hover:not(:disabled),#dls button:focus-visible{color:var(--acc)}
 #dls button:disabled{opacity:.35;cursor:default;border-bottom-style:none}
 .c{display:inline-block;margin:10px 10px 0 0}p{color:var(--mut)}#info{font-variant-numeric:tabular-nums;color:var(--ink)}
-[hidden]{display:none!important}#nacamsg{display:block;margin-top:4px;color:#c0102f;font-size:12px;line-height:1.35}#omnote{display:block;margin-top:4px;color:var(--mut);font-size:12px;line-height:1.35}#naca.bad{border-color:#c0102f;outline-color:#c0102f}#bar{height:10px;margin-top:8px}#lim{display:flex;justify-content:space-between;color:var(--mut)}
+[hidden]{display:none!important}#nacamsg{display:block;margin-top:4px;color:#c0102f;font-size:12px;line-height:1.35}#dnote{display:block;margin-top:4px;color:var(--mut);font-size:12px;line-height:1.35}
+#omnote{display:block;margin-top:4px;color:var(--mut);font-size:12px;line-height:1.35}#naca.bad{border-color:#c0102f;outline-color:#c0102f}#bar{height:10px;margin-top:8px}#lim{display:flex;justify-content:space-between;color:var(--mut)}
 </style></head><body><main>
-<section><div class="wrap"><canvas id="cv" width="960" height="540"></canvas><div class="dlbar"><button class="dl" id="png" title="Descargar la imagen con su barra de color">Guardar PNG</button><button class="dl" id="vtk" title="Descargar el campo completo en formato VTK, para ParaView o VisIt">VTK</button></div></div><canvas id="bar" width="256" height="1"></canvas><div id="lim"><span id="lo"></span><span id="fn"></span><span id="hi"></span></div><p id="info"></p><div id="dls">Descargar datos: <button id="dcp">superficie (Cp, Cf)</button><button id="dpol">polar</button><button id="dbl">capa límite</button><button id="dts">series temporales</button><button id="dai">arranque</button><button id="dvc">volumen de control</button><button id="dbr">Bernoulli</button><button id="dlink" title="Copia un enlace que reproduce esta configuración">copiar enlace del caso</button></div><canvas id="bl" width="960" height="300" hidden></canvas><canvas id="pb" width="960" height="300" hidden></canvas><canvas id="aip" width="960" height="300" hidden></canvas><div id="vctabs" class="vctabs" role="tablist" aria-label="Vista del volumen de control" hidden><button type="button" data-v="t">Flujos, fuerzas y potencias</button><button type="button" data-v="a">Balance de energía</button><button type="button" data-v="s">Diagrama de flujos de energía</button><select id="vcv" hidden aria-hidden="true"><option value="t">t</option><option value="a">a</option><option value="s">s</option></select></div><canvas id="vcp" width="960" height="556" hidden></canvas><canvas id="brp" width="960" height="556" hidden></canvas></section>
+<section><div class="wrap"><canvas id="cv" width="960" height="540"></canvas><div class="dlbar"><button class="dl" id="png" title="Descargar la imagen con su barra de color">Guardar PNG</button><button class="dl" id="vtk" title="Descargar el campo completo en formato VTK, para ParaView o VisIt">VTK</button></div></div><canvas id="bar" width="256" height="1"></canvas><div id="lim"><span id="lo"></span><span id="fn"></span><span id="hi"></span></div><p id="info"></p><div id="dls">Descargar datos: <button id="dcp">superficie (Cp, Cf)</button><button id="dpol" disabled>polar</button><button id="dbl" disabled>capa límite</button><button id="dts" disabled>series temporales</button><button id="dai" disabled>arranque</button><button id="dvc" disabled>volumen de control</button><button id="dbr" disabled>Bernoulli</button><button id="dlc" disabled>corte lineal</button><button id="dlink" title="Copia un enlace que reproduce esta configuración">copiar enlace del caso</button></div><canvas id="bl" width="960" height="300" hidden></canvas><canvas id="pb" width="960" height="300" hidden></canvas><canvas id="aip" width="960" height="300" hidden></canvas><div id="vctabs" class="vctabs" role="tablist" aria-label="Vista del volumen de control" hidden><button type="button" data-v="t">Flujos, fuerzas y potencias</button><button type="button" data-v="a">Balance de energía</button><button type="button" data-v="s">Diagrama de flujos de energía</button><select id="vcv" hidden aria-hidden="true"><option value="t">t</option><option value="a">a</option><option value="s">s</option></select></div><canvas id="vcp" width="960" height="556" hidden></canvas><canvas id="brp" width="960" height="556" hidden></canvas><canvas id="tcp" width="960" height="556" hidden></canvas><canvas id="lcp" width="960" height="556" hidden></canvas></section>
 <aside><h1 class="brand"><a class="brand-link" href="https://navasmontilla.github.io/AeroDidactica/" target="_blank" rel="noopener" title="Documentación de AeroDidáctica"><svg xmlns="http://www.w3.org/2000/svg" class="mark" viewBox="0 0 402 72" role="img" aria-label="AeroDidáctica — simulador académico de flujo, Unizar"><g transform="translate(0,3.0) scale(0.41250)"><path d="M187.8 100.6L187.7 98.5L187.0 96.4L185.5 94.0L183.4 91.5L180.6 88.9L177.2 86.3L173.2 83.6L168.7 81.0L163.6 78.4L158.1 75.9L152.2 73.6L146.0 71.4L139.4 69.4L132.7 67.7L125.9 66.2L119.0 65.0L112.1 64.1L105.3 63.5L98.6 63.4L92.2 63.5L86.1 64.1L80.3 65.0L75.1 66.2L70.3 67.7L66.2 69.5L62.6 71.5L59.8 73.7L57.6 76.0L56.1 78.4L55.3 81.0L55.3 83.5L56.0 86.1L57.4 88.6L59.5 91.0L62.2 93.4L65.6 95.6L69.5 97.8L74.0 99.8L79.0 101.8L84.5 103.5L90.3 105.2L96.4 106.7L102.9 108.1L109.5 109.3L116.3 110.4L123.2 111.2L130.0 111.9L136.8 112.4L143.4 112.6L149.8 112.7L155.8 112.5L161.5 112.2L166.8 111.6L171.6 110.8L175.8 109.9L179.4 108.7L182.4 107.4L184.8 105.9L186.4 104.2L187.4 102.4Z" fill="none" stroke="#0A6FB5" stroke-width="1.9" opacity="0.92"/><path d="M203.6 102.8L203.8 98.8L203.0 94.6L201.4 90.3L199.0 86.0L195.7 81.7L191.6 77.5L186.8 73.3L181.3 69.4L175.2 65.6L168.5 62.1L161.3 58.8L153.7 55.9L145.7 53.4L137.5 51.3L129.0 49.6L120.5 48.3L112.0 47.6L103.6 47.3L95.4 47.5L87.4 48.2L79.8 49.4L72.6 51.1L66.0 53.3L60.0 55.9L54.7 58.8L50.0 62.1L46.2 65.7L43.2 69.5L41.0 73.5L39.7 77.7L39.3 82.0L39.7 86.4L41.1 90.7L43.3 95.0L46.3 99.2L50.1 103.3L54.7 107.2L59.9 111.0L65.8 114.5L72.3 117.7L79.4 120.7L86.8 123.4L94.7 125.7L102.8 127.7L111.2 129.3L119.6 130.5L128.1 131.3L136.5 131.7L144.8 131.7L152.8 131.2L160.5 130.4L167.7 129.1L174.5 127.4L180.7 125.4L186.3 123.0L191.1 120.3L195.3 117.3L198.6 114.0L201.1 110.4L202.8 106.7Z" fill="none" stroke="#3FA2E0" stroke-width="1.7" opacity="0.7"/><path d="M222.4 105.4L222.8 99.0L222.1 92.5L220.3 86.0L217.5 79.5L213.6 73.1L208.8 67.0L203.0 61.1L196.4 55.5L189.0 50.3L180.9 45.6L172.1 41.3L162.9 37.5L153.1 34.4L143.1 31.8L132.8 29.8L122.4 28.5L111.9 27.9L101.6 27.9L91.5 28.7L81.7 30.0L72.4 32.1L63.5 34.7L55.3 38.0L47.7 41.8L41.0 46.1L35.1 50.9L30.1 56.2L26.1 61.8L23.1 67.7L21.1 73.9L20.3 80.3L20.4 86.7L21.7 93.3L24.0 99.8L27.3 106.2L31.7 112.4L37.0 118.5L43.2 124.2L50.2 129.6L57.9 134.6L66.4 139.1L75.4 143.1L84.9 146.6L94.9 149.5L105.0 151.8L115.4 153.4L125.8 154.3L136.2 154.6L146.5 154.3L156.4 153.2L166.0 151.5L175.1 149.2L183.7 146.2L191.6 142.7L198.7 138.6L205.1 134.0L210.5 129.0L215.0 123.5L218.5 117.8L221.0 111.7Z" fill="none" stroke="#9BCBEC" stroke-width="1.5" opacity="0.5"/><path d="M173.0 98.5L187.8 100.6L203.6 102.8L222.4 105.4" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M168.8 96.7L183.4 91.5L199.0 86.0L217.5 79.5" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M156.8 91.9L168.7 81.0L181.3 69.4L196.4 55.5" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M138.7 85.9L146.0 71.4L153.7 55.9L162.9 37.5" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M117.6 80.6L119.0 65.0L120.5 48.3L122.4 28.5" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M96.6 77.9L92.2 63.5L87.4 48.2L81.7 30.0" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M80.0 78.9L70.3 67.7L60.0 55.9L47.7 41.8" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M71.1 82.1L57.6 76.0L43.2 69.5L26.1 61.8" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M71.3 85.8L56.0 86.1L39.7 86.4L20.4 86.7" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M80.1 88.4L65.6 95.6L50.1 103.3L31.7 112.4" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M95.8 90.2L84.5 103.5L72.3 117.7L57.9 134.6" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M115.8 92.1L109.5 109.3L102.8 127.7L94.9 149.5" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M137.1 94.2L136.8 112.4L136.5 131.7L136.2 154.6" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M155.7 96.3L161.5 112.2L167.7 129.1L175.1 149.2" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M168.5 97.9L179.4 108.7L191.1 120.3L205.1 134.0" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M173.0 98.5L187.4 102.4L202.8 106.7L221.0 111.7" fill="none" stroke="#9BCBEC" stroke-width=".9" opacity=".3"/><path d="M173.0 98.5C172.9 98.5 172.9 98.4 172.7 98.4C172.5 98.3 172.3 98.2 171.9 98.0C171.6 97.9 171.1 97.7 170.6 97.4C170.1 97.2 169.5 97.0 168.8 96.7C168.1 96.4 167.3 96.0 166.5 95.7C165.6 95.3 164.7 95.0 163.7 94.6C162.7 94.2 161.6 93.7 160.4 93.3C159.3 92.9 158.0 92.4 156.8 91.9C155.5 91.5 154.1 91.0 152.7 90.5C151.3 90.0 149.8 89.5 148.3 89.0C146.8 88.5 145.2 88.0 143.6 87.4C142.0 86.9 140.4 86.4 138.7 85.9C137.0 85.5 135.3 85.0 133.6 84.5C131.8 84.0 130.1 83.5 128.3 83.1C126.5 82.6 124.7 82.2 122.9 81.8C121.2 81.4 119.3 81.0 117.6 80.6C115.8 80.3 114.0 79.9 112.2 79.6C110.4 79.3 108.6 79.0 106.8 78.8C105.1 78.6 103.3 78.4 101.6 78.2C99.9 78.1 98.3 78.0 96.6 77.9C95.0 77.8 93.4 77.8 91.9 77.8C90.4 77.8 88.9 77.9 87.5 78.0C86.2 78.1 84.8 78.2 83.6 78.3C82.3 78.5 81.1 78.7 80.0 78.9C78.9 79.1 77.9 79.3 77.0 79.5C76.0 79.8 75.2 80.0 74.4 80.3C73.7 80.6 73.0 80.9 72.5 81.2C71.9 81.5 71.4 81.8 71.1 82.1C70.7 82.4 70.4 82.7 70.2 83.0C70.1 83.4 70.0 83.7 70.0 84.0C70.0 84.3 70.1 84.6 70.3 84.9C70.6 85.2 70.9 85.5 71.3 85.8C71.6 86.1 72.1 86.3 72.7 86.6C73.3 86.8 74.0 87.0 74.7 87.3C75.4 87.5 76.3 87.7 77.2 87.9C78.1 88.1 79.1 88.3 80.1 88.4C81.2 88.6 82.3 88.8 83.5 88.9C84.7 89.1 86.0 89.3 87.3 89.4C88.6 89.5 90.0 89.7 91.4 89.8C92.8 90.0 94.3 90.1 95.8 90.2C97.4 90.4 98.9 90.5 100.5 90.7C102.1 90.8 103.8 91.0 105.5 91.1C107.1 91.3 108.8 91.4 110.5 91.6C112.3 91.8 114.0 92.0 115.8 92.1C117.6 92.3 119.4 92.5 121.2 92.7C123.0 92.8 124.8 93.0 126.5 93.2C128.3 93.4 130.1 93.5 131.8 93.7C133.6 93.9 135.3 94.1 137.1 94.2C138.8 94.4 140.5 94.6 142.1 94.8C143.7 95.0 145.4 95.1 146.9 95.3C148.5 95.5 150.0 95.7 151.5 95.8C152.9 96.0 154.4 96.2 155.7 96.3C157.0 96.5 158.3 96.6 159.5 96.8C160.8 96.9 161.9 97.1 163.0 97.2C164.1 97.3 165.1 97.5 166.0 97.6C166.9 97.7 167.7 97.8 168.5 97.9C169.2 98.0 169.9 98.1 170.4 98.1C171.0 98.2 171.5 98.3 171.8 98.3C172.2 98.4 172.5 98.4 172.7 98.4C172.9 98.5 172.9 98.5 173.0 98.5C173.0 98.5 173.0 98.5 173.0 98.5Z" fill="#0E2A4F"/></g><path d="M140.2 46.5 138.7 41.7Q138.7 41.6 138.5 41.6H126.6Q126.5 41.6 126.4 41.7L124.9 46.5Q124.8 47.0 124.3 47.0H119.8Q119.6 47.0 119.4 46.8Q119.3 46.7 119.4 46.4L129.2 16.0Q129.3 15.5 129.7 15.5H135.4Q135.8 15.5 136.0 16.0L145.8 46.4Q145.8 46.5 145.8 46.6Q145.8 47.0 145.3 47.0H140.8Q140.4 47.0 140.2 46.5ZM128.0 37.5H137.1Q137.4 37.5 137.3 37.2L132.7 22.1Q132.6 21.9 132.5 21.9Q132.4 21.9 132.4 22.1L127.8 37.2Q127.8 37.5 128.0 37.5Z M168.8 35.4 168.8 36.8Q168.8 37.4 168.2 37.4H154.1Q153.9 37.4 153.9 37.6Q154.0 39.1 154.3 39.6Q155.4 42.9 159.6 42.9Q162.6 42.9 164.4 40.4Q164.6 40.1 164.9 40.1Q165.1 40.1 165.2 40.2L168.0 42.5Q168.4 42.9 168.1 43.3Q166.7 45.2 164.4 46.3Q162.1 47.4 159.3 47.4Q155.8 47.4 153.3 45.8Q150.8 44.3 149.7 41.4Q148.7 39.0 148.7 34.7Q148.7 32.1 149.2 30.4Q150.1 27.3 152.6 25.5Q155.1 23.6 158.6 23.6Q167.5 23.6 168.6 32.9Q168.8 34.0 168.8 35.4ZM154.3 31.3Q154.0 32.1 154.0 33.3Q153.9 33.5 154.1 33.5H163.3Q163.5 33.5 163.5 33.3Q163.4 32.1 163.2 31.6Q162.8 29.9 161.6 29.0Q160.4 28.1 158.6 28.1Q157.0 28.1 155.9 29.0Q154.8 29.8 154.3 31.3Z M186.8 24.3Q187.2 24.5 187.1 25.0L186.3 29.0Q186.3 29.6 185.7 29.4Q185.0 29.1 184.1 29.1Q183.5 29.1 183.2 29.2Q181.3 29.3 180.1 30.5Q178.8 31.7 178.8 33.7V46.5Q178.8 46.7 178.6 46.8Q178.5 47.0 178.3 47.0H174.1Q173.9 47.0 173.7 46.8Q173.6 46.7 173.6 46.5V24.5Q173.6 24.3 173.7 24.2Q173.9 24.0 174.1 24.0H178.3Q178.5 24.0 178.6 24.2Q178.8 24.3 178.8 24.5V26.6Q178.8 26.8 178.9 26.8Q178.9 26.8 179.0 26.7Q180.9 23.7 184.3 23.7Q185.7 23.7 186.8 24.3Z M190.1 40.6Q189.4 38.1 189.4 35.4Q189.4 32.6 190.1 30.3Q191.1 27.2 193.7 25.4Q196.3 23.6 199.9 23.6Q203.3 23.6 205.8 25.4Q208.3 27.2 209.3 30.3Q210.1 32.4 210.1 35.4Q210.1 38.2 209.3 40.5Q208.3 43.7 205.8 45.5Q203.3 47.4 199.8 47.4Q196.3 47.4 193.7 45.6Q191.2 43.8 190.1 40.6ZM204.4 39.3Q204.8 37.8 204.8 35.5Q204.8 33.0 204.4 31.7Q203.9 30.0 202.7 29.1Q201.5 28.1 199.7 28.1Q198.1 28.1 196.8 29.1Q195.6 30.0 195.1 31.7Q194.6 33.3 194.6 35.5Q194.6 37.7 195.1 39.3Q195.6 41.0 196.8 41.9Q198.1 42.9 199.8 42.9Q201.5 42.9 202.7 41.9Q203.9 41.0 204.4 39.3Z" fill="#0E2A4F"/><path d="M215.6 46.5V16.0Q215.6 15.8 215.7 15.7Q215.9 15.5 216.1 15.5H227.1Q230.3 15.5 232.7 16.6Q235.1 17.8 236.5 19.8Q237.8 21.9 237.8 24.7V37.8Q237.8 40.6 236.5 42.7Q235.1 44.8 232.7 45.9Q230.3 47.0 227.1 47.0H216.1Q215.9 47.0 215.7 46.8Q215.6 46.7 215.6 46.5ZM221.0 42.5H227.3Q229.7 42.5 231.1 41.0Q232.5 39.5 232.6 37.0V25.6Q232.6 23.0 231.1 21.5Q229.7 20.0 227.3 20.0H221.0Q220.8 20.0 220.8 20.2V42.3Q220.8 42.5 221.0 42.5Z M242.6 17.7Q242.6 16.3 243.5 15.4Q244.4 14.5 245.8 14.5Q247.2 14.5 248.1 15.4Q249.0 16.3 249.0 17.7Q249.0 19.1 248.1 20.0Q247.2 20.9 245.8 20.9Q244.4 20.9 243.5 20.0Q242.6 19.1 242.6 17.7ZM243.1 46.5V24.5Q243.1 24.3 243.3 24.1Q243.5 24.0 243.7 24.0H247.8Q248.0 24.0 248.2 24.1Q248.4 24.3 248.4 24.5V46.5Q248.4 46.7 248.2 46.8Q248.0 47.0 247.8 47.0H243.7Q243.5 47.0 243.3 46.8Q243.1 46.7 243.1 46.5Z M269.2 15.5H273.3Q273.5 15.5 273.7 15.7Q273.8 15.8 273.8 16.0V46.5Q273.8 46.7 273.7 46.8Q273.5 47.0 273.3 47.0H269.2Q268.9 47.0 268.8 46.8Q268.6 46.7 268.6 46.5V45.1Q268.6 45.0 268.5 44.9Q268.4 44.9 268.3 45.0Q266.4 47.4 263.2 47.4Q260.0 47.4 257.8 45.7Q255.6 44.0 254.6 41.1Q253.8 38.5 253.8 35.4Q253.8 32.2 254.5 29.9Q255.5 27.0 257.7 25.3Q259.9 23.6 263.3 23.6Q266.4 23.6 268.3 25.9Q268.4 26.0 268.5 26.0Q268.6 25.9 268.6 25.8V16.0Q268.6 15.8 268.8 15.7Q268.9 15.5 269.2 15.5ZM268.6 35.5Q268.6 32.0 267.4 30.1Q266.2 28.1 264.0 28.1Q261.7 28.1 260.4 30.0Q259.1 32.0 259.1 35.5Q259.1 38.7 260.2 40.7Q261.4 42.9 264.0 42.9Q266.3 42.9 267.5 40.7Q268.6 38.9 268.6 35.5Z M297.8 31.3V46.5Q297.8 46.7 297.6 46.8Q297.5 47.0 297.2 47.0H293.1Q292.9 47.0 292.7 46.8Q292.6 46.7 292.6 46.5V45.0Q292.6 44.9 292.5 44.9Q292.4 44.8 292.3 44.9Q290.1 47.4 285.9 47.4Q282.5 47.4 280.3 45.6Q278.2 43.9 278.2 40.6Q278.2 37.1 280.6 35.1Q283.1 33.1 287.5 33.1H292.3Q292.6 33.1 292.6 32.9V31.8Q292.6 30.1 291.5 29.1Q290.5 28.1 288.4 28.1Q286.7 28.1 285.6 28.8Q284.6 29.4 284.3 30.4Q284.2 31.0 283.7 30.9L279.3 30.4Q279.1 30.3 278.9 30.2Q278.8 30.1 278.8 29.9Q279.2 27.2 281.8 25.4Q284.4 23.6 288.3 23.6Q291.1 23.6 293.3 24.6Q295.4 25.6 296.6 27.4Q297.8 29.1 297.8 31.3ZM292.6 39.1V37.0Q292.6 36.7 292.3 36.7H288.5Q286.2 36.7 284.8 37.6Q283.4 38.5 283.4 40.2Q283.4 41.6 284.5 42.4Q285.5 43.2 287.2 43.2Q289.4 43.2 291.0 42.0Q292.6 40.9 292.6 39.1ZM286.0 20.5 288.5 15.9Q288.6 15.5 289.1 15.5H292.7Q293.0 15.5 293.1 15.7Q293.2 15.9 293.1 16.2L289.9 20.8Q289.7 21.1 289.3 21.1H286.3Q286.0 21.1 285.9 20.9Q285.9 20.8 286.0 20.5Z M302.9 40.8Q302.2 38.8 302.2 35.4Q302.2 32.1 302.9 30.1Q303.8 27.1 306.4 25.4Q308.9 23.6 312.4 23.6Q315.9 23.6 318.5 25.4Q321.1 27.2 322.0 29.8Q322.2 30.5 322.3 31.2V31.3Q322.3 31.8 321.8 31.9L317.8 32.5H317.7Q317.3 32.5 317.1 32.0Q317.1 31.8 317.1 31.7Q317.0 31.3 316.9 31.0Q316.5 29.8 315.3 29.0Q314.1 28.1 312.4 28.1Q310.7 28.1 309.5 29.0Q308.3 29.9 307.9 31.4Q307.4 32.9 307.4 35.4Q307.4 37.9 307.9 39.4Q308.3 41.0 309.5 41.9Q310.6 42.9 312.4 42.9Q314.1 42.9 315.3 42.0Q316.6 41.1 316.9 39.6Q317.0 39.5 317.0 39.4Q317.0 39.4 317.0 39.3Q317.2 38.7 317.7 38.8L321.7 39.4Q321.9 39.5 322.1 39.6Q322.3 39.8 322.2 40.1Q322.1 40.8 322.0 41.1Q321.1 44.0 318.5 45.7Q315.9 47.4 312.4 47.4Q308.9 47.4 306.4 45.6Q303.9 43.8 302.9 40.8Z M338.4 28.2H333.8Q333.5 28.2 333.5 28.5V39.3Q333.5 41.0 334.3 41.8Q335.0 42.5 336.7 42.5H338.0Q338.2 42.5 338.4 42.7Q338.5 42.9 338.5 43.1V46.5Q338.5 47.0 338.0 47.0L335.7 47.1Q332.1 47.1 330.4 45.9Q328.6 44.7 328.6 41.3V28.5Q328.6 28.2 328.3 28.2H325.8Q325.5 28.2 325.4 28.1Q325.2 27.9 325.2 27.7V24.5Q325.2 24.3 325.4 24.2Q325.5 24.0 325.8 24.0H328.3Q328.6 24.0 328.6 23.8V18.5Q328.6 18.3 328.7 18.1Q328.9 18.0 329.1 18.0H333.0Q333.2 18.0 333.4 18.1Q333.5 18.3 333.5 18.5V23.8Q333.5 24.0 333.8 24.0H338.4Q338.6 24.0 338.7 24.2Q338.9 24.3 338.9 24.5V27.7Q338.9 27.9 338.7 28.1Q338.6 28.2 338.4 28.2Z M343.3 17.7Q343.3 16.3 344.2 15.4Q345.1 14.5 346.5 14.5Q347.9 14.5 348.8 15.4Q349.7 16.3 349.7 17.7Q349.7 19.1 348.8 20.0Q347.9 20.9 346.5 20.9Q345.1 20.9 344.2 20.0Q343.3 19.1 343.3 17.7ZM343.8 46.5V24.5Q343.8 24.3 344.0 24.1Q344.1 24.0 344.4 24.0H348.5Q348.7 24.0 348.9 24.1Q349.0 24.3 349.0 24.5V46.5Q349.0 46.7 348.9 46.8Q348.7 47.0 348.5 47.0H344.4Q344.1 47.0 344.0 46.8Q343.8 46.7 343.8 46.5Z M355.1 40.8Q354.4 38.8 354.4 35.4Q354.4 32.1 355.1 30.1Q356.0 27.1 358.6 25.4Q361.1 23.6 364.6 23.6Q368.1 23.6 370.7 25.4Q373.3 27.2 374.2 29.8Q374.4 30.5 374.5 31.2V31.3Q374.5 31.8 374.0 31.9L370.0 32.5H369.9Q369.5 32.5 369.3 32.0Q369.3 31.8 369.3 31.7Q369.2 31.3 369.1 31.0Q368.7 29.8 367.5 29.0Q366.3 28.1 364.6 28.1Q362.9 28.1 361.7 29.0Q360.5 29.9 360.1 31.4Q359.6 32.9 359.6 35.4Q359.6 37.9 360.1 39.4Q360.5 41.0 361.7 41.9Q362.8 42.9 364.6 42.9Q366.3 42.9 367.5 42.0Q368.8 41.1 369.1 39.6Q369.2 39.5 369.2 39.4Q369.2 39.4 369.2 39.3Q369.4 38.7 369.9 38.8L373.9 39.4Q374.1 39.5 374.3 39.6Q374.5 39.8 374.4 40.1Q374.3 40.8 374.2 41.1Q373.3 44.0 370.7 45.7Q368.1 47.4 364.6 47.4Q361.1 47.4 358.6 45.6Q356.1 43.8 355.1 40.8Z M397.2 31.3V46.5Q397.2 46.7 397.0 46.8Q396.9 47.0 396.6 47.0H392.5Q392.3 47.0 392.1 46.8Q392.0 46.7 392.0 46.5V45.0Q392.0 44.9 391.9 44.9Q391.8 44.8 391.7 44.9Q389.5 47.4 385.3 47.4Q381.9 47.4 379.7 45.6Q377.6 43.9 377.6 40.6Q377.6 37.1 380.0 35.1Q382.5 33.1 386.9 33.1H391.7Q392.0 33.1 392.0 32.9V31.8Q392.0 30.1 390.9 29.1Q389.9 28.1 387.8 28.1Q386.1 28.1 385.1 28.8Q384.0 29.4 383.7 30.4Q383.6 31.0 383.1 30.9L378.7 30.4Q378.5 30.3 378.3 30.2Q378.2 30.1 378.2 29.9Q378.6 27.2 381.2 25.4Q383.8 23.6 387.7 23.6Q390.5 23.6 392.7 24.6Q394.8 25.6 396.0 27.4Q397.2 29.1 397.2 31.3ZM392.0 39.1V37.0Q392.0 36.7 391.7 36.7H388.0Q385.6 36.7 384.2 37.6Q382.8 38.5 382.8 40.2Q382.8 41.6 383.9 42.4Q384.9 43.2 386.6 43.2Q388.8 43.2 390.4 42.0Q392.0 40.9 392.0 39.1Z" fill="#0A6FB5"/></svg></a><span>Simulador académico de flujo. Unizar.</span></h1>
 <label>Solver<select id="solver"><option value="i">Navier-Stokes incompresible</option><option value="e">Euler compresible</option><option value="p">Flujo potencial</option></select></label>
 <label id="mbox" hidden>Mach M∞ <b id="mv"></b><input type="range" id="mach" min="0.3" max="3" step="0.05" value="0.8"></label>
-<label>Geometría<select id="shape"><option value="naca">Perfil NACA</option><option value="plate">Placa plana</option><option value="diam">Perfil en diamante</option><option value="cyl">Cilindro</option><option value="proj">Proyectil (2D)</option></select></label>
+<label>Geometría<select id="shape"><option value="naca">Perfil NACA</option><option value="plate">Placa plana</option><option value="diam">Perfil en diamante</option><option value="cyl">Cilindro</option><option value="proj">Proyectil (2D)</option><option value="disk" disabled title="Con los solvers de Euler y potencial">Disco actuador</option></select></label>
 <div id="gplate" hidden><label>Espesor (% de la cuerda) <b></b><input type="range" id="tp" min="1" max="10" step="0.5" value="2"></label></div>
 <div id="gdiam" hidden><label>Espesor (% de la cuerda) <b></b><input type="range" id="td" min="2" max="15" step="0.5" value="6"></label></div><div id="gcyl" hidden><label>Diámetro D <b></b><input type="range" id="dc" min="0.2" max="0.6" step="0.05" value="0.3"></label><label id="ombox" title="Velocidad de la superficie del cilindro dividida por U∞. Positivo: giro horario, que con la corriente hacia la derecha da sustentación hacia arriba">Giro del cilindro ΩR/U∞ <b></b><input type="range" id="om" min="-3" max="3" step="0.05" value="0"><small id="omnote" hidden></small></label></div>
 <div id="gproj" hidden><label>Diámetro / longitud <b></b><input type="range" id="dp2" min="0.15" max="0.35" step="0.01" value="0.2"></label><label>Longitud de la ojiva / total <b></b><input type="range" id="ln" min="0.25" max="0.65" step="0.05" value="0.45"></label></div>
+<div id="gdisk" hidden><label>Funcionamiento<select id="dm"><option value="h">Hélice: el disco añade energía</option><option value="t">Turbina: el disco extrae energía</option></select></label><label title="Empuje del disco dividido por ½ρ∞U∞²D. El salto de presión impuesto es Δp = C_T·½ρ∞U∞²">Coeficiente de empuje C<sub>T</sub> <b></b><input type="range" id="dct" min="0" max="2" step="0.01" value="1"></label><label id="zmbox" title="Anchura de la ventana, en diámetros del disco">Vista<select id="zm"><option value="5">5 D: el disco de cerca</option><option value="20">20 D</option><option value="100">100 D: lejos del disco</option></select></label><span class="c" id="tcbox" title="Solo con el solver potencial"><input type="checkbox" id="tc"> Tubo de corriente (volumen de control)</span><div id="tcctl" hidden><label>Entrada, aguas arriba <b></b><input type="range" id="tci" min="0" max="100" value="10"></label><label>Salida, aguas abajo <b></b><input type="range" id="tco" min="0" max="100" value="27"></label></div><small id="dnote">Placa permeable de diámetro D = 1 y espesor 1 % de D: el caudal la atraviesa y la presión salta Δp = C<sub>T</sub>·½ρ∞U∞² (en las puntas, el salto se anula de forma gradual).</small></div>
 <label id="gnaca">Perfil NACA (4 dígitos)<input type="text" id="naca" value="2412" maxlength="4" inputmode="numeric" list="pr"><small id="nacamsg" hidden></small></label>
 <datalist id="pr"><option>0012<option>2412<option>4412<option>6409<option>0024</datalist>
 <label>Ángulo de ataque <b></b><input type="range" id="al" min="-10" max="25" step="0.25" value="8"></label>
@@ -43,8 +45,8 @@ select,input[type=text],button{font:inherit;background:var(--bg);color:var(--ink
 <label>Condición en la pared<select id="wall"><option value="no">No deslizamiento (u = v = 0)</option><option value="slip" selected>Deslizamiento (u·n = 0, sin cortadura)</option></select></label>
 <label>Campo de color<select id="fld"><option value="v">Velocidad |V|</option><option value="p">Coeficiente de presión Cp</option><option value="q">Presión</option><option value="T">Presión total</option><option value="w">Vorticidad</option><option value="x">Trazador pasivo</option><option value="M" disabled>Mach local</option><option value="s" disabled>Schlieren numérico</option><option value="k" disabled>Compresión y expansión p∇·v</option><option value="u">Componente horizontal u</option><option value="n">Componente vertical v</option></select></label>
 <span class="c"><input type="checkbox" id="sl" checked> Líneas de corriente</span><span class="c"><input type="checkbox" id="pt" checked> Partículas</span><span class="c"><input type="checkbox" id="dp" checked> Presiones sobre el perfil</span><span class="c"><input type="checkbox" id="fr"> Fuerza resultante (L, D, R)</span><span class="c"><input type="checkbox" id="gp"> Gráfica Cp(x/c)</span>
-<span class="c"><input type="checkbox" id="ms"> Malla</span><span class="c"><input type="checkbox" id="bc"> Capa límite (clic en el perfil)</span><span class="c"><input type="checkbox" id="gc"> Circulación</span><span class="c" title="Reinicia el flujo desde el reposo con un dominio de 30 cuerdas y sigue el vórtice de arranque, la circulación (teorema de Kelvin) y la sustentación frente a la función de Wagner"><input type="checkbox" id="ai"> Arranque impulsivo</span><span class="c"><input type="checkbox" id="cp2"> Puntos de remanso</span><span class="c"><input type="checkbox" id="sd"> Sonda (clic en el flujo)</span><span class="c"><input type="checkbox" id="vc"> Volumen de control (dos clics)</span><span class="c" title="Traza la línea de corriente que pasa por el punto pulsado y analiza la ecuación de Bernoulli a lo largo de ella; un segundo clic añade otra línea para comparar"><input type="checkbox" id="br"> Bernoulli (clic en el flujo)</span>
-<label id="svbox" hidden>Variable de la sonda<select id="sv"><option value="V">Velocidad |V|</option><option value="u">Componente horizontal u</option><option value="n">Componente vertical v</option><option value="p">Coeficiente de presión Cp</option><option value="w">Vorticidad</option></select></label>
+<span class="c"><input type="checkbox" id="ms"> Malla</span><span class="c"><input type="checkbox" id="bc"> Capa límite (clic en el perfil)</span><span class="c"><input type="checkbox" id="gc"> Circulación</span><span class="c" title="Reinicia el flujo desde el reposo con un dominio de 30 cuerdas y sigue el vórtice de arranque, la circulación (teorema de Kelvin) y la sustentación frente a la función de Wagner"><input type="checkbox" id="ai"> Arranque impulsivo</span><span class="c"><input type="checkbox" id="cp2"> Puntos de remanso</span><span class="c"><input type="checkbox" id="sd"> Sonda (clic en el flujo)</span><span class="c"><input type="checkbox" id="vc"> Volumen de control (dos clics)</span><span class="c" title="Traza la línea de corriente que pasa por el punto pulsado y analiza la ecuación de Bernoulli a lo largo de ella; un segundo clic añade otra línea para comparar"><input type="checkbox" id="br"> Bernoulli (clic en el flujo)</span><span class="c" title="Dibuja un segmento con dos clics y representa a lo largo de él la variable elegida; la descarga incluye todas las variables del solver"><input type="checkbox" id="lc"> Corte lineal (dos clics)</span>
+<label id="lcbox" hidden>Variable del corte<select id="lcv"><option value="Cp">Coeficiente de presión Cp</option><option value="V">Velocidad |V|/U∞</option><option value="u">Componente u/U∞</option><option value="v">Componente v/U∞</option><option value="C0">Presión total Cp₀</option><option value="w">Vorticidad ωL/U∞</option><option value="M">Mach local</option><option value="pp">Presión p/p∞</option><option value="r">Densidad ρ/ρ∞</option><option value="T">Temperatura T/T∞</option><option value="T0">Temperatura de remanso T₀/T₀∞</option><option value="P0">Presión total isentrópica p₀/p₀∞</option><option value="s">Entropía (s − s∞)/c_v</option></select></label> <label id="svbox" hidden>Variable de la sonda<select id="sv"><option value="V">Velocidad |V|</option><option value="u">Componente horizontal u</option><option value="n">Componente vertical v</option><option value="p">Coeficiente de presión Cp</option><option value="w">Vorticidad</option></select></label>
 <label id="rcbox" hidden>Distancia del contorno de circulación<input type="range" id="rc" min="0.2" max="0.85" step="0.01" value="0.4"></label>
 <label>Polar<select id="pk"><option value="l">Cl frente a α</option><option value="d">Cd frente a α</option><option value="p">Cl frente a Cd</option></select></label>
 <p><button id="sw">Calcular polar</button></p><span class="c"><input type="checkbox" id="fx"> Escala de color fija</span>
@@ -57,7 +59,10 @@ const $=id=>document.getElementById(id),F=Float64Array;
 let ni,nj,N,X,Y,u,v,p,un,vn,faces,nb,V,far,M,look,paused=false,parts=[],al,U,nu,time=0,cl=0,cd=0,cm=0,cn=0,scale=null,lastBL=null;
 const RES=[[64,30,.01],[96,38,.007],[128,46,.005],[160,54,.004],[192,62,.003]];
 const cv=$('cv'),g=cv.getContext('2d'),W=480,H=270,off=document.createElement('canvas');off.width=W;off.height=H;
-const og=off.getContext('2d'),img=og.createImageData(W,H),S=W/2.8,OX=.8*S,OY=H/2;
+const og=off.getContext('2d'),img=og.createImageData(W,H),OY=H/2;
+// ventana de dibujo: 2,8 cuerdas de ancho; con el disco actuador, 5 diametros para ver el tubo de corriente y la estela
+// la vista del disco abarca 5, 20 o 100 diametros a lo ancho (selector "Vista"), con el disco a un 28 % del borde izquierdo
+let S=W/2.8,OX=.8*S;const view=()=>{const d=typeof shape!='undefined'&&shape=='disk',z=d?(+(document.getElementById('zm')||{}).value||5):2.8;S=W/z;OX=(d?z*7/25:.8)*S};
 
 function surface(code,n){
  const m=+code[0]/100,q=(+code[1]||1)/10,t=Math.max(+code.slice(2),4)/100,P=[];
@@ -68,8 +73,9 @@ function surface(code,n){
  return P}
 
 function mesh(){
- Q=null;const old={ni,nj,u,v,p};const r=RES[+$('res').value];ni=r[0];nj=Math.round(r[1]*(euler?1.1:1));N=ni*nj;
- let lo=1.0001,hi=2;for(let k=0;k<50;k++){const m=(lo+hi)/2;r[2]*(m**nj-1)/(m-1)>(euler?40:aiOn()?30:10)?hi=m:lo=m}
+ Q=null;const old={ni,nj,u,v,p};const r=RES[+$('res').value];ni=r[0];nj=Math.round(r[1]*(euler?1.1:1));
+ N=ni*nj;
+ let lo=1.0001,hi=2;for(let k=0;k<50;k++){const m=(lo+hi)/2;r[2]*(m**nj-1)/(m-1)>(euler?40:pot&&shape=='disk'?150:aiOn()?30:10)?hi=m:lo=m}
  let L=body(ni);X=[];Y=[];const gx=L.reduce((t,q)=>t+q[0],0)/ni,gy=L.reduce((t,q)=>t+q[1],0)/ni;
  for(let j=0;j<=nj;j++){
   X.push(L.map(a=>a[0]));Y.push(L.map(a=>a[1]));if(j==nj)break;
@@ -95,6 +101,14 @@ function mesh(){
    faces.push(face(b,c,fy,-fx,cx[c]-cx[b],cy[c]-cy[b]));nb[4*c+2]=b;nb[4*b+3]=c}}
  const edge=(j,c,i)=>{const k=(i+1)%ni,ex=X[j][k]-X[j][i],ey=Y[j][k]-Y[j][i];return face(c,-1,ey,-ex,(X[j][i]+X[j][k])/2-cx[c],(Y[j][i]+Y[j][k])/2-cy[c])};
  M={wall:[],far:[]};for(let i=0;i<ni;i++){const w=edge(0,i,i);w.g=(w.sx**2+w.sy**2)/Math.abs(w.sx*w.dx+w.sy*w.dy);M.wall.push(w);M.far.push(edge(nj,(nj-1)*ni+i,i))}
+ // disco: parejas de caras enfrentadas (i, n-1-i); n es la normal unitaria de aguas arriba hacia aguas abajo, A el area,
+ // w el reparto del salto (1 en la parte recta, a cero en las puntas) y y la posicion a lo largo del disco
+ DSK=null;if(shape=='disk'){DSK=[];for(let i=0;i<ni/2;i++){const j=ni-1-i,fi=M.wall[i],fj=M.wall[j],up=fi.sx<0?i:j,dn=up==i?j:i,fu=M.wall[up],A=Math.hypot(fu.sx,fu.sy),
+  y=(Y[0][up]+Y[0][(up+1)%ni])/2,e=Math.abs(y)/.5,w=e<.96?1:Math.max(0,Math.cos(Math.PI/2*(e-.96)/.04))**2;
+  // cada cara se descompone: su proyeccion sobre el plano del disco (normal +x) es permeable y lleva el salto; la componente
+  // a lo largo del disco (solo en las puntas redondeadas) es pared, como el canto de una placa de espesor finito
+  DSK.push({u:up,d:dn,nx:1,ny:0,A:Math.abs(fu.sx),syu:fu.sy,syd:M.wall[dn].sy,w,y})}}
+ DSKW=-1;dskM=null;dskR=null;
  for(let i=0;i<ni;i++){const f=M.wall[i],e=k=>{const a=(i+k+ni)%ni,b=(a+1)%ni;return[X[0][b]-X[0][a],Y[0][b]-Y[0][a],(X[0][b]+X[0][a])/2,(Y[0][b]+Y[0][a])/2]},m=e(-1),c=e(0),q=e(1),l=Math.hypot(c[0],c[1]),an=Math.atan2(m[0]*q[1]-m[1]*q[0],m[0]*q[0]+m[1]*q[1]);
   f.ex=c[0]/l;f.ey=c[1]/l;f.ds=Math.hypot(c[2]-m[2],c[3]-m[3])+Math.hypot(q[2]-c[2],q[3]-c[3]);f.sharp=Math.abs(an)>1.2;f.kap=f.sharp?0:an/f.ds;f.dn=Math.abs(f.sx*f.dx+f.sy*f.dy)/Math.hypot(f.sx,f.sy)}
  const nu_=new F(N),nv=new F(N),np=new F(N);
@@ -244,6 +258,7 @@ const psiGam=(s,psiB)=>{let G=0;for(let i=0;i<ni;i++){const f=M.wall[i];
  G-=(s[f.a]-psiB)/f.dn*Math.hypot(f.sx,f.sy)}return G};
 
 function solvePot(){
+ if(DSK){solveDiskPot();return}
  potIt=0;psiMatrix();
  // Kutta solo donde hay borde de fuga: el cilindro y el culote del proyectil son
  // romos, y alli lo que fija la circulacion es la simetria (Gamma = 0)
@@ -275,8 +290,145 @@ function solvePot(){
  const k=.5*U*U*LR;cl=(fy*Math.cos(al)-fx*Math.sin(al))/k;cd=(fx*Math.cos(al)+fy*Math.sin(al))/k;setCm(mz,fy,k);
  if(!isFinite(cl+cd)){cl=cd=0}}
 
+// ---- Disco actuador en flujo potencial: corriente uniforme mas dos laminas de vorticidad libres ----------------
+// El disco (x = 0, |y| < D/2, D = 1) impone un salto de presion total J = ±C_T·½U² con la velocidad continua: no tiene
+// vorticidad propia. Toda la vorticidad esta en las dos laminas que salen de sus puntas y limitan la estela; cada una es
+// linea de corriente y no soporta fuerza, de modo que la presion estatica es continua a traves de ella. Con Bernoulli a
+// cada lado, ½(q_dentro² - q_fuera²) = J, lo que fija su intensidad: γ = q_dentro - q_fuera = J/q̄, con q̄ la velocidad
+// media, que es la que la propia lamina induce en si misma (valor principal). La velocidad en cualquier punto es la de la
+// corriente libre mas la que inducen las laminas (Biot-Savart), sin malla: la estela no se difumina nunca. La forma de
+// las laminas se itera: cada segmento se orienta segun la velocidad en su punto medio y su intensidad se ajusta a J/q̄.
+// Las laminas se discretizan en segmentos rectos de intensidad constante, de longitud creciente en progresion geometrica
+// (0,25 % de D en la punta, un 6 % mas cada uno) hasta 1000 D aguas abajo, mas una cola recta hasta x = 10⁵: en 2D la
+// velocidad inducida decae como h/x y la estela tarda mucho en alcanzar su estado final.
+let dskV=null;
+const DSKP={ds0:.0025,gr:1.06,dsm:1e9,Lw:1000,om:.7,tol:1e-8,itm:600};
+// velocidad inducida en (px,py) por el segmento recto A -> B cuya vorticidad por unidad de longitud varia linealmente de g0 a g1
+// (antihoraria positiva), integrada de forma exacta. Con la intensidad continua entre segmentos no hay singularidades en los
+// nodos, que con intensidad constante a trozos hacian que la lamina dejara pasar caudal
+function vSeg(px,py,ax,ay,bx,by,g0,g1,o){const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy);if(!(L>0)||(!g0&&!g1))return;
+ const tx=dx/L,ty=dy/L,rx=px-ax,ry=py-ay,xi=rx*tx+ry*ty,et=-rx*ty+ry*tx,e2=et*et,k=(g1-g0)/L,a=g0+k*xi,d0=-xi,d1=L-xi,
+  sm=Math.abs(et)<1e-12*L,eA=sm?0:Math.atan(d1/et)-Math.atan(d0/et),B=.5*Math.log((d1*d1+e2+1e-300)/(d0*d0+e2+1e-300)),C=L-et*eA,
+  vn=-(a*B+k*C)/(2*Math.PI),vt=-(a*eA+k*et*B)/(2*Math.PI);
+ o[0]+=vt*tx-vn*ty;o[1]+=vt*ty+vn*tx}
+// velocidad total en un punto: corriente libre mas las dos laminas (intensidad nodal g, K+1 valores) y sus colas rectas
+function dskVel(px,py,o){o[0]=U;o[1]=0;for(const L of dskV.sh){const{x,y,g}=L,n=x.length-1;
+  for(let k=0;k<n;k++)vSeg(px,py,x[k],y[k],x[k+1],y[k+1],g[k],g[k+1],o);
+  vSeg(px,py,x[n],y[n],x[n]+1e5,y[n],g[n],g[n],o)}
+ return o}
+// ordenada de una lamina en la abscisa x (interpolacion lineal entre nodos; mas alla del ultimo, la de la cola)
+function dskYAt(L,x){const{x:X1,y:Y1}=L,K=X1.length-1;if(x>=X1[K])return Y1[K];let a=0,b=K;while(b-a>1){const m=(a+b)>>1;X1[m]<=x?a=m:b=m}
+ return Y1[a]+(Y1[b]-Y1[a])*(x-X1[a])/Math.max(X1[b]-X1[a],1e-12)}
+// velocidad y presion en un punto: dentro de la estela, aguas abajo del disco, la presion total es ½U² + J
+function dskF(x,y,o){dskVel(x,y,o);const d=x>0&&y<dskYAt(dskV.sh[0],x)&&y>dskYAt(dskV.sh[1],x);
+ o[2]=.5*U*U+(d?dskV.J:0)-.5*(o[0]*o[0]+o[1]*o[1]);return o}
+function solveDiskPot(){
+ const J=dpJ(),P=DSKP,t0=performance.now();
+ // longitudes de los segmentos: finos junto a la punta, mas largos aguas abajo
+ const ds=[];for(let l=0,d=P.ds0;l<P.Lw;l+=d,d=Math.min(P.dsm,d*P.gr))ds.push(d);
+ const K=ds.length,uw=Math.sqrt(Math.max(.01*U*U,U*U+2*J)),key=[K,P.ds0,P.gr,P.dsm,P.Lw].join();
+ // arranque: laminas rectas con la intensidad de la teoria unidimensional, o la solucion anterior si la discretizacion es la misma
+ if(!dskV||dskV.key!=key){const mk=s=>({s,th:new F(K),g:new F(K+1).fill(s*(uw-U)),x:new F(K+1),y:new F(K+1)});dskV={key,sh:[mk(1),mk(-1)]}}
+ const sh=dskV.sh,geo=()=>{for(const L of sh){L.x[0]=0;L.y[0]=.5*L.s;for(let k=0;k<K;k++){L.x[k+1]=L.x[k]+ds[k]*Math.cos(L.th[k]);L.y[k+1]=L.y[k]+ds[k]*Math.sin(L.th[k])}}};
+ if(J==0)for(const L of sh){L.g.fill(0);L.th.fill(0)}
+ geo();let it=0,res=0;const o=[0,0,0],nth=sh.map(()=>new F(K)),ng=sh.map(()=>new F(K+1)),qm=new F(K);
+ // en cada iteracion: velocidad en el punto medio de cada segmento (incluido el propio, que con intensidad lineal induce una
+ // velocidad normal finita); el segmento se orienta segun ella, y la intensidad en cada nodo se ajusta a J/q, con q la media
+ // de los puntos medios vecinos (en la punta, la del primero)
+ for(;J!=0&&it<P.itm;it++){res=0;
+  sh.forEach((L,m)=>{for(let k=0;k<K;k++){dskVel((L.x[k]+L.x[k+1])/2,(L.y[k]+L.y[k+1])/2,o);qm[k]=Math.max(Math.hypot(o[0],o[1]),1e-6*U);nth[m][k]=Math.atan2(o[1],o[0])}
+   for(let k=0;k<=K;k++){const q=k==0?qm[0]:k==K?qm[K-1]:.5*(qm[k-1]+qm[k]);ng[m][k]=L.s*J/q}});
+  sh.forEach((L,m)=>{for(let k=0;k<=K;k++){if(k<K){const dt=nth[m][k]-L.th[k];res=Math.max(res,Math.abs(dt));L.th[k]+=P.om*dt}
+   const dg=ng[m][k]-L.g[k];res=Math.max(res,Math.abs(dg)/Math.max(Math.abs(L.g[k]),1e-9));L.g[k]+=P.om*dg}});
+  geo();if(res<P.tol)break}
+ // lecturas: caudal por el disco (cuadratura en x = 0 con los nodos agrupados hacia las puntas), estela lejana
+ let Qd=0;const nq=400,ud=[];
+ for(let k=0;k<nq;k++){const a=(k+.5)/nq*Math.PI,y=-.5*Math.cos(a),w=.5*Math.sin(a)*Math.PI/nq;dskVel(0,y,o);Qd+=o[0]*w;ud.push([y,o[0]/U])}
+ dskVel(.5*P.Lw,0,o);const u6=o[0];   // estela lejana, en el eje
+ Object.assign(dskV,{it,res,Q:Qd,ud,u6,J,K,ms:performance.now()-t0});
+ // campo en los centros de celda y presion con la presion total de cada lado: dentro de la estela, aguas abajo del disco, H = ½U² + J
+ u=new F(N);v=new F(N);p=new F(N);
+ for(let j=0;j<nj;j++)for(let i=0;i<ni;i++){const c=j*ni+i,k=(i+1)%ni,
+   x=(X[j][i]+X[j][k]+X[j+1][i]+X[j+1][k])/4,y=(Y[j][i]+Y[j][k]+Y[j+1][i]+Y[j+1][k])/4;
+  dskF(x,y,o);u[c]=o[0];v[c]=o[1];p[c]=o[2]}
+ un=u.slice();vn=v.slice();setFlux();gamPot=0;
+ // la fuerza del disco es la que impone: T = J·D
+ dskR={T:J,P:J*Qd,A:1,Q:Qd};const k=.5*U*U*LR;cl=0;cd=-J/k;cm=0;diskMeas()}
+
+// ---- Tubo de corriente del disco en potencial ----------------------------------------------------------------------
+// Volumen de control limitado por las dos lineas de corriente que pasan por las puntas del disco (por ellas no hay caudal)
+// y por dos caras verticales, la entrada aguas arriba y la salida aguas abajo, a la distancia que se elija. Es el volumen de
+// los problemas de clase: lejos del disco la presion en las caras tiende a la ambiente y la potencia sale solo de la energia
+// cinetica. Las lineas de corriente se obtienen de la funcion de corriente de las laminas, evaluada de forma exacta.
+// funcion de corriente del segmento A -> B con vorticidad lineal g0 -> g1: psi = -(1/4pi) Int g(s) ln(r^2) ds
+function psiSeg(px,py,ax,ay,bx,by,g0,g1){const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy);if(!(L>0)||(!g0&&!g1))return 0;
+ const tx=dx/L,ty=dy/L,rx=px-ax,ry=py-ay,xi=rx*tx+ry*ty,et=-rx*ty+ry*tx,e2=et*et,k=(g1-g0)/L,a=g0+k*xi,
+  I0=d=>d*Math.log(d*d+e2+1e-300)-2*d+(Math.abs(et)>1e-300?2*et*Math.atan(d/et):0),I1=d=>.5*((d*d+e2)*Math.log(d*d+e2+1e-300)-d*d);
+ return -(a*(I0(L-xi)-I0(-xi))+k*(I1(L-xi)-I1(-xi)))/(4*Math.PI)}
+function dskPsi(x,y){let s=U*y;for(const L of dskV.sh){const{x:X1,y:Y1,g}=L,n=X1.length-1;
+  for(let k=0;k<n;k++)s+=psiSeg(x,y,X1[k],Y1[k],X1[k+1],Y1[k+1],g[k],g[k+1]);s+=psiSeg(x,y,X1[n],Y1[n],X1[n]+1e5,Y1[n],g[n],g[n])}
+ return s}
+// lineas de corriente de las puntas (la superior; la inferior es simetrica), en estaciones de 10^-3 a 500 D a cada lado
+let dskT=null;
+function dskTube(){if(!dskV)return null;const key=[potKey,dskV.it,dskV.Q].join();if(dskT&&dskT.key==key)return dskT;
+ const pT=dskPsi(0,.5),o=[0,0,0];
+ // psi crece con y (u > 0): falsa posicion con la modificacion de Illinois, robusta aunque psi tenga un quiebro en la lamina
+ const solveY=(x,y0)=>{let a=Math.max(.01,y0-.2),b=y0+.2,fa=dskPsi(x,a)-pT,fb=dskPsi(x,b)-pT;
+  while(fa>0&&a>.011){a=Math.max(.01,a-.5);fa=dskPsi(x,a)-pT}while(fb<0&&b<20){b+=.5;fb=dskPsi(x,b)-pT}
+  let side=0,y=a;for(let i=0;i<100;i++){y=(a*fb-b*fa)/(fb-fa);const fy=dskPsi(x,y)-pT;if(Math.abs(fy)<1e-13||b-a<1e-12)break;
+   if(fy*fb>0){b=y;fb=fy;if(side==-1)fa/=2;side=-1}else{a=y;fa=fy;if(side==1)fb/=2;side=1}}return y};
+ const xs=[];for(let k=0;k<=110;k++)xs.push(1e-3*Math.pow(5e5,k/110));
+ const up=[],dn=[];let y=.5;for(const x of xs){y=solveY(-x,y);up.push([-x,y])}y=.5;for(const x of xs){y=solveY(x,y);dn.push([x,y])}
+ dskT={key,pT,up:up.reverse(),dn};return dskT}
+const tcD=id=>.5*Math.pow(800,+$(id).value/100);       // posicion de la cara: de 0,5 a 400 D, en escala logaritmica
+function tubeY(T,x){const A=x<0?T.up:T.dn;if(x<=A[0][0])return A[0][1];if(x>=A[A.length-1][0])return A[A.length-1][1];
+ let a=0,b=A.length-1;while(b-a>1){const m=(a+b)>>1;A[m][0]<=x?a=m:b=m}return A[a][1]+(A[b][1]-A[a][1])*(x-A[a][0])/(A[b][0]-A[a][0])}
+// balances en el tubo: caudal, energia cinetica, potencia de la presion, cantidad de movimiento x y fuerzas de presion
+let tcRes=null;
+function tcCompute(){const T=dskTube();if(!T)return null;const xi=-tcD('tci'),xo=tcD('tco'),key=[T.key,xi,xo].join();
+ if(tcRes&&tcRes.key==key)return tcRes;const o=[0,0,0];
+ const face=x=>{const Y=tubeY(T,x),n=600,dy=2*Y/n;let m=0,mx=0,ek=0,pw=0,pf=0;
+  for(let k=0;k<n;k++){dskF(x,-Y+(k+.5)*dy,o);const u_=o[0],V2=o[0]*o[0]+o[1]*o[1];m+=u_*dy;mx+=u_*u_*dy;ek+=.5*V2*u_*dy;pw+=o[2]*u_*dy;pf+=o[2]*dy}
+  return{x,Y,m,mx,ek,pw,pf,pm:pf/(2*Y)}};
+ const fi=face(xi),fo=face(xo);
+ // pared lateral superior recorrida en x creciente: fuerza x sobre el fluido = Int p dy; la inferior, simetrica, igual
+ const pts=[[xi,fi.Y],...T.up.filter(q=>q[0]>xi),...T.dn.filter(q=>q[0]<xo),[xo,fo.Y]];let Fl=0;
+ for(let k=1;k<pts.length;k++){const[x0,y0]=pts[k-1],[x1,y1]=pts[k];if(x0<0&&x1>0)continue;dskF(.5*(x0+x1),.5*(y0+y1),o);Fl+=o[2]*(y1-y0)}
+ Fl*=2;const q=.5*U*U,J=dskV.J,Q=dskV.Q;
+ tcRes={key,fi,fo,Fl,q,J,Q,P:J*Q,T:J,dEk:fo.ek-fi.ek,dPw:fo.pw-fi.pw,dMx:fo.mx-fi.mx,Ff:fi.pf-fo.pf};
+ tcRes.Td=tcRes.dMx-tcRes.Ff-Fl;return tcRes}
+function drawTC(){const el=$('tcp');el.hidden=!(pot&&DSK&&$('tc').checked);if(el.hidden)return;
+ const h=el.getContext('2d');h.setTransform(2,0,0,2,0,0);h.fillStyle='#fff';h.fillRect(0,0,480,278);
+ const F8='8.5px Barlow,system-ui,sans-serif',B8='bold 8.5px Barlow,system-ui,sans-serif',r=tcCompute();
+ h.font='bold 9.5px Barlow,system-ui,sans-serif';h.fillStyle='#0a6fb5';h.fillText('TUBO DE CORRIENTE: BALANCES ENTRE LA ENTRADA Y LA SALIDA',14,15);
+ if(!r){h.fillStyle='#14263a';h.font='11px Barlow,system-ui,sans-serif';h.fillText('Disponible con el disco actuador y el solver potencial.',16,44);return}
+ const qU=r.q*U,f=(v,d=4)=>isFinite(v)?(Math.abs(v)<5e-5?'0':v.toFixed(d)):'—',pc=(a,b)=>Math.abs(b)>1e-9?(100*a/b).toFixed(1)+' %':'—';
+ h.font='8px Barlow,system-ui,sans-serif';h.fillStyle='#5a748c';h.fillText('Fuerzas en ½ρU∞²D, potencias en ½ρU∞³D, presión en q∞. Por las paredes laterales no pasa caudal.',14,28);
+ const cx=[220,290,360,440],H_=['entrada','salida','laterales','salida − entrada'];
+ h.font=B8;h.fillStyle='#14263a';h.textAlign='right';H_.forEach((t,i)=>h.fillText(t,cx[i],44));h.textAlign='left';
+ const rows=[
+  ['Posición de la cara, x/D',f(r.fi.x,1),f(r.fo.x,1),'',''],
+  ['Anchura del tubo, 2y/D',f(2*r.fi.Y,3),f(2*r.fo.Y,3),'',f(2*(r.fo.Y-r.fi.Y),3)],
+  ['Caudal  ∫u dy',f(r.fi.m/U),f(r.fo.m/U),'0',f((r.fo.m-r.fi.m)/U)],
+  ['Presión media (p − p∞)/q∞',f(r.fi.pm/r.q),f(r.fo.pm/r.q),'',''],
+  ['Flujo de energía cinética  ∫½ρV² u dy',f(r.fi.ek/qU),f(r.fo.ek/qU),'0',f(r.dEk/qU)],
+  ['Potencia de la presión  ∫(p − p∞) u dy',f(r.fi.pw/qU),f(r.fo.pw/qU),'0',f(r.dPw/qU)],
+  ['Flujo de cantidad de movimiento x  ∫ρu² dy',f(r.fi.mx/r.q),f(r.fo.mx/r.q),'0',f(r.dMx/r.q)],
+  ['Fuerza x de la presión sobre el fluido',f(r.fi.pf/r.q),f(-r.fo.pf/r.q),f(r.Fl/r.q),f((r.Ff+r.Fl)/r.q)]];
+ rows.forEach((R,i)=>{const y=58+i*12.5;if(i%2){h.fillStyle='#f3f6f9';h.fillRect(10,y-9,462,12.5)}
+  h.font=F8;h.fillStyle='#14263a';h.fillText(R[0],14,y);h.textAlign='right';R.slice(1).forEach((v,k)=>{h.font=k==3?B8:F8;h.fillText(v,cx[k],y)});h.textAlign='left'});
+ let y0=170;h.font='bold 9.5px Barlow,system-ui,sans-serif';h.fillStyle='#0a6fb5';h.fillText('ENERGÍA',14,y0);h.fillText('CANTIDAD DE MOVIMIENTO',248,y0);
+ const L1=[['Potencia del disco, J·Q',f(r.P/qU)],['Balance, ΔEc + ΔP. presión',f((r.dEk+r.dPw)/qU)],['Solo energía cinética, ΔEc',f(r.dEk/qU)+'  ('+pc(r.dEk,r.P)+')'],['Aporte de la presión',f(r.dPw/qU)+'  ('+pc(r.dPw,r.P)+')']],
+  L2=[['Fuerza del disco, J·D',f(r.T/r.q)],['Balance, Δ(ρu²) − F. presión',f(r.Td/r.q)],['Solo flujo, Δ(ρu²)',f(r.dMx/r.q)+'  ('+pc(r.dMx,r.T)+')'],['F. presión: caras / laterales',f(r.Ff/r.q)+' / '+f(r.Fl/r.q)]];
+ [[L1,14,138],[L2,248,372]].forEach(([L,xa,xb])=>L.forEach(([a,b],i)=>{const y=y0+14+i*12.5;h.font=F8;h.fillStyle='#5a748c';h.fillText(a,xa,y);h.fillStyle='#14263a';h.fillText(b,xb,y)}));
+ h.font='8px Barlow,system-ui,sans-serif';h.fillStyle='#5a748c';
+ const nt=['Al alejar las caras, su presión tiende a la ambiente (en 2D, como 1/x): la potencia sale de la energía cinética',
+  'y el empuje, del flujo de cantidad de movimiento, como en los problemas de clase. Las paredes laterales apenas cuentan.',
+  'Aleja las caras con los deslizadores; la vista de 100 D las muestra.'];
+ nt.forEach((t,i)=>h.fillText(t,14,246+i*10.5))}
+
 // clave de estado: si cambia, hay que volver a resolver
-const potStamp=()=>[shape,code,$('al').value,$('U').value,$('res').value,$('om').value,
+const potStamp=()=>[shape,code,$('al').value,$('U').value,$('res').value,$('om').value,$('dm').value,$('dct').value,
  $('tp').value,$('td').value,$('dc').value,$('dp2').value,$('ln').value].join('|');
 
 // el campo no evoluciona, pero las particulas se advectan sobre el campo congelado
@@ -294,6 +446,9 @@ function lookup(){
   for(let y=ya;y<=yb;y++)for(let x=xa;x<=xb;x++){const l=((y1-y2)*(x+.5-x2)+(x2-x1)*(y+.5-y2))/det,m=((y2-y0)*(x+.5-x2)+(x0-x2)*(y+.5-y2))/det;
    if(l>=-.001&&m>=-.001&&l+m<=1.001){const k=3*(y*W+x);id[k]=a;id[k+1]=b;id[k+2]=d;w[k]=l;w[k+1]=m;w[k+2]=1-l-m}}};
  for(let j=0;j<nj;j++)for(let i=0;i<ni;i++){const a=j*ni+i,b=j*ni+(i+1)%ni;tri(a,b,b+ni);tri(a,b+ni,a+ni)}
+ // disco: se rellena el espesor de la placa uniendo cada nodo con su pareja de la otra cara, para que las
+ // lineas de corriente, las particulas y el campo de color atraviesen el disco
+ if(DSK)for(let i=0;i<ni/2;i++){const a=i,b=i+1,c=(ni-i-1)%ni,d=(ni-i)%ni;tri(a,b,c);tri(a,c,d)}
  look={id,w,P}}
 
 function nodes(a,wall){
@@ -311,9 +466,9 @@ const lut={};for(const m in MAPS)lut[m]=Array.from({length:256},(_,i)=>color(m,i
 function draw(dts){
  const c=Math.cos(al),s=Math.sin(al),{id,w,P}=look;
  const nu_=nodes(u,slip?null:0),nv=nodes(v,slip?null:0);
- if(slip)for(let i=0;i<ni;i++){const a=(i+1)%ni,b=(i+ni-1)%ni,tx=X[0][a]-X[0][b],ty=Y[0][a]-Y[0][b],q=(nu_[i]*tx+nv[i]*ty)/(tx*tx+ty*ty);nu_[i]=q*tx;nv[i]=q*ty}
+ if(slip&&!DSK)for(let i=0;i<ni;i++){const a=(i+1)%ni,b=(i+ni-1)%ni,tx=X[0][a]-X[0][b],ty=Y[0][a]-Y[0][b],q=(nu_[i]*tx+nv[i]*ty)/(tx*tx+ty*ty);nu_[i]=q*tx;nv[i]=q*ty}
  const sx=nu_.map((a,k)=>a*c+nv[k]*s),sy=nu_.map((a,k)=>-a*s+nv[k]*c);
- const t=$('fld').value,R=$('fx').checked?2:U;let f,lo,hi,m='seq',piv=null,iso=null,gam=1,note='';
+ const t=$('fld').value,R=$('fx').checked?2:U;let f,lo,hi,m='seq',piv=null,iso=null,gam=1,note='',ex=null;
  const amax=a=>{let x=0;for(let k=0;k<a.length;k++){const b=Math.abs(a[k]);if(b>x)x=b}return x};
  if(t=='v'){f=sx.map((a,k)=>Math.hypot(a,sy[k]));lo=0;hi=1.6*R}
  else if(t=='q'){f=nodes(p);lo=-R*R;hi=R*R;m='div'}
@@ -322,7 +477,12 @@ function draw(dts){
   else{const q=.5*U*U;for(let c=0;c<N;c++)a[c]=(p[c]+.5*(u[c]*u[c]+v[c]*v[c])-q)/q;note=' — blanco: Bernoulli se conserva'}
   let mn=0;for(let c=0;c<N;c++)if(a[c]<mn)mn=a[c];
   lo=Math.max(-3,Math.min(euler?-.3:-1,mn*1.05));hi=euler?.08:.45;
-  f=nodes(a);m='div';piv=0}
+  // con el disco la presion total salta en el: la escala se abre para que el salto de la helice no sature
+  if(DSK){let mx=0;for(let c=0;c<N;c++)if(a[c]>mx)mx=a[c];hi=Math.max(hi,Math.min(3,1.05*mx))}
+  f=nodes(a);m='div';piv=0;
+  // en potencial la presion total es constante a trozos y su frontera son las laminas, conocidas: se colorea pixel a pixel
+  if(pot&&DSK&&dskV&&dskV.J){const L0=dskV.sh[0],L1=dskV.sh[1],jq=dskV.J/(.5*U*U);
+   ex=(px,py)=>{const x=(px+.5-OX)/S,y=(OY-py-.5)/S;return x>0&&y<dskYAt(L0,x)&&y>dskYAt(L1,x)?jq:0}}}
  else if(t=='p'){f=nodes(p).map(a=>a/(.5*U*U));lo=-2;hi=2;m='div'}
  else if(t=='x'){f=nodes(phi||new F(N),null);lo=0;m='gray';gam=1.15;
   // escala adaptativa: sigue la concentracion tipica del penacho, suavizada en el tiempo
@@ -342,7 +502,7 @@ function draw(dts){
   z=Math.max(0,Math.min(1,z));return gam==1?z:Math.pow(z,gam)};
  const VA=iso==null?null:new Float32Array(W*H);
  for(let q=0;q<W*H;q++){const k=3*q;let col=[60,70,80];
-  if(id[k]>=0){const v=at(f,k);if(VA)VA[q]=v;col=lut[m][norm(v)*255|0]}else if(VA)VA[q]=NaN;
+  if(id[k]>=0){const v=ex?ex(q%W,q/W|0):at(f,k);if(VA)VA[q]=v;col=lut[m][norm(v)*255|0]}else if(VA)VA[q]=NaN;
   img.data.set(col,4*q);img.data[4*q+3]=255}
  if(VA)for(let y=0;y<H;y++)for(let x=1;x<W;x++){const q=y*W+x,a=VA[q]-iso;
   if((a*(VA[q-1]-iso)<0)||(y&&a*(VA[q-W]-iso)<0))img.data.set([25,25,25],4*q)}
@@ -361,7 +521,19 @@ function draw(dts){
   for(const q of parts){const a=vel(q.x,q.y);q.age+=dts;
    if(!a||q.age>q.life){q.x=Math.random()<.4?Math.random()*20:Math.random()*W;q.y=Math.random()*H;q.age=0;q.life=(2+Math.random()*3)/U;continue}
    q.x+=a[0]*S*dts;q.y-=a[1]*S*dts;g.fillRect(q.x,q.y,1.3,1.3)}}
- g.fillStyle='#202a33';g.strokeStyle=pale?'#202a33':'#fff';g.lineWidth=.8;g.beginPath();for(let i=0;i<ni;i++)i?g.lineTo(...P[i]):g.moveTo(...P[0]);g.closePath();g.fill();g.stroke();
+ if(DSK){g.strokeStyle='#ffb000';g.lineWidth=2.4;g.beginPath();g.moveTo(...P[0]);g.lineTo(...P[ni/2]);g.stroke()}
+ // en potencial se dibujan tambien las dos laminas de vorticidad que limitan la estela
+ if(DSK&&pot&&dskV&&dskV.J){g.save();g.strokeStyle='#ffb000';g.lineWidth=1.3;g.setLineDash([5,4]);
+  for(const L of dskV.sh){g.beginPath();g.moveTo(OX+S*L.x[0],OY-S*L.y[0]);for(let k=1;k<L.x.length;k++)g.lineTo(OX+S*L.x[k],OY-S*L.y[k]);
+   g.lineTo(OX+S*(L.x[L.x.length-1]+50),OY-S*L.y[L.x.length-1]);g.stroke()}g.restore()}
+ // tubo de corriente: lineas de corriente de las puntas entre la entrada y la salida, y las dos caras
+ if(DSK&&pot&&dskV&&$('tc').checked){const T=dskTube();if(T){const xi=-tcD('tci'),xo=tcD('tco'),P_=(x,y)=>[OX+S*x,OY-S*y];
+  const pts=[[xi,tubeY(T,xi)],...T.up.filter(q=>q[0]>xi),...T.dn.filter(q=>q[0]<xo),[xo,tubeY(T,xo)]];
+  g.save();g.strokeStyle='#12a39a';g.lineWidth=2;for(const sg of[1,-1]){g.beginPath();pts.forEach(([x,y],k)=>{const q=P_(x,sg*y);k?g.lineTo(...q):g.moveTo(...q)});g.stroke()}
+  g.lineWidth=2.6;for(const x of[xi,xo]){const Y=tubeY(T,x);g.beginPath();g.moveTo(...P_(x,Y));g.lineTo(...P_(x,-Y));g.stroke()}
+  g.fillStyle='#0b6e68';g.font='bold 10px Barlow,system-ui,sans-serif';g.textAlign='center';
+  g.fillText('entrada',...P_(xi,tubeY(T,xi)+12/S));g.fillText('salida',...P_(xo,tubeY(T,xo)+12/S));g.restore()}}
+ else{g.fillStyle='#202a33';g.strokeStyle=pale?'#202a33':'#fff';g.lineWidth=.8;g.beginPath();for(let i=0;i<ni;i++)i?g.lineTo(...P[i]):g.moveTo(...P[0]);g.closePath();g.fill();g.stroke()}
  const Cp=M.wall.map(f=>p[f.a]/(.5*U*U));
  if($('dp').checked){const st=Math.max(1,Math.round(ni/64));g.lineWidth=.9;
   for(let i=0;i<ni;i+=st){const f=M.wall[i],a=P[i],b=P[(i+1)%ni],l=Math.hypot(f.sx,f.sy),nx=(f.sx*c+f.sy*s)/l,ny=-(-f.sx*s+f.sy*c)/l,x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,L=Math.min(55,28*Math.abs(Cp[i]));
@@ -378,8 +550,8 @@ function draw(dts){
   if(euler){const q=2/(GM*U*U)*(((2+(GM-1)*U*U)/(GM+1))**(GM/(GM-1))-1);if(q>top&&q<bot){g.strokeStyle='#555';g.lineWidth=.6;g.setLineDash([3,3]);g.beginPath();g.moveTo(X_(0),Y_(q));g.lineTo(X_(1),Y_(q));g.stroke();g.setLineDash([]);g.fillStyle='#555';g.fillText('Cp*',X_(1)-12,Y_(q)-2)}}}
  sampleSeries(at,sx,sy,id);
  critU=sx;critV=sy;
- VCF=($('vc').checked||$('br').checked)?{at,id,sx,sy,pn:nodes(p),rn:(euler&&rho)?nodes(rho):null,
-  wn:$('br').checked?(()=>{const a=grad(v,tw(1),(i,q)=>q)[0],b=grad(u,tw(0),(i,q)=>q)[1];return nodes(a.map((q,k)=>q-b[k]))})():null}:null;
+ VCF=($('vc').checked||$('br').checked||$('lc').checked)?{at,id,sx,sy,pn:nodes(p),rn:(euler&&rho)?nodes(rho):null,
+  wn:($('br').checked||$('lc').checked)?(()=>{const a=grad(v,tw(1),(i,q)=>q)[0],b=grad(u,tw(0),(i,q)=>q)[1];return nodes(a.map((q,k)=>q-b[k]))})():null}:null;
  extras(c,s);
  colorbar($('bar').getContext('2d'),scale);
  $('lo').textContent=lo.toFixed(1);$('hi').textContent=hi.toFixed(1);$('fn').textContent=scale.name}
@@ -422,15 +594,41 @@ function hll(l,r,sx,sy){const s=Math.hypot(sx,sy),nx=sx/s,ny=sy/s;
  const st=w=>{const[d,a,b,q]=w,n=a*nx+b*ny,E=q/(GM-1)+.5*d*(a*a+b*b);return{n,c:Math.sqrt(GM*q/d),U:[d,d*a,d*b,E],F:[d*n,d*a*n+q*nx,d*b*n+q*ny,(E+q)*n]}};
  const L=st(l),R=st(r),a=Math.min(0,L.n-L.c,R.n-R.c),b=Math.max(0,L.n+L.c,R.n+R.c);
  return L.F.map((f,k)=>s*(b*f-a*R.F[k]+a*b*(R.U[k]-L.U[k]))/(b-a))}
-function residual(q){
+// HLLC (Toro): HLL con la onda de contacto restaurada. Conserva las discontinuidades de contacto y las capas de cortadura,
+// que HLL emborrona; se usa con el disco actuador, cuya estela esta limitada por dos laminas de vorticidad
+function hllc(l,r,sx,sy){const s=Math.hypot(sx,sy),nx=sx/s,ny=sy/s;
+ const st=w=>{const[d,a,b,q]=w;return{d,q,n:a*nx+b*ny,t:-a*ny+b*nx,E:q/(GM-1)+.5*d*(a*a+b*b),c:Math.sqrt(GM*q/d)}};
+ const L=st(l),R=st(r),SL=Math.min(L.n-L.c,R.n-R.c),SR=Math.max(L.n+L.c,R.n+R.c),
+  Ss=(R.q-L.q+L.d*L.n*(SL-L.n)-R.d*R.n*(SR-R.n))/(L.d*(SL-L.n)-R.d*(SR-R.n)),
+  Fk=K=>[K.d*K.n,K.d*K.n*K.n+K.q,K.d*K.n*K.t,(K.E+K.q)*K.n],
+  side=(K,S)=>{const f=K.d*(S-K.n)/(S-Ss),F=Fk(K),u=[f,f*Ss,f*K.t,f*(K.E/K.d+(Ss-K.n)*(Ss+K.q/(K.d*(S-K.n))))],u0=[K.d,K.d*K.n,K.d*K.t,K.E];return F.map((x,k)=>x+S*(u[k]-u0[k]))};
+ const f=SL>=0?Fk(L):SR<=0?Fk(R):Ss>=0?side(L,SL):side(R,SR);
+ return[s*f[0],s*(f[1]*nx-f[2]*ny),s*(f[1]*ny+f[2]*nx),s*f[3]]}
+// correccion de bajo Mach (Thornber et al., 2008): el salto de velocidad reconstruido se reduce por el Mach local,
+// porque a Mach bajo la disipacion de los esquemas compresibles (∝ c, no ∝ u) es excesiva y frena el flujo
+const lowM=(l,r)=>{const z=Math.min(1,Math.max(Math.hypot(l[1],l[2])/Math.sqrt(GM*l[3]/l[0]),Math.hypot(r[1],r[2])/Math.sqrt(GM*r[3]/r[0])));
+ for(const k of[1,2]){const m=.5*(l[k]+r[k]),d=.5*(l[k]-r[k]);l[k]=m+z*d;r[k]=m-z*d}};
+function residual(q){const flx=DSK?hllc:hll,lm=!!DSK;
  const W=new F(4*N),R=new F(4*N),S=new F(N),ui=U*Math.cos(al),vi=U*Math.sin(al);
  for(let c=0,k=0;c<N;c++,k+=4){const d=Math.max(.05,q[k]),a=q[k+1]/d,b=q[k+2]/d;W.set([d,a,b,Math.max(.02,(GM-1)*(q[k+3]-.5*d*(a*a+b*b)))],k)}
  const w=c=>[W[4*c],W[4*c+1],W[4*c+2],W[4*c+3]],lim=(a,b)=>a*b>0?a*b*(a+b)/(a*a+b*b):0;
  const spec=(c,f)=>{S[c]+=Math.abs(W[4*c+1]*f.sx+W[4*c+2]*f.sy)+Math.sqrt(GM*W[4*c+3]/W[4*c])*Math.hypot(f.sx,f.sy)};
  for(const f of faces){const{a,b}=f,j=b-a===ni,aa=nb[4*a+(j?2:0)],bb=nb[4*b+(j?3:1)],l=w(a),r=w(b);
   for(let k=0;k<4;k++){const d=W[4*b+k]-W[4*a+k];if(aa>=0)l[k]+=.5*lim(W[4*a+k]-W[4*aa+k],d);if(bb>=0)r[k]-=.5*lim(W[4*bb+k]-W[4*b+k],d)}
-  const h=hll(l,r,f.sx,f.sy);for(let k=0;k<4;k++){R[4*a+k]+=h[k];R[4*b+k]-=h[k]}spec(a,f);spec(b,f)}
- for(const f of M.wall){const c=f.a,pw=W[4*c+3];R[4*c+1]-=pw*f.sx;R[4*c+2]-=pw*f.sy;spec(c,f)}
+  if(lm)lowM(l,r);const h=flx(l,r,f.sx,f.sy);for(let k=0;k<4;k++){R[4*a+k]+=h[k];R[4*b+k]-=h[k]}spec(a,f);spec(b,f)}
+ if(DSK){// interfaz permeable: se resuelve el problema de Riemann restando el salto a la presion de aguas abajo, de modo que el
+  // salto impuesto no se lea como una onda; la celda de aguas abajo recibe ademas Δp·n·A en cantidad de movimiento y Δp·u_n·A en energia
+  const dp=dpJ();dskR={m:[],T:0,P:0,A:0,Q:0};
+  // estado de aguas abajo llevado a aguas arriba con las condiciones de salto del disco ideal (isentropico):
+  // Δp = J/(1-Mn²), ρ* = ρ (p*/p)^(1/γ), ρ*un* = ρ un, componente tangencial continua. Con la reconstruccion MUSCL a
+  // ambos lados (celda contigua y la siguiente en direccion x) la interfaz es de segundo orden, como el resto de caras
+  const gh=(q,J)=>{const vn=q[1],Mn2=vn*vn*q[0]/(GM*q[3]),Dp=J/(1-Math.min(.8,Mn2)),ps=q[3]-Dp,rs=q[0]*Math.pow(ps/q[3],1/GM);return[rs,vn*q[0]/rs,q[2],ps]};
+  for(const k of DSK){const a=k.u,b=k.d,J=dp*k.w,A0=w(a),A1=w(a+ni),B0=gh(w(b),J),B1=gh(w(b+ni),J),l=[],r=[];
+   for(let q=0;q<4;q++){const d=B0[q]-A0[q];l[q]=A0[q]+.5*lim(A0[q]-A1[q],d);r[q]=B0[q]-.5*lim(B1[q]-B0[q],d)}
+   if(lm)lowM(l,r);const h=flx(l,r,k.nx*k.A,k.ny*k.A),un=h[0]/(k.A*.5*(l[0]+r[0]));
+   for(let q=0;q<4;q++){R[4*a+q]+=h[q];R[4*b+q]-=h[q]}R[4*b+1]-=J*k.A*k.nx;R[4*b+2]-=J*k.A*k.ny;R[4*b+3]-=J*k.A*un;
+   R[4*a+2]-=W[4*a+3]*k.syu;R[4*b+2]-=W[4*b+3]*k.syd;spec(a,M.wall[a]);spec(b,M.wall[b]);dskR.m.push(h[0]);dskR.T+=J*k.A*k.nx;dskR.P+=J*k.A*un;dskR.A+=k.A;dskR.Q+=un*k.A}}
+ else for(const f of M.wall){const c=f.a,pw=W[4*c+3];R[4*c+1]-=pw*f.sx;R[4*c+2]-=pw*f.sy;spec(c,f)}
  for(const f of M.far){const c=f.a,s=Math.hypot(f.sx,f.sy),nx=f.sx/s,ny=f.sy/s,I=w(c),O=[1,ui,vi,1/GM],ci=Math.sqrt(GM*I[3]/I[0]),qi=I[1]*nx+I[2]*ny,qo=ui*nx+vi*ny;
   let B=qi>0?I:O;
   if(Math.abs(qi)<ci){const rp=qi+2*ci/(GM-1),rm=qo-2/(GM-1),qb=(rp+rm)/2,cb=(GM-1)*(rp-rm)/4,T=qb>0?I:O,qt=qb>0?qi:qo;
@@ -444,6 +642,9 @@ function stepE(){
  for(let c=0;c<N;c++){const d=Math.max(.05,Q[4*c]),x=Q[4*c+1]/d,y=Q[4*c+2]/d,q=Math.max(.02,(GM-1)*(Q[4*c+3]-.5*d*(x*x+y*y)));u[c]=x;v[c]=y;p[c]=q-1/GM;rho[c]=d;Ma[c]=Math.hypot(x,y)/Math.sqrt(GM*q/d)}
  let fx=0,fy=0,mz=0;for(const f of M.wall){const a=-p[f.a]*f.sx,b=-p[f.a]*f.sy;fx+=a;fy+=b;mz+=mom(f.a,a,b)}
  const k=.5*U*U*LR;cl=(fy*Math.cos(al)-fx*Math.sin(al))/k;cd=(fx*Math.cos(al)+fy*Math.sin(al))/k;setCm(mz,fy,k);
+ // disco: la fuerza que el disco ejerce es la que impone (T = ΣJ·A), no la diferencia de presiones entre las celdas
+ // contiguas, que en flujo compresible es J/(1-Mn²); asi el volumen de control se compara con el empuje aplicado
+ if(DSK&&dskR){cl=0;cd=-dskR.T/k;diskMeas()}
  if(!isFinite(cl+cd))Q=null;
  return 0}
 $('mach').oninput=()=>read();
@@ -459,7 +660,11 @@ function solverUI(m){euler=m=='e';pot=m=='p';
  $('ai').disabled=euler||pot;if(euler||pot)$('ai').checked=false;
  if(pot)for(const id of['bc','sd'])$(id).checked=false;
  $('svbox').hidden=!$('sd').checked;rcVis();
- slip=euler||pot||$('wall').value=='slip';potKey='';omUI()}
+ slip=euler||pot||$('wall').value=='slip';potKey='';omUI();
+ // el disco actuador existe en Euler y en potencial: con Navier-Stokes la opcion se desactiva y se vuelve al perfil NACA
+ $('shape').querySelector('option[value="disk"]').disabled=!(euler||pot);
+ if(!(euler||pot)&&$('shape').value=='disk'){$('shape').value='naca';geomUI()}
+ if(typeof diskUI=='function')diskUI()}
 // Trazador pasivo: escalar advectado por el flujo, con focos de emision fijos
 let phi=null,srcPts=[],src=[],srcKey='',hiPhi=.5,critU=null,critV=null;
 const tracerOn=()=>$('fld').value=='x';
@@ -544,6 +749,7 @@ function drawPolar(){if(!pol)return;const k=$('pk').value,P_=pol.pts,x0=W-190,y0
  else if(k=='d')box(g,x0,y0,184,124,'Cd - α',[-4,20],[0,Math.max(.1,...P_.map(q=>q[2]))])(P_.map(q=>[q[0],q[2]]),'#d0103a',false,true);
  else box(g,x0,y0,184,124,'Cl - Cd',[0,Math.max(.1,...P_.map(q=>q[2]))],[Math.min(-.5,...P_.map(q=>q[1])),Math.max(1.5,...P_.map(q=>q[1]))])(P_.map(q=>[q[2],q[1]]),'#0a5fc0',false,true)}
 cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;let best=1e9;
+ if(lcOwns()){if(!lcA||lcDone){lcA=[x,y];lcB=null;lcDone=false}else{lcB=[x,y];lcDone=true}return}
  if($('br').checked&&(!$('vc').checked||vcDone)){brClick(x,y);return}
  if($('vc').checked){if(!vcA||vcDone){vcA=[x,y];vcB=null;vcDone=false}else{vcB=[x,y];vcDone=true;vcPrev=null}return}
  for(let i=0;i<ni;i++){const a=look.P[i],b=look.P[(i+1)%ni],d=Math.hypot((a[0]+b[0])/2-x,(a[1]+b[1])/2-y);if(d<best){best=d;sel=i}}
@@ -568,6 +774,9 @@ const vcRect=()=>{if(!vcA||!vcB)return null;
 
 // muestreo de los campos en coordenadas de pantalla
 function vcSmp(px,py){if(!VCF)return null;
+ // disco en potencial: el campo es analitico (corriente libre mas laminas) y tiene saltos reales en las laminas, que la
+ // interpolacion entre celdas emborronaria; se evalua exacto en el punto
+ if(pot&&DSK&&dskV&&!vcSmp.inner){if(px<0||py<0||px>W||py>H)return null;const o=dskF((px-OX)/S,(OY-py)/S,[0,0,0]);return{u:o[0],v:o[1],p:o[2],r:1,w:0}}
  // bilineal entre los cuatro pixeles vecinos: la integral de linea lo agradece
  const fx=px-.5,fy=py-.5,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0;
  let su=0,sv=0,sp=0,sr=0,so=0,sw=0;
@@ -588,7 +797,8 @@ function vcGrad(px,py){const h=1.6,d=2*h/S;
 
 // integra las magnitudes de flujo y de fuerza sobre un lado
 function vcSide(p0,p1,nx,ny,mu){
- const n=192,L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1])/S,ds=L/n;
+ // con el disco en potencial el campo es exacto pero discontinuo en las laminas: mas puntos, para que el salto pese poco
+ const n=pot&&DSK?(vcSide.n||1536):192,L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1])/S,ds=L/n;
  let m=0,mx=0,my=0,ec=0,prx=0,pry=0,vxf=0,vyf=0,wp=0,gam=0,vis=0,pt=0,qv=0,ei=0,sf=0,pb=0,lb=0,hit=0;
  const tx=(p1[0]-p0[0])/Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),
        ty=-(p1[1]-p0[1])/Math.hypot(p1[0]-p0[0],p1[1]-p0[1]); // tangente fisica
@@ -617,10 +827,10 @@ function vcSide(p0,p1,nx,ny,mu){
  return{m,mx,my,ec,prx,pry,vxf,vyf,wp,gam,vis,pt,qv,ei,sf,pb,lb,L,cov:hit/n}}
 
 // cantidad de movimiento contenida en el volumen, para el termino transitorio
-function vcInner(R){let Px=0,Py=0,A=0;const st=3,dA=st*st/(S*S);
+function vcInner(R){let Px=0,Py=0,A=0;const st=3,dA=st*st/(S*S);vcSmp.inner=1;
  for(let py=R.py0+st/2;py<R.py1;py+=st)for(let px=R.px0+st/2;px<R.px1;px+=st){
   const q=vcSmp(px,py);if(!q)continue;Px+=q.r*q.u*dA;Py+=q.r*q.v*dA;A+=dA}
- return{Px,Py,A}}
+ vcSmp.inner=0;return{Px,Py,A}}
 
 // ---- Balance de energia: integrales interiores sobre las celdas de la malla ----
 // Se suman las celdas cuyo centro cae dentro del rectangulo. Sobre la malla, y no sobre el
@@ -670,7 +880,11 @@ function vcEncierra(R){const P=look.P;let dentro=0,marg=1e9;
    marg=Math.min(marg,q[0]-R.px0,R.px1-q[0],q[1]-R.py0,R.py1-q[1])}}
  return{enc:dentro==ni?'si':dentro?'parcial':'no',marg:dentro?marg/S:0}}
 
-function vcCompute(){const R=vcRect();if(!R||!VCF||!vcDone){vcRes=null;return null}
+// con el disco en potencial el campo no cambia y cada evaluacion exacta cuesta: se reutiliza mientras no cambien el rectangulo ni la solucion
+function vcCompute(){if(!(pot&&DSK&&dskV))return vcCompute0();const R=vcRect();
+ const k=R&&VCF&&vcDone?[R.px0,R.px1,R.py0,R.py1,potKey,dskV.it,dskV.Q].join():'';
+ if(k&&vcCompute.k===k&&vcRes)return vcRes;const r=vcCompute0();vcCompute.k=r?k:'';return r}
+function vcCompute0(){const R=vcRect();if(!R||!VCF||!vcDone){vcRes=null;return null}
  const mu=(euler||pot)?0:nu;               // rho = 1, de modo que mu = nu
  const S4=[vcSide(R.A,R.B,0,-1,mu),        // AB  lado inferior
            vcSide(R.B,R.C,1,0,mu),         // BC  lado derecho
@@ -791,15 +1005,16 @@ function drawVC(){const el=$('vcp');el.hidden=$('vctabs').hidden=!$('vc').checke
  h.fillText('EL VOLUMEN',14,y0);h.fillText('LO QUE SE COMPRUEBA',248,y0);
  const gh=-r.gam,kj=gh*U/(.5*U*U*LR);   // circulacion en sentido horario: positiva si sustenta
  const dif=(a,b)=>Math.abs(b)>.02?'  '+(a>b?'+':'')+(100*(a-b)/Math.abs(b)).toFixed(1)+' %':'';
- const L1=[['Tamaño',`${r.ancho.toFixed(2)} × ${r.alto.toFixed(2)} c`+(r.enc=='si'?`, margen ${r.marg.toFixed(2)}`:'')],
+ const L1=[['Tamaño',`${r.ancho.toFixed(2)} × ${r.alto.toFixed(2)} ${isDisk()?'D':'c'}`+(r.enc=='si'?`, margen ${r.marg.toFixed(2)}`:'')],
   ['Cierre de masa  Σṁ',`${f(r.sum('m'))}   ${err.toFixed(1)} % del caudal`],
   ['Transitorio  dP/dt',euler?'no aplica con paso local':pot?'no aplica: campo fijo':`${f(r.dPx)} , ${f(r.dPy)}`],
   ['Circulación horaria  Γ',f(gh)]];
  const L2=r.enc=='si'?[
-  ['Cd del balance',f(r.cdVC,3)+'  vs '+cd.toFixed(3)+dif(r.cdVC,cd)],
+  [isDisk()?'Fuerza x del balance':'Cd del balance',f(r.cdVC,3)+'  vs '+cd.toFixed(3)+(isDisk()?' (−C_T)':'')+dif(r.cdVC,cd)],
   ['Cl del balance',f(r.clVC,3)+'  vs '+cl.toFixed(3)+dif(r.clVC,cl)],
   ['Cl de Kutta-Joukowski',f(kj,3)+dif(kj,cl)],
   euler?['Disipación ρT·Ds/Dt',f(r.en.Phi,4)+'  · D·U∞ '+(cd*.5*U*U*LR*U).toFixed(4)]
+   :pot&&isDisk()&&dskR?['Potencia del disco',f(-r.dis,4)+'  vs '+dskR.P.toFixed(4)+dif(-r.dis,dskR.P)]
    :pot?['Cierre de energía',f(r.dis,4)+'  debería anularse']
        :['Disipación',`balance ${f(r.dis,4)} · malla ${f(r.en.Phi,4)}`]]
   :[['Cuerpo dentro',r.enc=='parcial'?'solo en parte':'no'],
@@ -816,7 +1031,8 @@ function drawVC(){const el=$('vcp');el.hidden=$('vctabs').hidden=!$('vc').checke
  let nota='La diferencia entre el balance y la pared mide el error de discretización: baja al refinar la malla.';
  if(r.enc=='si'&&r.marg<.22)nota='Lados demasiado cerca del cuerpo, donde los gradientes son fuertes: sepáralos al menos ¼ de cuerda.';
  if(euler)nota=`Sin viscosidad: disipan choques y esquema · pₐ = presión absoluta · Pérdida de p₀ (por caudal): ${(100*r.p0l).toFixed(2)} % de p₀∞.`;
- if(pot)nota='Sin viscosidad, el arrastre y el cierre de energía valen cero: lo que se lee es error de muestreo.';
+ if(isDisk())nota=r.enc=='si'?(pot?`Disco dentro del volumen: la fuerza x es la que ejerce sobre el fluido (negativa en hélice); la energía que no cierra es su potencia.`:`Disco dentro del volumen: la fuerza x es la que el disco ejerce sobre el fluido, el empuje (negativa en hélice). Una pérdida de p₀ negativa es energía añadida.`):`El disco queda fuera del volumen: no hay fuerza aplicada dentro, y el balance debe dar cero.`;
+ if(pot&&!isDisk())nota='Sin viscosidad, el arrastre y el cierre de energía valen cero: lo que se lee es error de muestreo.';
  if(r.enc!='si')nota='Con el cuerpo fuera del volumen, la suma de cada columna debe anularse salvo error numérico.';
  if(r.cov<.995)nota='Parte de algún lado cae fuera del dominio calculado: las integrales de ese lado están incompletas.';
  // si la nota no cabe en el ancho del panel se reduce la letra
@@ -881,10 +1097,12 @@ function vcDrawA(h,r,f){const e=r.en,F9='9px Barlow,system-ui,sans-serif',B9='bo
  h.textAlign='left';
  // cierre
  const pc=v=>(100*Math.abs(v)/e.big).toFixed(1)+' %';
- const L=[['Cierre de la energía cinética',`residuo ${f(e.resK)}  (${pc(e.resK)}`+(euler||pot?' del mayor término)':'): disipación numérica')+(e.mC&&Math.abs(e.mC)>.01*e.big?` · sin p₀Σṁ = ${f(e.mC)}`:'')],
+ const dE=pot&&isDisk()&&dskR&&vcRes&&vcRes.enc=='si';   // disco dentro: lo que no cierra es su potencia
+ const L=[dE?['Potencia del disco',`${f(-e.resK)} (impuesta J·Q = ${f(dskR.P)}): ${dskR.P<0?'la extrae de la corriente':'la aporta a la corriente'}`]:['Cierre de la energía cinética',`residuo ${f(e.resK)}  (${pc(e.resK)}`+(euler||pot?' del mayor término)':'): disipación numérica')+(e.mC&&Math.abs(e.mC)>.01*e.big?` · sin p₀Σṁ = ${f(e.mC)}`:'')],
   euler?['Cierre de la energía interna',`residuo ${f(e.resI)}  (${pc(e.resI)})`]
    :pot?['Energía interna','no interviene: sin viscosidad ni compresibilidad']:['Energía interna','su flujo de salida se deduce: −p∇·v + φᵥ'],
   euler?['Disipación y arrastre',`ρT·Ds/Dt = ${f(e.Phi)} (${(100*e.fs).toFixed(0)} % choques) · T∞Ṡ ${f(e.TS)} · D·U∞ ${f(e.DU)}`+(U>1.2&&e.TS<.7*e.DU?'; resto: ondas':'')]
+   :pot&&isDisk()?['Disipación y fuerza','disipación nula; la fuerza es la del disco, J·D, sin pérdidas']
    :pot?['Disipación y arrastre','nulos: paradoja de d’Alembert']
    :['Disipación y arrastre',`φᵥ = ${f(e.Phi)} = ${(100*e.Phi/(e.DU||1)).toFixed(0)} % de D·U∞ = ${f(e.DU)}; el resto, déficit de la estela`]];
  L.forEach(([a,b],i)=>{const y=216+i*12.5;h.font=F9;h.fillStyle='#5a748c';h.fillText(a,14,y);h.fillStyle='#14263a';h.fillText(b,150,y)});
@@ -904,7 +1122,8 @@ function vcDrawS(h,r,f){const e=r.en,F8='8px Barlow,system-ui,sans-serif',B8='bo
    :[{v:Math.max(0,e.Phi),lab:'Disipación φᵥ',col:VCC.dis}];
  if(euler)ex.unshift({v:comp,lab:'Compresión p∇·v',col:VCC.rev});
  const sIn=src.reduce((a,q)=>a+q.v,0)+expn,sOut=out.reduce((a,q)=>a+q.v,0)+ex.reduce((a,q)=>a+q.v,0),rk=sIn-sOut;
- if(rk>tiny)out.push({v:rk,lab:'Residuo',col:VCC.res,dash:1,nota:(!euler&&!pot)?'disip. numérica':''});else if(rk<-tiny)src.push({v:-rk,lab:'Residuo',col:VCC.res,dash:1});
+ const dE2=pot&&isDisk()&&vcRes&&vcRes.enc=='si';
+ if(rk>tiny)out.push({v:rk,lab:dE2?'Disco: extrae':'Residuo',col:dE2?'#ffb000':VCC.res,dash:dE2?0:1,nota:(!euler&&!pot)?'disip. numérica':''});else if(rk<-tiny)src.push({v:-rk,lab:dE2?'Disco: aporta':'Residuo',col:dE2?'#ffb000':VCC.res,dash:dE2?0:1});
  const iIn=ex.reduce((a,q)=>a+q.v,0),oI=pot?0:e.outI,iout=[];
  if(oI>tiny)iout.push({v:oI,lab:'Sale ρe',col:VCC.fli,nota:e.deduc?'deducido':''});
  let ri=iIn-expn-Math.max(0,oI)+(oI<-tiny?-oI:0);
@@ -954,6 +1173,7 @@ function vcDrawS(h,r,f){const e=r.en,F8='8px Barlow,system-ui,sans-serif',B8='bo
   h.font=F8;h.fillStyle='#14263a';h.fillText(t+':  '+f(v),28,ly);ly+=11}
  h.font=F8;h.fillStyle='#5a748c';
  h.fillText(euler?`Disipación ${f(e.Phi)} · T∞Ṡ por el contorno ${f(e.TS)} · D·U∞ ${f(e.DU)} · residuos ${f(e.resK)} / ${f(e.resI)}`
+  :pot&&isDisk()&&vcRes&&vcRes.enc=='si'?'Sin disipación: la diferencia entre la energía que entra y la que sale es la potencia del disco, J·Q.'
   :pot?'Sin disipación ni intercambio: el flujo de energía cinética y la potencia de presión se compensan (Bernoulli).'
   :`φᵥ = ${f(e.Phi)} · D·U∞ = ${f(e.DU)} · residuo de la cinética ${f(e.resK)}`,14,269)}
 
@@ -1051,6 +1271,7 @@ function drawBR(){const el=$('brp');el.hidden=!$('br').checked;if(el.hidden)retu
  const fin={remanso:'remanso',cuerpo:'pared',dominio:'borde de la vista'},
   wm=Q=>Q.val.reduce((a,o)=>Math.max(a,Math.abs(o.w)),0),k0=euler?'P0':'C0';
  const chk=[['Extremos',`A: ${fin[L.finA]} · B: ${fin[L.finB]}`],
+  isDisk()?['Cambio de p₀, A → B',`${f(euler?e[2].C0s-e[0].C0s:e[2].C0-e[0].C0,3)} q∞ (salto del disco: ${f((dpJ()/(.5*U*U)),3)} q∞)`]:
   [euler?'Pérdida de p₀ (isentrópica)':'Pérdida de p₀, A → B',euler?`${f(100*(e[0].P0-e[2].P0),2)} % de p₀∞`:`${f(e[0].C0-e[2].C0)} q∞`],
   ['|ω| máx. en la línea',`${f(wm(L),2)} U∞/c`]];
  if(L2){const a=L2.val[L2.iS];chk.push(['Línea 2, en su punto',euler?`p₀/p₀∞ = ${f(a.P0,3)}`:`p₀ = ${f(a.C0)} q∞`]);
@@ -1060,17 +1281,118 @@ function drawBR(){const el=$('brp');el.hidden=!$('br').checked;if(el.hidden)retu
  const nota=[];
  if(brHist&&brHist.d>.005)nota.push(['#b4232c','El campo aún cambia: Bernoulli estacionario no vale (falta ∂φ/∂t), o la solución no ha convergido.']);
  if(L.finB=='remanso'||L.finA=='remanso')nota.push(['#14263a','La línea llega a un punto de remanso: allí la presión estática iguala a la total (tubo de Pitot).']);
- nota.push(['#5a748c',pot?'Flujo potencial: irrotacional y sin viscosidad, p₀ es la misma en todo el dominio.'
+ if(isDisk())nota.push(['#5a748c','Disco actuador: p₀ salta en el disco lo que este añade o extrae por unidad de volumen; a cada lado se conserva.']);
+ nota.push(['#5a748c',pot&&isDisk()?'Flujo potencial: irrotacional a cada lado de las láminas que limitan la estela; dentro de ella p₀ difiere en el salto del disco.':pot?'Flujo potencial: irrotacional y sin viscosidad, p₀ es la misma en todo el dominio.'
   :euler?'La p₀ incompresible deja de ser constante al crecer el Mach (error ≈ M²/4); la isentrópica solo cae en los choques.'
   :'p₀ solo se pierde donde actúa la viscosidad: capa límite y estela. Fuera de ellas, Bernoulli vale.']);
  if(L2&&!euler)nota.push(['#5a748c','Entre líneas distintas Bernoulli solo vale si el flujo es irrotacional (Crocco: ∇p₀ = ρ V × ω).']);
  let ny=252;for(const[c,t]of nota.slice(0,3)){h.font=F8;h.fillStyle=c;h.fillText(t,14,ny);ny+=10}}
 $('br').onchange=()=>{brHist=null};
-$('dbr').onclick=()=>{const R=brCompute();if(!R||!R[0]){alert('Activa «Bernoulli» y haz clic en el flujo para trazar una línea de corriente.');return}
+$('dbr').onclick=()=>{if(!dlOk().dbr)return;const R=brCompute();if(!R||!R[0])return;
  const c=Math.cos(al),s_=Math.sin(al),rows=[];
  R.forEach((L,n)=>{if(!L)return;L.pts.forEach((q,i)=>{const xi=(q[0]-OX)/S,et=(OY-q[1])/S,x=xi*c-et*s_,y=xi*s_+et*c,o=L.val[i];
   rows.push([n+1,L.s[i],xc(x),y/LR,o.V,o.Cp,o.Cq,o.C0,o.w,euler?o.M:'',euler?o.P0:'',euler?o.C0s:''])})});
  csv('aerodidactica_'+slug()+'_bernoulli.csv',['linea','s_c','x_c','y_c','V_Uinf','Cp','q_qinf','p0_incomp_qinf','vorticidad_c_Uinf','Mach','p0_isen_p0inf','p0_isen_qinf'],rows)};
+
+// ---- Corte lineal ------------------------------------------------------------
+// Segmento AB dibujado con dos clics; a lo largo de el se muestrea el campo (bilineal, el mismo muestreo que el volumen de
+// control y Bernoulli; en el disco potencial, la solucion exacta) y se representa la variable elegida. La descarga lleva
+// todas las variables del solver. u y v son las componentes en los ejes de la corriente incidente (u en la direccion de U∞).
+// Los clics de la animacion van a la ultima herramienta de clic que se activo (volumen de control, Bernoulli o corte);
+// un volumen de control o un segmento a medio dibujar se terminan antes.
+const clkT={vc:0,br:0,lc:0};let clkN=0;
+for(const id of['vc','br','lc'])$(id).addEventListener('change',()=>{if($(id).checked)clkT[id]=++clkN});
+function lcOwns(){if(!$('lc').checked)return false;if(lcA&&!lcDone)return true;if($('vc').checked&&vcA&&!vcDone)return false;
+ return clkT.lc>=Math.max($('vc').checked?clkT.vc:-1,$('br').checked?clkT.br:-1)}
+const lcLn=()=>shape=='cyl'||shape=='disk'?'D':shape=='proj'?'L':'c';
+// [rotulo, valor de la corriente libre, solo Euler (1), no en Euler (2), no en potencial (3)]
+const LCV={Cp:['Cp = (p − p∞)/q∞',0],V:['|V|/U∞',1],u:['u/U∞',1],v:['v/U∞',0],C0:['Cp₀ = (p₀ − p∞)/q∞',1,2],w:['ωL/U∞',0,3],
+ M:['Mach local',1,1],pp:['p/p∞',1,1],r:['ρ/ρ∞',1,1],T:['T/T∞',1,1],T0:['T₀/T₀∞',1,1],P0:['p₀/p₀∞ (isentrópica)',1,1],s:['(s − s∞)/c_v',0,1]};
+const lcAvail=k=>{const r=LCV[k][2];return r==1?euler:r==2?!euler:r==3?!pot:true};
+let lcUIk='';
+function lcUI(){const key=euler+'|'+pot;$('lcbox').hidden=!$('lc').checked;if(key==lcUIk)return;lcUIk=key;
+ for(const o of $('lcv').options)o.disabled=!lcAvail(o.value);if(!lcAvail($('lcv').value))$('lcv').value='Cp'}
+function lcVal(q){const V2=q.u*q.u+q.v*q.v,qi=.5*U*U,o={Cp:q.p/qi,V:Math.sqrt(V2)/U,u:q.u/U,v:q.v/U,w:pot?0:q.w*LR/U};
+ if(euler){const g1=(GM-1)/2,pa=q.p+1/GM,r=q.r,M2=V2/(GM*pa/r),Ti=1+g1*U*U;
+  o.M=Math.sqrt(M2);o.pp=GM*pa;o.r=r;o.T=GM*pa/r;o.T0=o.T*(1+g1*M2)/Ti;o.P0=o.pp*Math.pow((1+g1*M2)/Ti,GM/(GM-1));o.s=Math.log(GM*pa/Math.pow(r,GM))}
+ else o.C0=o.Cp+V2/(U*U);
+ return o}
+function lcCompute(){if(!$('lc').checked||!VCF||!lcDone||!lcA||!lcB){lcRes=null;return null}
+ const n=401,dx=lcB[0]-lcA[0],dy=lcB[1]-lcA[1],len=Math.hypot(dx,dy)/S/LR;if(len<1e-6){lcRes=null;return null}
+ const pts=[],s_=[],val=[];let valid=0;
+ for(let k=0;k<n;k++){const t=k/(n-1),px=lcA[0]+t*dx,py=lcA[1]+t*dy,q=vcSmp(px,py),o=q?lcVal(q):null;
+  pts.push([px,py]);s_.push(t*len);val.push(o);if(o)valid++}
+ return lcRes={pts,s:s_,val,len,valid,n}}
+function lcDraw(){if(!$('lc').checked){lcRes=null;return}lcCompute();g.save();
+ const C='#00e5ff',H_='rgba(16,22,30,.9)',mk=(q,t)=>{g.fillStyle=C;g.strokeStyle=H_;g.lineWidth=1;g.beginPath();g.arc(q[0],q[1],3,0,7);g.fill();g.stroke();
+  g.font='bold 9px Barlow,sans-serif';const tw=g.measureText(t).width;let tx=q[0]+5,ty=q[1]-5;if(tx+tw>W-2)tx=q[0]-tw-5;if(ty<9)ty=q[1]+12;
+  g.lineWidth=2.4;g.strokeText(t,tx,ty);g.fillText(t,tx,ty)};
+ if(lcA&&lcDone&&lcB){g.beginPath();g.moveTo(...lcA);g.lineTo(...lcB);g.strokeStyle=H_;g.lineWidth=3.2;g.stroke();g.strokeStyle=C;g.lineWidth=1.4;g.stroke();
+  mk(lcA,'A');mk(lcB,'B')}
+ else if(lcA)mk(lcA,'A');
+ g.restore()}
+function drawLC(){const el=$('lcp');el.hidden=!$('lc').checked;lcUI();if(el.hidden)return;
+ const h=el.getContext('2d');h.setTransform(2,0,0,2,0,0);h.fillStyle='#fff';h.fillRect(0,0,480,278);
+ const F8='8px Barlow,system-ui,sans-serif',B8='bold 8.5px Barlow,system-ui,sans-serif',Ln=lcLn(),k=$('lcv').value,
+  lab=k=='w'?'ω'+Ln+'/U∞':LCV[k][0],ref=LCV[k][1],R=lcRes;
+ h.font='bold 9.5px Barlow,system-ui,sans-serif';h.fillStyle='#0a6fb5';h.fillText('CORTE LINEAL',14,15);const tw0=h.measureText('CORTE LINEAL').width;h.font='bold 9.5px Barlow,system-ui,sans-serif';h.fillStyle='#14263a';h.fillText('·  '+lab,14+tw0+6,15);
+ if(!R){h.fillStyle='#14263a';h.font='11px Barlow,system-ui,sans-serif';
+  const otro=$('vc').checked&&vcA&&!vcDone?'al volumen de control, que está a medio dibujar':lcOwns()?'':($('br').checked&&clkT.br>clkT.lc?'a Bernoulli':'al volumen de control');
+  h.fillText(otro?'Los clics van ahora '+otro+'.':lcA&&!lcDone?'Haz un segundo clic para fijar el extremo B.':'Haz dos clics sobre la animación: el primero fija el extremo A y el segundo el B.',16,44);
+  h.fillStyle='#5a748c';h.font='10px Barlow,system-ui,sans-serif';
+  h.fillText(otro?'Desmarca y vuelve a marcar «Corte lineal» para que los clics vengan aquí.':'Un tercer clic empieza un segmento nuevo. La variable se elige en «Variable del corte».',16,62);return}
+ const f=x=>!isFinite(x)?'—':Math.abs(x)>=100?x.toFixed(1):Math.abs(x)>=10?x.toFixed(2):Math.abs(x)<5e-4?'0':x.toFixed(3),
+  y_=R.val.map(o=>o?o[k]:null);
+ // ---- grafica ----
+ const x0=44,x1=466,y0=30,y1=146;let lo=Infinity,hi=-Infinity;
+ for(const v of y_)if(v!=null&&isFinite(v)){if(v<lo)lo=v;if(v>hi)hi=v}
+ if(!isFinite(lo)){lo=ref-1;hi=ref+1}
+ if(ref!=null){lo=Math.min(lo,ref);hi=Math.max(hi,ref)}
+ if(hi-lo<1e-9){const d=Math.max(1e-3,.05*Math.abs(hi));lo-=d;hi+=d}
+ const pad=.07*(hi-lo);lo-=pad;hi+=pad;
+ const X_=s=>x0+(x1-x0)*s/R.len,Y_=v=>y1-(y1-y0)*(v-lo)/(hi-lo);
+ const nice=r=>{const e=Math.pow(10,Math.floor(Math.log10(r/4))),m=r/4/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
+ h.strokeStyle='#d7e1ea';h.lineWidth=.6;h.strokeRect(x0,y0,x1-x0,y1-y0);h.font=F8;h.fillStyle='#5a748c';h.textAlign='right';
+ const st=nice(hi-lo),dd=Math.max(0,-Math.floor(Math.log10(st)+1e-9));for(let j=Math.ceil(lo/st-1e-9);j*st<=hi+1e-12;j++){const v=j*st,Y=Y_(v);h.fillText((Math.abs(v)<st*1e-6?0:v).toFixed(dd),x0-4,Y+3);h.beginPath();h.moveTo(x0,Y);h.lineTo(x1,Y);h.strokeStyle='#eef3f7';h.stroke()}
+ h.textAlign='center';const sx=nice(R.len),dx_=Math.max(0,-Math.floor(Math.log10(sx)+1e-9));for(let j=0;j*sx<=R.len+1e-9;j++)h.fillText((j*sx).toFixed(dx_),X_(j*sx),y1+10);
+ h.fillText('distancia desde A, s/'+Ln,(x0+x1)/2,y1+20);
+ h.font=B8;h.fillStyle='#0a8fb0';h.fillText('A',x0,y0-4);h.fillText('B',x1,y0-4);h.font=F8;
+ if(ref!=null&&ref>lo&&ref<hi){h.strokeStyle='#8aa0b4';h.setLineDash([3,3]);h.lineWidth=.8;h.beginPath();h.moveTo(x0,Y_(ref));h.lineTo(x1,Y_(ref));h.stroke();h.setLineDash([]);
+  h.textAlign='left';h.fillStyle='#8aa0b4';h.fillText('corriente libre',x0+3,Y_(ref)-3)}
+ h.strokeStyle='#0a6fb5';h.lineWidth=1.6;h.beginPath();let up=false;
+ y_.forEach((v,i)=>{if(v==null||!isFinite(v)){up=false;return}const X=X_(R.s[i]),Y=Y_(v);up?h.lineTo(X,Y):h.moveTo(X,Y);up=true});h.stroke();
+ // ---- tabla ----
+ const ok=y_.map((v,i)=>[v,R.s[i]]).filter(q=>q[0]!=null&&isFinite(q[0]));
+ const mn=ok.reduce((a,q)=>q[0]<a[0]?q:a,[Infinity,0]),mx=ok.reduce((a,q)=>q[0]>a[0]?q:a,[-Infinity,0]),
+  avg=ok.length?ok.reduce((a,q)=>a+q[0],0)/ok.length:NaN,vA=y_[0],vB=y_[y_.length-1];
+ const cols=[['en A',vA],['en B',vB],['B − A',vA!=null&&vB!=null?vB-vA:NaN],['mínimo',mn[0]],['máximo',mx[0]],['media',avg]];
+ let ty=176;h.textAlign='right';cols.forEach(([t,v],i)=>{const x=96+i*68;h.font=F8;h.fillStyle='#5a748c';h.fillText(t,x,ty);h.font=B8;h.fillStyle='#14263a';h.fillText(v==null?'—':f(v),x,ty+12)});
+ h.font=F8;h.fillStyle='#5a748c';h.fillText('s = '+f(mn[1]),96+3*68,ty+23);h.fillText('s = '+f(mx[1]),96+4*68,ty+23);
+ h.textAlign='left';
+ // ---- segmento y lectura ----
+ const c=Math.cos(al),s_=Math.sin(al),B_=q=>{const xi=(q[0]-OX)/S,et=(OY-q[1])/S;return[xc(xi*c-et*s_),(xi*s_+et*c)/LR]},a=B_(lcA),b=B_(lcB),
+  ang=Math.atan2(-(lcB[1]-lcA[1]),lcB[0]-lcA[0])*180/Math.PI,fuera=100*(1-R.valid/R.n);
+ const nota={Cp:'Cp = 0 en la corriente libre; Cp = 1 en un punto de remanso incompresible.',V:'Vale 1 en la corriente libre y 0 en un remanso.',
+  u:'Componente en la dirección de la corriente incidente.',v:'Componente normal a la corriente incidente, positiva hacia arriba.',
+  C0:'Constante a lo largo de cualquier línea si el flujo es ideal e irrotacional; baja donde hay pérdidas viscosas.',
+  w:'Nula fuera de la capa límite y la estela; en potencial vale 0 por construcción.',M:'M = 1 separa el flujo subsónico del supersónico.',
+  pp:'Salta al cruzar un choque. Lejos de un cuerpo supersónico, proa, expansión y cola forman la onda en N.',r:'Salta al cruzar un choque; en incompresible valdría 1 en todo el campo.',
+  T:'Sube al frenarse el flujo: en el remanso vale 1 + (γ − 1)/2·M∞².',T0:'Se conserva en flujo estacionario adiabático, también a través de los choques.',
+  P0:'Se conserva en flujo isentrópico; cae al cruzar un choque.',s:'Nula en flujo isentrópico; crece al cruzar un choque y con la disipación numérica.'}[k];
+ const orig=shape=='disk'?'el centro del disco':shape=='cyl'?'el punto delantero del cilindro':shape=='proj'?'la punta del proyectil':'el borde de ataque';
+ const lines=[[`A = (${f(a[0])}, ${f(a[1])}),  B = (${f(b[0])}, ${f(b[1])}) en ejes del cuerpo, en ${Ln} y con origen en ${orig}`,'#14263a'],
+  [`Longitud del segmento: ${f(R.len)} ${Ln}  ·  inclinación: ${f(ang)}° respecto a la corriente incidente`,'#14263a'],[nota,'#0a6fb5']];
+ if(fuera>.5)lines.push([`El ${f(fuera)} % del segmento cae dentro del cuerpo o fuera de la vista: ahí la curva se interrumpe.`,'#b5651d']);
+ lines.push(['La descarga «corte lineal» incluye todas las variables del solver en los '+R.valid+' puntos válidos del segmento.','#5a748c']);
+ let ly=214;for(const[t,col]of lines){h.font=F8;h.fillStyle=col;h.fillText(t,14,ly);ly+=12}}
+$('dlc').onclick=()=>{if(!dlOk().dlc)return;const R=lcRes;if(!R)return;
+ const Ln=lcLn(),c=Math.cos(al),s_=Math.sin(al),
+  K=euler?['Cp','V','u','v','w','M','pp','r','T','T0','P0','s']:pot?['Cp','V','u','v','C0']:['Cp','V','u','v','C0','w'],
+  N_={Cp:'Cp',V:'V_Uinf',u:'u_Uinf',v:'v_Uinf',C0:'p0_incomp_qinf',w:'vorticidad_'+Ln+'_Uinf',M:'Mach',pp:'p_pinf',r:'rho_rhoinf',T:'T_Tinf',T0:'T0_T0inf',P0:'p0_isen_p0inf',s:'s_menos_sinf_cv'},
+  rows=[];
+ R.val.forEach((o,i)=>{if(!o)return;const q=R.pts[i],xi=(q[0]-OX)/S,et=(OY-q[1])/S;rows.push([R.s[i],xc(xi*c-et*s_),(xi*s_+et*c)/LR,...K.map(k=>o[k])])});
+ csv('aerodidactica_'+slug()+'_corte.csv',['s_'+Ln,'x_'+Ln,'y_'+Ln,...K.map(k=>N_[k])],rows)};
+$('lc').addEventListener('change',()=>{if(!$('lc').checked)lcRes=null;lcUI()});
 
 // dibujo del rectangulo y de los perfiles de velocidad sobre cada lado
 function vcDraw(){if(!$('vc').checked)return;const R=vcRect();if(!R)return;
@@ -1217,7 +1539,7 @@ function drawAI(){const el=$('aip');el.hidden=!aiOn();if(el.hidden)return;
  R(aiH.map(q=>[sv(q),q[3]]),'#0a5fc0');R(aiH.map(q=>[sv(q),q[4]-q[3]]),'#d0103a');R(aiH.map(q=>[sv(q),q[4]]),'#7a8796');
  h.fillStyle='#14263a';h.font='8px Barlow,system-ui,sans-serif';h.fillText('s = 2Ut/c (semicuerdas recorridas)',70,146);h.fillText('s = 2Ut/c',340,146)}
 $('ai').onchange=()=>{aiH=[];rcVis();if(!euler&&!pot){if(sw)$('sw').onclick();pol=null;reset()}};
-$('dai').onclick=()=>{if(aiH.length<3)return;const A=aiFit(),te=aiTE();
+$('dai').onclick=()=>{if(!dlOk().dai)return;if(aiH.length<3)return;const A=aiFit(),te=aiTE();
  csv('arranque_'+slug()+'.csv',['t_U_c','s_2Ut_c','Cl','Cd','Gamma_cerca','Gamma_lejano','Gamma_estela','Cl_Wagner_ajustado','dist_vortice_c'],
   aiH.map(q=>{const s_=2*q[0]*U/LR;return[q[0]*U/LR,s_,q[1],q[2],q[3],q[4],q[4]-q[3],A!=null?A*wagner(s_):'',q[5]==null?'':((q[5]-te[0])*Math.cos(al)+(q[6]-te[1])*Math.sin(al))/LR]}))};
 // Puntos criticos del campo de velocidad: remanso y separacion en la pared, vortices y sillas en el fluido
@@ -1226,7 +1548,7 @@ function critPts(vx,vy,P){const out=[];
  const ut=i=>{const f=M.wall[i];return u[i]*f.ex+v[i]*f.ey};
  // con el cilindro girando la velocidad junto a la pared no se anula: los remansos se separan de la
  // superficie y se detectan en el fluido, con el indice de Poincare
- if(!omg())for(let i=0;i<ni;i++){const k=(i+1)%ni,a=ut(i),b=ut(k);
+ if(!omg()&&!DSK)for(let i=0;i<ni;i++){const k=(i+1)%ni,a=ut(i),b=ut(k);
   if(a*b<0){const w=a/(a-b),A=P[i],B=P[(i+1)%ni],C=P[(i+2)%ni];
    const x1=(A[0]+B[0])/2,y1=(A[1]+B[1])/2,x2=(B[0]+C[0])/2,y2=(B[1]+C[1])/2;
    // sin viscosidad (potencial y Euler) no hay separacion de capa limite: todo cambio de signo es un punto de remanso
@@ -1264,7 +1586,7 @@ function drawCrit(pts){const C={rem:'#17b26a',sep:'#f08a00',vor:'#2563eb',sil:'#
   g.fillStyle='#fff';g.fillText(lb,x+9,H-24);x+=g.measureText(lb).width+22}}
 function extras(c,s){
  const P=look.P;
- vcDraw();brDraw();
+ vcDraw();brDraw();lcDraw();
  if($('gc').checked){const j=Math.round(+$('rc').value*(nj-1)),q=[];
   for(let i=0;i<ni;i++){const k=(i+1)%ni;q.push([(X[j][i]+X[j][k]+X[j+1][i]+X[j+1][k])/4,(Y[j][i]+Y[j][k]+Y[j+1][i]+Y[j+1][k])/4])}
   let G=0;g.strokeStyle='#ffd400';g.lineWidth=1.5;g.beginPath();
@@ -1278,10 +1600,11 @@ function extras(c,s){
  if($('cp2').checked)drawCrit(critPts(critU,critV,P));
  if(tracerOn())for(const q of srcPts){g.fillStyle='#e0103a';g.beginPath();g.arc(q[0],q[1],2.6,0,7);g.fill();
   g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=.8;g.stroke()}
- aiDraw(c,s);drawPolar();drawBL();drawSeries();drawVC();drawBR();drawAI();
+ aiDraw(c,s);drawPolar();drawBL();drawSeries();drawVC();drawBR();drawTC();drawLC();drawAI();
  if(sw){g.fillStyle='#fff';g.font='10px Barlow,sans-serif';g.fillText(`Calculando polar: α = ${-4+2*sw.i}° (${sw.i+1}/13)`,8,14)}}
 let vcA=null,vcB=null,vcDone=false,VCF=null,vcPrev=null,vcRes=null;
 let brS=[],brHist=null,brRes=null;
+let lcA=null,lcB=null,lcDone=false,lcRes=null;
 let code='2412',slip=true,shape='naca',XO=-.25,LR=1;
 const xc=x=>(x-XO)/LR;
 function body(n){
@@ -1294,6 +1617,9 @@ function body(n){
  if(shape=='diam'){const t=+$('td').value/100,m=n/2;
   for(let k=0;k<=m;k++){const a=k/m,tau=a<.5?2*a:2*a-1,x=(a<.5?1:.5)-.25*(1-Math.cos(Math.PI*tau));P[k]=[x-.25,t*Math.min(x,1-x)]}
   for(let k=1;k<m;k++)P[n-k]=[P[k][0],-P[k][1]];return P}
+ // disco actuador: la placa plana de espesor 1 % girada 90 grados, centrada en el origen y perpendicular a la corriente.
+ // El punto k de la cara de aguas arriba (x<0) esta enfrente del n-k de la de aguas abajo: las caras i y n-1-i forman pareja
+ if(shape=='disk'){const r=.005;XO=0;for(let k=0;k<n;k++){const a=2*Math.PI*k/n,x=(1+Math.cos(a))/2,d=Math.min(x,1-x,r),y=Math.sqrt(Math.max(0,d*(2*r-d)));P.push([-(k<=n/2?y:-y),x-.5])}return P}
  if(shape=='plate'){const r=+$('tp').value/200;for(let k=0;k<n;k++){const a=2*Math.PI*k/n,x=(1+Math.cos(a))/2,d=Math.min(x,1-x,r),y=Math.sqrt(Math.max(0,d*(2*r-d)));P.push([x-.25,k<=n/2?y:-y])}return P}
  // proyectil: base plana con esquina redondeada, cuerpo recto y ojiva tangente
  const h=+$('dp2').value/2,l=+$('ln').value,rb=.3*h,R=(h*h+l*l)/(2*h),Q=[[1,0]];
@@ -1306,12 +1632,19 @@ function body(n){
   P[k]=[Q[i-1][0]+f*(Q[i][0]-Q[i-1][0])-.25,Math.max(0,Q[i-1][1]+f*(Q[i][1]-Q[i-1][1]))]}
  for(let k=1;k<n/2;k++)P[n-k]=[P[k][0],-P[k][1]];
  return P}
-function geomUI(){shape=$('shape').value;
- for(const k of['naca','plate','diam','cyl','proj'])$('g'+k).hidden=k!=shape;
- $('al').parentNode.hidden=shape=='cyl';$('sw').disabled=shape=='cyl';
+function geomUI(){shape=$('shape').value;view();
+ for(const k of['naca','plate','diam','cyl','proj','disk'])$('g'+k).hidden=k!=shape;
+ $('al').parentNode.hidden=shape=='cyl'||shape=='disk';$('sw').disabled=shape=='cyl'||shape=='disk';
+ diskUI();
  for(const[i,t]of[['tp',$('tp').value+' %'],['td',$('td').value+' %'],['dc',$('dc').value],['dp2',$('dp2').value],['ln',$('ln').value]])$(i).parentNode.querySelector('b').textContent=t;
  if(typeof omUI=='function')omUI()}
-function newGeom(){if(sw)$('sw').onclick();pol=null;sel=null;geomUI();if(shape=='cyl'){$('al').value=0;read()}reset()}
+// al entrar en el disco se guardan el Mach y las casillas que este desactiva, y al salir se recuperan
+let preDisk=null;
+function newGeom(){if(sw)$('sw').onclick();pol=null;sel=null;
+ if($('shape').value=='disk'&&!preDisk)preDisk={mach:$('mach').value,ck:['fr','gp','bc'].map(id=>$(id).checked)};
+ geomUI();
+ if(shape!='disk'&&preDisk){$('mach').value=preDisk.mach;['fr','gp','bc'].forEach((id,i)=>{if(!$(id).disabled)$(id).checked=preDisk.ck[i]});preDisk=null;read()}
+ if(shape=='cyl'||shape=='disk'){$('al').value=0;if(shape=='disk'&&+$('mach').value>.5)$('mach').value=.3;read()}reset()}
 for(const i of['shape','tp','td','dc','dp2','ln'])$(i)[i=='shape'?'onchange':'oninput']=newGeom;
 // Cilindro giratorio. om = OmegaR/U, positivo en sentido horario (sustentacion hacia arriba con la
 // corriente hacia +x, como la circulacion horaria de toda la herramienta). En Navier-Stokes con pared
@@ -1326,7 +1659,70 @@ function omUI(){const sinEfecto=euler||(!pot&&slip);$('om').disabled=sinEfecto;
  $('omnote').textContent=sinEfecto?'Sin efecto aquí: sin viscosidad la pared no arrastra el fluido, y la circulación sigue siendo nula (Kelvin).':
   (pot?'Idealización: circulación Γ = 2πR·ΩR impuesta, como si el giro arrastrara el fluido sin pérdidas.':'')}
 $('om').oninput=()=>{omUI();potKey=''};
-const tw=k=>{if(slip)return f=>{const c=f.a,s=(u[c]*f.ex+v[c]*f.ey)/(1+Math.max(f.kap*f.dn,-.5));return s*(k?f.ey:f.ex)};
+// Disco actuador (Euler; el potencial esta mas abajo): placa permeable con salto de presion. dpJ = p(aguas abajo) - p(aguas arriba),
+// positivo en helice (el disco empuja el fluido hacia +x y le anade energia) y negativo en turbina
+const isDisk=()=>shape=='disk'&&(euler||pot);
+// descargas de datos: cada boton solo se habilita cuando su herramienta esta activa y tiene datos del caso actual;
+// si no, queda deshabilitado y su rotulo emergente dice que falta
+const DLW={dcp:'No disponible con el disco actuador: el disco es permeable y no tiene superficie sólida.',
+ dpol:'Calcula antes la polar («Calcular polar») para el caso actual.',
+ dbl:'Activa «Capa límite» (Navier-Stokes) y haz clic en el perfil.',
+ dts:'Deja avanzar el cálculo unos pasos.',
+ dai:'Activa «Arranque impulsivo» y deja avanzar el cálculo.',
+ dvc:'Activa «Volumen de control» y define el rectángulo con dos clics sobre la animación.',
+ dbr:'Activa «Bernoulli» y haz clic en el flujo para trazar una línea de corriente.',
+ dlc:'Activa «Corte lineal» y dibuja el segmento con dos clics sobre la animación.'};
+const dlOk=()=>({dcp:!isDisk(),
+ dpol:!!(pol&&pol.pts.length&&pol.key==key()),
+ dbl:!!($('bc').checked&&!slip&&sel!=null&&lastBL),
+ dts:chist.length>=3,
+ dai:!!(aiOn()&&aiH.length>=3),
+ dvc:!!($('vc').checked&&vcDone&&vcRes),
+ dbr:!!($('br').checked&&brRes&&brRes[0]),
+ dlc:!!($('lc').checked&&lcDone&&lcRes&&lcRes.valid>1)});
+function dlUpd(){const ok=dlOk();for(const id in DLW){const b=$(id),d=!ok[id],t=d?DLW[id]:'';
+ if(b.disabled!==d)b.disabled=d;if(b.title!==t)b.title=t}}
+const dCT=()=>Math.max(0,Math.min($('dm').value=='t'?.95:2,+$('dct').value));
+const dpJ=()=>($('dm').value=='t'?-1:1)*dCT()*.5*U*U;
+let DSK=null,dskR=null;
+function diskUI(){const t=$('dm').value=='t';$('dct').max=t?'0.95':'2';if(+$('dct').value>+$('dct').max)$('dct').value=$('dct').max;
+ $('dct').parentNode.querySelector('b').textContent=(+$('dct').value).toFixed(2);
+ // la capa limite tampoco aplica en potencial: se respeta esa otra razon al volver a una geometria normal
+ const d=shape=='disk';for(const id of['fr','gp'])$(id).disabled=d;
+ // el trazador pasivo se transporta por las caras de la malla, y el disco no tiene caras que lo atraviesen
+ for(const o of $('fld').options)if(o.value=='x')o.disabled=d;if(d&&$('fld').value=='x')$('fld').value='v';$('bc').disabled=d||pot;if(d)for(const id of['fr','gp','bc'])$(id).checked=false;
+ // el disco se estudia en regimen subsonico: por encima de M = 0,6 la estela de la helice se acerca a Mach 1
+ $('mach').max=d?'0.6':'3';if(d&&+$('mach').value>.6)$('mach').value=.6;
+ // el tubo de corriente solo existe en potencial, donde las lineas de corriente de las puntas se conocen de forma exacta
+ $('tc').disabled=!pot;if(!pot)$('tc').checked=false;$('tcctl').hidden=!(pot&&d&&$('tc').checked);
+ for(const id of['tci','tco'])$(id).parentNode.querySelector('b').textContent=tcD(id).toFixed(tcD(id)<10?1:0)+' D';
+ $('dnote').innerHTML=pot?'Disco de diámetro D = 1 que salta la presión total Δp₀ = C<sub>T</sub>·½ρU∞² con la velocidad continua. Toda la vorticidad está en las dos láminas libres que salen de sus puntas y limitan la estela (líneas discontinuas); su forma y su intensidad se calculan.'
+  :'Placa permeable de diámetro D = 1 y espesor 1 % de D: el caudal la atraviesa y la presión salta Δp = C<sub>T</sub>·½ρ∞U∞² (en las puntas, el salto se anula de forma gradual).'}
+$('dm').onchange=diskUI;$('dct').oninput=diskUI;$('tc').onchange=diskUI;for(const id of['tci','tco'])$(id).oninput=diskUI;
+// cambio de vista: lo que se guarda en pixeles (volumen de control, lineas de Bernoulli) conserva su posicion fisica
+$('zm').onchange=()=>{const P_=q=>q&&[(q[0]-OX)/S,(OY-q[1])/S],a=P_(vcA),b=P_(vcB),bs=brS.map(P_),la=P_(lcA),lb=P_(lcB);view();
+ const Q_=q=>q&&[OX+S*q[0],OY-S*q[1]];vcA=Q_(a);vcB=Q_(b);brS=bs.map(Q_);lcA=Q_(la);lcB=Q_(lb);vcPrev=null;brHist=null;probe=null;
+ for(const q of parts){q.x=Math.random()*W;q.y=Math.random()*H;q.age=0}lookup()};
+// medidas del disco y teoria de cantidad de movimiento (Rankine-Froude) con el C_T efectivamente aplicado
+let dskM=null,DSKW=-1,rfC={k:''};
+// teoria de cantidad de movimiento (Rankine-Froude) compresible: tubo de corriente 1D, isentropico fuera del disco, con el
+// mismo salto que impone el solver (J en cantidad de movimiento, J·u1 en energia). Tiende a la incompresible si M -> 0
+function rfTheory(M,CT,hel){const k=[M,CT,hel].join();if(rfC.k==k)return rfC.v;
+ const g=GM,pi=1/g,h0=1/(g-1)+M*M/2,J=(hel?1:-1)*CT*.5*M*M,bis=(f,a,b)=>{let fa=f(a);if(!(fa*f(b)<=0))throw 0;for(let i=0;i<60;i++){const m=(a+b)/2,fm=f(m);if(fa*fm<=0)b=m;else{a=m;fa=fm}}return(a+b)/2};
+ const st=u=>{const r=((g-1)*(h0-u*u/2)/(g*pi))**(1/(g-1));return[r,pi*r**g]};
+ const wake=u1=>{const[r1,p1]=st(u1),m=r1*u1,h2=h0+J/r1,Pm=m*u1+p1+J,f=r2=>g/(g-1)*(Pm-m*m/r2)/r2+.5*(m/r2)**2-h2,
+   r2=bis(f,.88*r1,1.14*r1),u2=m/r2,s2=(Pm-m*u2)/r2**g,rw=(pi/s2)**(1/g),uw=Math.sqrt(Math.max(0,2*(h2-g/(g-1)*pi/rw)));return[J-m*(uw-M),uw]};
+ let v=null;try{const u1=bis(u=>wake(u)[0],hel?M*1.0005:M*.45,hel?M*1.9:M*.9995);v={ud:u1/M,uw:wake(u1)[1]/M};if(!isFinite(v.ud+v.uw))v=null}catch(e){v=null}
+ rfC={k,v};return v}
+function diskMeas(){if(DSKW<0)DSKW=cellAt(6,0);const q=.5*U*U,T=dskR.T,P=dskR.P,ud=dskR.Q/dskR.A/U,hel=$('dm').value!='t',CT=Math.abs(T)/q,
+  uw=pot&&dskV?dskV.u6/U:DSKW>=0?u[DSKW]/U:NaN;
+ const a=hel?(Math.sqrt(1+CT)-1)/2:(1-Math.sqrt(Math.max(0,1-CT)))/2;
+ // en potencial (incompresible) la teoria es la clasica; en Euler, la compresible al Mach del calculo
+ const c=pot?{ud:hel?1+a:1-a,uw:Math.sqrt(Math.max(0,1+(hel?CT:-CT)))}:rfTheory(U,Math.round(CT*1e4)/1e4,hel)||{ud:NaN,uw:NaN};
+ dskM=hel?{hel,CT,ud,uw,udI:1+a,udT:c.ud,uwT:c.uw,eta:T*U/Math.max(1e-12,P),etaI:1/(1+a),etaT:1/c.ud,Pw:P/(q*U)}
+  :{hel,CT,ud,uw,udI:1-a,udT:c.ud,uwT:c.uw,a:1-ud,aI:a,aT:1-c.ud,CP:-P/(q*U),CPI:4*a*(1-a)*(1-a),CPT:CT*c.ud}}
+const tw=k=>{if(DSK){const a=k?v:u;return f=>.5*(a[f.a]+a[ni-1-f.a])}
+ if(slip)return f=>{const c=f.a,s=(u[c]*f.ex+v[c]*f.ey)/(1+Math.max(f.kap*f.dn,-.5));return s*(k?f.ey:f.ex)};
  const O=omg();return O?f=>wv(f,k,O):0};
 const dut=i=>{const f=M.wall[i];if(f.sharp)return 0;const t=g=>u[g.a]*g.ex+v[g.a]*g.ey;return(t(M.wall[(i+1)%ni])-t(M.wall[(i+ni-1)%ni]))/f.ds};
 $('wall').onchange=e=>{slip=e.target.value=='slip';omUI()};
@@ -1336,6 +1732,8 @@ function rcVis(){$('rcbox').hidden=!($('gc').checked||$('ai').checked)}
 $('gc').addEventListener('change',rcVis);
 $('sv').onchange=()=>{if(probe)probe.h=[]};
 function read(){
+ // el disco se estudia siempre de frente (su control de angulo esta oculto), aunque un enlace traiga otro angulo
+ if(typeof shape!='undefined'&&shape=='disk'&&+$('al').value)$('al').value=0;
  al=$('al').value*Math.PI/180;U=+$('U').value;nu=10**$('nu').value;if(euler)U=+$('mach').value;$('mv').textContent=(+$('mach').value).toFixed(2);
  const t=[$('al').value+'°',U.toFixed(2),nu.toExponential(1),RES[$('res').value].slice(0,2).join(' × ')];
  ['al','U','nu','res'].forEach((k,i)=>$(k).parentNode.querySelector('b').textContent=t[i])}
@@ -1372,8 +1770,9 @@ geomUI();// --- exportacion de imagen y datos
 const tangW=i=>{const k=(i+1)%ni,q=i<ni/2?-1:1,x=q*(X[0][k]-X[0][i]),y=q*(Y[0][k]-Y[0][i]),l=Math.hypot(x,y);return[x/l,y/l]};
 const cfW=i=>{if(euler||pot)return 0;const f=M.wall[i],t=tangW(i);return nu*f.g/Math.hypot(f.sx,f.sy)*(u[i]*t[0]+v[i]*t[1])/(.5*U*U)};
 const geomName=()=>({naca:'NACA '+code,plate:'placa plana, espesor '+$('tp').value+'% de la cuerda',diam:'perfil en diamante, espesor '+$('td').value+'% de la cuerda',
- cyl:'cilindro, D = '+$('dc').value+(omv()?', giro OmegaR/U = '+omv().toFixed(2)+(euler||(!pot&&slip)?' (sin efecto sin viscosidad)':pot?' (circulacion impuesta)':''):''),proj:'proyectil 2D, D/L = '+$('dp2').value+', ojiva = '+$('ln').value})[shape];
-const slug=()=>({naca:'naca'+code,plate:'placa',diam:'diamante',cyl:'cilindro',proj:'proyectil'})[shape];
+ cyl:'cilindro, D = '+$('dc').value+(omv()?', giro OmegaR/U = '+omv().toFixed(2)+(euler||(!pot&&slip)?' (sin efecto sin viscosidad)':pot?' (circulacion impuesta)':''):''),proj:'proyectil 2D, D/L = '+$('dp2').value+', ojiva = '+$('ln').value,
+ disk:'disco actuador, D = 1, '+($('dm').value=='t'?'turbina':'helice')+', C_T = '+dCT().toFixed(2)+(pot?' (laminas de vorticidad libres)':' (placa permeable)')})[shape];
+const slug=()=>({naca:'naca'+code,plate:'placa',diam:'diamante',cyl:'cilindro',proj:'proyectil',disk:'disco_'+($('dm').value=='t'?'turbina':'helice')})[shape];
 function metadata(){return['AeroDidactica - simulador didactico de flujo 2D',
  'Autoria: A. Navas Montilla, P. Valles Olivan (EUPT, Universidad de Zaragoza)',
  'Generado: '+new Date().toISOString().slice(0,19).replace('T',' '),
@@ -1395,17 +1794,17 @@ async function dl(name,blob){
 function csv(name,head,rows){const n=v=>typeof v=='number'?(Number.isFinite(v)?+v.toPrecision(8):''):v;
  dl(name,new Blob(['\ufeff'+metadata().map(l=>'# '+l).join('\n')+'\n'+head.join(',')+'\n'+
   rows.map(r=>r.map(n).join(',')).join('\n')+'\n'],{type:'text/csv;charset=utf-8'}))}
-$('dcp').onclick=()=>{const q=.5*U*U,visc=!euler&&!slip,r=[];
+$('dcp').onclick=()=>{if(!dlOk().dcp)return;const q=.5*U*U,visc=!euler&&!slip,r=[];
  for(let i=0;i<ni;i++){const k=(i+1)%ni;
   r.push([xc((X[0][i]+X[0][k])/2),(Y[0][i]+Y[0][k])/2/LR,p[M.wall[i].a]/q,visc?cfW(i):'',i<ni/2?'extrados':'intrados'])}
  r.sort((a,b)=>a[4].localeCompare(b[4])||a[0]-b[0]);
  csv('superficie_'+slug()+'.csv',['x_c','y_c','Cp','Cf','cara'],r)};
-$('dpol').onclick=()=>{if(!pol||!pol.pts.length)return;
+$('dpol').onclick=()=>{if(!dlOk().dpol)return;if(!pol||!pol.pts.length)return;
  csv('polar_'+slug()+'.csv',['alpha_deg','Cl','Cd','Cm_c4'],pol.pts.map(q=>[q[0],q[1],q[2],q[3]]))};
-$('dbl').onclick=()=>{if(!lastBL)return;const x=lastBL.x,e=x>0&&!euler?Math.sqrt(U*LR/(nu*x)):null;   // eta = y sqrt(U/(nu x)) con x, y en unidades fisicas
+$('dbl').onclick=()=>{if(!dlOk().dbl)return;if(!lastBL)return;const x=lastBL.x,e=x>0&&!euler?Math.sqrt(U*LR/(nu*x)):null;   // eta = y sqrt(U/(nu x)) con x, y en unidades fisicas
  csv('capalimite_'+slug()+'_x'+x.toFixed(2).replace('.','p')+'.csv',
   ['y_c','ut_U','eta'],lastBL.pts.map(q=>[q[1],q[0],e?q[1]*e:'']))};
-$('dts').onclick=()=>{if(!chist.length)return;const xl=euler?'iteracion':'t_U_c',
+$('dts').onclick=()=>{if(!dlOk().dts)return;if(!chist.length)return;const xl=euler?'iteracion':'t_U_c',
  pm=new Map((probe&&!probe.out?probe.h:[]).map(q=>[q[0],q[1]])),
  nm=probe&&!probe.out?'sonda_'+$('sv').value:'';
  csv('series_'+slug()+'.csv',[xl,'Cl','Cd'].concat(nm?[nm]:[]),
@@ -1426,14 +1825,15 @@ $('png').onclick=()=>{const S=2,pad=64*S,c2=document.createElement('canvas');
   h.fillText(line([md[6].replace('Angulo de ataque (grados)','alfa'),md[7],md[8],md[9]]),c2.width/2,y0+48*S)}
  c2.toBlob(b=>dl('aerodidactica_'+slug()+'_'+$('fld').value+'.png',b))};
 // configuracion en la direccion: permite compartir un caso concreto
-const CFG=['shape','naca','solver','mach','al','U','nu','res','wall','fld','tp','td','dc','dp2','ln','rc','sv','pk','vcv','om'],
- CHK=['sl','pt','dp','gp','ms','bc','gc','sd','cp2','vc','br','fx','ai','fr'];
-const cfgString=()=>CFG.map(i=>i+'='+encodeURIComponent($(i).value)).join('&')+'&k='+CHK.filter(i=>$(i).checked).join('.')+((vcDone&&vcA&&vcB)?'&vcr='+[vcA[0],vcA[1],vcB[0],vcB[1]].map(q=>q.toFixed(1)).join(','):'')+(brS.length?'&brs='+brS.map(q=>q.map(z=>z.toFixed(1)).join(',')).join(','):'');
+const CFG=['shape','naca','solver','mach','al','U','nu','res','wall','fld','tp','td','dc','dp2','ln','rc','sv','pk','vcv','om','dm','dct','zm','tci','tco','lcv'],
+ CHK=['sl','pt','dp','gp','ms','bc','gc','sd','cp2','vc','br','fx','ai','fr','tc','lc'];
+const cfgString=()=>CFG.map(i=>i+'='+encodeURIComponent($(i).value)).join('&')+'&k='+CHK.filter(i=>$(i).checked).join('.')+((vcDone&&vcA&&vcB)?'&vcr='+[vcA[0],vcA[1],vcB[0],vcB[1]].map(q=>q.toFixed(1)).join(','):'')+(brS.length?'&brs='+brS.map(q=>q.map(z=>z.toFixed(1)).join(',')).join(','):'')+((lcDone&&lcA&&lcB)?'&lcs='+[lcA[0],lcA[1],lcB[0],lcB[1]].map(q=>q.toFixed(1)).join(','):'');
 function applyCfg(q){try{const m=new URLSearchParams(q);if(![...m.keys()].length)return false;
  for(const i of CFG)if(m.has(i))$(i).value=m.get(i);
  if(m.has('k')){const on=new Set(m.get('k').split('.'));for(const i of CHK)$(i).checked=on.has(i)}
  if(m.has('brs')){const q=m.get('brs').split(',').map(Number);brS=[];for(let i=0;i+1<q.length&&brS.length<2;i+=2)if(isFinite(q[i])&&isFinite(q[i+1]))brS.push([q[i],q[i+1]]);brHist=null}
  if(m.has('vcr')){const q=m.get('vcr').split(',').map(Number);if(q.length==4&&q.every(isFinite)){vcA=[q[0],q[1]];vcB=[q[2],q[3]];vcDone=true;vcPrev=null}}
+ if(m.has('lcs')){const q=m.get('lcs').split(',').map(Number);if(q.length==4&&q.every(isFinite)){lcA=[q[0],q[1]];lcB=[q[2],q[3]];lcDone=true}}
  shape=$('shape').value;{const v=$('naca').value,er=nacaErr(v);code=er?'2412':v;if(er){$('naca').value=code;nacaMsg('El enlace pedía el NACA '+v+'. '+er+' Se usa el 2412.')}else nacaMsg('')}
  if(![...$('solver').options].some(o=>o.value==$('solver').value))$('solver').value='i';
  solverUI($('solver').value);
@@ -1487,8 +1887,8 @@ $('vtk').onclick=()=>{
  dl('aerodidactica_'+slug()+'_campo.vtk',
     new Blob([L.join('\n')+'\n'],{type:'application/octet-stream'}))};
 
-$('dvc').onclick=()=>{const r=vcCompute();
- if(!r){alert('Define antes un volumen de control con dos clics sobre la animación.');return}
+$('dvc').onclick=()=>{if(!dlOk().dvc)return;const r=vcCompute();
+ if(!r)return;
  const nom=['AB (abajo)','BC (derecha)','CD (arriba)','DA (izquierda)'],
   mag=[['flujo_masa','m'],['momento_x','mx'],['momento_y','my'],['energia_cinetica','ec'],
        ['presion_x','prx'],['presion_y','pry'],['viscoso_x','vxf'],['viscoso_y','vyf'],
@@ -1540,7 +1940,12 @@ parts=Array.from({length:1200},()=>({x:Math.random()*W,y:Math.random()*H,age:0,l
  draw(d);
  $('info').textContent=`Re = ${Math.round(U*LR/nu)}   |   Cl = ${cl.toFixed(2)}   |   Cd = ${cd.toFixed(3)}   |   D = ${(cd*.5*U*U*LR).toFixed(3)}, L = ${(cl*.5*U*U*LR).toFixed(3)}`+cmTxt(3)+`   |   t U/c = ${(time*U/LR).toFixed(1)}`;
  if(euler)$('info').textContent=`M∞ = ${U.toFixed(2)}   |   Cl = ${cl.toFixed(3)}   |   Cd = ${cd.toFixed(4)}`+cmTxt(4)+`   |   iteración ${iter}`;
- if(pot)$('info').textContent=`Potencial   |   Cl = ${cl.toFixed(3)}   |   Cd = ${cd.toFixed(4)}   |   Γ (horaria) = ${(-gamPot).toFixed(4)} → Cl K-J = ${(-gamPot*U/(.5*U*U*LR)).toFixed(3)}`+cmTxt(3);
- $('dpol').disabled=!pol||!pol.pts.length;$('dbl').disabled=!lastBL;$('dts').disabled=chist.length<3;$('dai').disabled=!aiOn()||aiH.length<3;
+ if(isDisk()&&dskM){const m=dskM,f=(x,d)=>isFinite(x)?x.toFixed(d):'—';
+  $('info').textContent=`M∞ = ${U.toFixed(2)}   |   ${m.hel?'Hélice':'Turbina'}: C_T = ${f(m.CT,3)}   |   u_disco/U = ${f(m.ud,3)} (teoría ${f(m.udT,3)}; incompr. ${f(m.udI,3)})   |   `+
+   (m.hel?`η = ${f(m.eta,3)} (teoría ${f(m.etaT,3)}; incompr. ${f(m.etaI,3)})`:`C_P = ${f(m.CP,3)} (teoría ${f(m.CPT,3)}; incompr. ${f(m.CPI,3)}; Betz 0,593)`)+`   |   iteración ${iter}`;
+  if(pot)$('info').textContent=`Potencial   |   ${m.hel?'Hélice':'Turbina'}: C_T = ${f(m.CT,3)}   |   u_disco/U = ${f(m.ud,4)} (teoría 1D ${f(m.udI,4)})   |   u_estela/U = ${f(m.uw,4)} (${f(m.uwT,4)})   |   `+
+   (m.hel?`η = ${f(m.eta,4)} (teoría ${f(m.etaI,4)})`:`C_P = ${f(m.CP,4)} (teoría ${f(m.CPI,4)}; Betz 0,5926)`)}
+ if(pot&&!isDisk())$('info').textContent=`Potencial   |   Cl = ${cl.toFixed(3)}   |   Cd = ${cd.toFixed(4)}   |   Γ (horaria) = ${(-gamPot).toFixed(4)} → Cl K-J = ${(-gamPot*U/(.5*U*U*LR)).toFixed(3)}`+cmTxt(3);
+ dlUpd();
  requestAnimationFrame(loop)})();
 </script></body></html>
