@@ -30,5 +30,7 @@ const RUN=([tag,h,s,n])=>{paused=true;reset();for(let k=0;k<n;k++){s=='e'?stepE(
    r.err=err;res[lab][c[0]]=r;await pg.close()}}
  await b.close();fs.writeFileSync(OUT,JSON.stringify(res));
  let nd=0;for(const c of C){const a=res.old[c[0]],z=res.new[c[0]];const A=JSON.stringify({...a,err:undefined,info:undefined}),Z=JSON.stringify({...z,err:undefined,info:undefined});
-  const same=A==Z;if(!same)nd++;console.log((same?'IGUAL  ':'DISTINTO ')+c[0],same?'':'\n   old '+A.slice(0,400)+'\n   new '+Z.slice(0,400),a.err.length||z.err.length?['errores',a.err,z.err]:'')}
+  // diferencia maxima, relativa a la magnitud (o absoluta si es menor que 1). REDONDEO: por debajo de 1e-8 (tolerancia con TOL=)
+  const dm=(a,b)=>{const L=t=>(t.match(/-?\d+\.?\d*(e[-+]?\d+)?/g)||[]).map(Number),x=L(a),y=L(b);if(x.length!=y.length)return Infinity;return x.reduce((m,v,i)=>Math.max(m,Math.abs(v-y[i])/Math.max(1,Math.abs(v))),0)};
+  const D_=dm(A,Z),same=A==Z||D_<+(process.env.TOL||1e-8);if(!same)nd++;console.log((A==Z?'IGUAL    ':same?'REDONDEO ':'DISTINTO ')+c[0]+(A==Z?'':' '+D_.toExponential(1)),same?'':'\n   old '+A.slice(0,400)+'\n   new '+Z.slice(0,400),a.err.length||z.err.length?['errores',a.err,z.err]:'')}
  console.log('casos distintos:',nd,'de',C.length)})();

@@ -13,8 +13,10 @@ C = {'sim': '#0a5fc0', 'ref': '#555', 'alt': '#d0103a', 'third': '#e08a00'}
 
 
 def L(tag):
-    p = f'res/{tag}.json'
-    return json.load(open(p)) if os.path.exists(p) else None
+    for p in (f'res/{tag}.json', f'res/finas/{tag}.json'):
+        if os.path.exists(p):
+            return json.load(open(p))
+    return None
 
 
 def save(fig, name):
@@ -78,7 +80,7 @@ def fig_plate():
 
 # ---------- Transónico: convergencia y choque ----------
 def fig_transonic():
-    d = [L(f'tr_m{i}') for i in range(5)]
+    d = [L(f'tr_m{i}') for i in range(8)]
     d = [x for x in d if x]
     if not d:
         print('sin datos transonicos')
@@ -100,11 +102,11 @@ def fig_transonic():
     xl = np.array([x['xShockLo'] for x in d])
     ax[2].plot(h, xu, 'o-', color=C['sim'], label='extradós')
     ax[2].plot(h, xl, 's-', color=C['alt'], label='intradós')
-    # ninguno de los dos choques converge de forma monotona: banda de dispersion de las 3 mallas mas finas
+    # ninguno de los dos choques converge de forma monotona: banda de dispersion de las 5 mallas mas finas
     for xs, col, va in [(xu, C['sim'], 'bottom'), (xl, C['alt'], 'top')]:
-        lo, hi = xs[-3:].min(), xs[-3:].max()
+        lo, hi = xs[-5:].min(), xs[-5:].max()
         ax[2].axhspan(lo, hi, color=col, alpha=.13)
-        ax[2].annotate(f'{xs[-3:].mean():.3f} ± {(hi-lo)/2:.3f}'.replace('.', ','), (0.004, hi if va == 'bottom' else lo),
+        ax[2].annotate(f'{xs[-5:].mean():.3f} ± {(hi-lo)/2:.3f}'.replace('.', ','), (0.004, hi + .008 if va == 'bottom' else lo - .012),
                        fontsize=7, color=col, va=va)
     ax[2].set(xlabel=r'$1/\sqrt{N_{celdas}}$', ylabel='x/c del choque',
               title='(c) Posición del choque', xlim=(-.002, None), ylim=(.25, .72))

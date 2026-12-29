@@ -21,6 +21,10 @@ window.V_profile=i=>{const f=M.wall[i],L=Math.hypot(f.sx,f.sy),nx=f.sx/L,ny=f.sy
 window.V_faceAt=(xt,upper)=>{const X_=V_wallX();let b=-1,bd=9;for(let i=0;i<ni;i++){if((i<ni/2)!=upper)continue;const d=Math.abs(X_[i]-xt);if(d<bd){bd=d;b=i}}return b};
 window.V_shock=upper=>{const X_=V_wallX(),cp=V_wallCp();let best=0,at=NaN,amp=0;const idx=[];for(let i=0;i<ni;i++)if((i<ni/2)==upper)idx.push(i);
  idx.sort((a,b)=>X_[a]-X_[b]);for(let k=1;k<idx.length;k++){const d=cp[idx[k]]-cp[idx[k-1]];if(d>best&&X_[idx[k]]>.15&&X_[idx[k]]<.95){best=d;at=(X_[idx[k]]+X_[idx[k-1]])/2;amp=d}}return[at,amp]};
+// con el hilo de Euler de la propia pagina (como en el uso normal): en las mallas finas pasa antes por las gruesas. it cuenta
+// solo las iteraciones en la malla pedida
+window.V_hilo=(it,h)=>new Promise(ok=>{draw=()=>{};reset();paused=false;let i0=null,ult=0;const f=()=>{if(hNiv===null&&iter>0){if(i0===null)i0=iter;const k=iter-i0;
+ if(k>=ult+100){h.push([k,cl,cd,cm]);ult=k}if(k>=it){paused=true;return ok(k)}}requestAnimationFrame(f)};requestAnimationFrame(f)});
 // puntos criticos en coordenadas fisicas (alfa = 0)
 window.V_crit=()=>{$('cp2').checked=true;draw(0);const pts=critPts(critU,critV,look.P);
  return pts.map(q=>({t:q.t,x:(q.x-OX)/S,y:(OY-q.y)/S}))};
@@ -40,9 +44,9 @@ ns:o=>{paused=true;reset();if(shape=='cyl'&&!slip&&!o.noPert)for(let c=0;c<N/2;c
  const r={tEnd:+(time/L).toFixed(1),steps:k,Cd:+mean(2).toFixed(5),Cl:+clm.toFixed(5),Cm:+mean(3).toFixed(5),Cmz:+mean(4).toFixed(5),CdAmp:+cdA.toFixed(4),om:omv(),ClAmp:+amp.toFixed(4),St:+St.toFixed(4),sep:+th.toFixed(1),Lr:+Lr.toFixed(3),
   hist:h.filter((_,i)=>i%4==0),x:V_wallX(),th:V_wallTh(),cp:V_wallCp(),cf:V_wallCf(),profs};
  if(o.crit)r.crit=V_crit();return r},
-e:o=>{paused=true;reset();const h=[];let k=0;
- while(k<o.it){stepE();k++;if(k%100==0)h.push([k,cl,cd,cm])}
- const w=h.slice(-6),cp=V_wallCp();let so=0;
+e:async o=>{paused=true;reset();const h=[];let k=0;
+ if(o.hilo)k=await V_hilo(o.it,h);else while(k<o.it){stepE();k++;if(k%100==0)h.push([k,cl,cd,cm])}
+ const w=h.slice(o.hilo?-Math.ceil(h.length/3):-6),cp=V_wallCp();let so=0;
  if(U>1&&shape=='cyl'){const p2=(2*1.4*U**2-.4)/2.4/1.4-1/1.4;for(let j=nj-1;j>=0;j--){const i=ni/2,c=j*ni+i;if(p[c]>.5*p2){so=(Math.hypot((X[j][i]+X[j+1][i])/2,(Y[j][i]+Y[j+1][i])/2)-LR/2)/(LR/2);break}}}
  const rc=(j,i)=>Math.hypot((X[j][i]+X[j+1][i]+X[j][i+1]+X[j+1][i+1])/4,(Y[j][i]+Y[j+1][i]+Y[j][i+1]+Y[j+1][i+1])/4);let so2=0;
  if(U>1&&shape=='cyl'){const p2=(2*1.4*U**2-.4)/2.4/1.4-1/1.4,i=ni/2,pt=.5*p2;for(let j=nj-2;j>=0;j--){const c=j*ni+i,c1=(j+1)*ni+i;if(p[c]>pt&&p[c1]<=pt){const r0=rc(j,i),r1=rc(j+1,i),f=(pt-p[c])/(p[c1]-p[c]);so2=(r0+f*(r1-r0)-LR/2)/(LR/2);break}}}

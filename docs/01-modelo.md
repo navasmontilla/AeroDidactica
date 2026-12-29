@@ -5,7 +5,7 @@
 
 [← Índice](../README.md) · [Siguiente: guía de uso →](02-uso.md)
 
-La aplicación resuelve tres modelos de flujo distintos sobre la misma malla, a elección del usuario: las ecuaciones de Navier-Stokes incompresibles, las ecuaciones de Euler compresibles y el flujo potencial incompresible. Todo el cálculo se ejecuta en el navegador, en JavaScript de precisión doble y un solo hilo.
+La aplicación resuelve tres modelos de flujo distintos sobre la misma malla, a elección del usuario: las ecuaciones de Navier-Stokes incompresibles, las ecuaciones de Euler compresibles y el flujo potencial incompresible. Todo el cálculo se ejecuta en el navegador, en precisión doble. Los solvers de Navier-Stokes y Euler están escritos en C y compilados a WebAssembly, y el de Euler corre en un hilo aparte; el potencial, la malla y las herramientas de análisis están en JavaScript ([sección 5](#5-implementación-núcleo-en-c-e-hilo-aparte)).
 
 Las magnitudes son adimensionales. La longitud de referencia es la cuerda del perfil (c = 1) o, en el cilindro, su diámetro D. La densidad de referencia es ρ = 1 y, en el solver compresible, la velocidad del sonido aguas arriba es a∞ = 1.
 
@@ -61,8 +61,15 @@ El radio exterior es de **10 cuerdas en los modelos incompresibles** (Navier-Sto
 | 3 | 128 × 46 | 128 × 51 | 0,005 | 5 888 |
 | 4 | 160 × 54 | 160 × 59 | 0,004 | 8 640 |
 | 5 | 192 × 62 | 192 × 68 | 0,003 | 11 904 |
+| 6 | 256 × 92 | 256 × 102 | 0,0024 | 23 552 |
+| 7 | — | 384 × 136 | 0,0015 | 52 224 (Euler) |
+| 8 | — | 512 × 204 | 0,0012 | 104 448 (Euler) |
 
-Al cambiar de resolución, la solución existente se interpola a la malla nueva y el cálculo continúa.
+El potencial usa los niveles 1 a 5, Navier-Stokes los 1 a 6 y Euler todos; el deslizador llega en cada caso hasta donde el solver está validado.
+
+**Mallas finas.** Las de los niveles 6 a 8 no se generan por avance frontal, que con más de 200 nodos y una primera celda tan fina pliega la malla, sino **dividiendo por dos las celdas de una de las anteriores** en las dos direcciones: la 256 sale de la 128, la 384 de la 192 y la 512 de la 128, dividida dos veces. Los nodos nuevos se interpolan con un polinomio cúbico en los índices de malla, y los de la pared se colocan sobre el contorno exacto del cuerpo, repartiendo esa corrección por las capas próximas. Las mallas quedan **anidadas** (la gruesa está formada por una de cada dos líneas de la fina), lo que sirve tanto para los estudios de convergencia como para arrancar el cálculo en la gruesa.
+
+Al cambiar de resolución, la solución existente se interpola a la malla nueva y el cálculo continúa; en Euler empieza de nuevo.
 
 ### Métrica
 
@@ -334,9 +341,21 @@ Lejos del disco la presión en las caras tiende a la ambiente y quedan las fórm
 
 ### Lo que esto implica
 
-No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso completo tarda entre 0,1 y 2,3 segundos según la malla, y la polar entera, trece ángulos, unos ocho segundos, frente a los varios minutos del solver viscoso. El mismo enlace devuelve siempre exactamente el mismo campo, cosa que no ocurre en los otros dos modelos, donde lo que se ve depende de cuánto se haya dejado converger.
+No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso completo tarda entre 0,1 y 2,3 segundos según la malla, y la polar entera, trece ángulos, unos ocho segundos, frente a alrededor de un minuto del solver viscoso. El mismo enlace devuelve siempre exactamente el mismo campo, cosa que no ocurre en los otros dos modelos, donde lo que se ve depende de cuánto se haya dejado converger.
 
-## 5. Diagnósticos derivados
+## 5. Implementación: núcleo en C e hilo aparte
+
+Las secciones 2 y 3 describen los métodos; esta, cómo se ejecutan. El programa [`fuentes/nucleo.c`](../fuentes/nucleo.c) contiene la iteración de Euler y el paso de Navier-Stokes, y se compila a **WebAssembly** con `fuentes/compila.sh`, que además lo incrusta en la página: sigue siendo un único fichero HTML sin dependencias. Es una traducción del método, no un método nuevo: las mismas ecuaciones discretas, el mismo flujo HLL, los mismos limitadores y tolerancias, en precisión doble. Lo que cambia es la forma de recorrer la memoria, con una matriz por variable y bucles por filas de la malla, que el compilador convierte en instrucciones vectoriales (SIMD de 128 bits). La idea procede del túnel supersónico de VirtualLab, otro simulador del autor.
+
+La versión en JavaScript se conserva dentro de la página (`stepJS`, `stepEJS`) con dos papeles: es la **referencia** con la que se comprueba el núcleo, del que solo difiere en el redondeo ([validación, sección 21](03-validacion.md#21-núcleo-en-c-y-mallas-finas)), y la **reserva** si el navegador no admite WebAssembly.
+
+**Hilo aparte.** En Euler, donde solo interesa el estado final, el núcleo itera sin parar en un *Web Worker* mientras la página dibuja. Cada pocas decenas de milisegundos envía el campo; si entretanto ha cambiado algo (ángulo, Mach, malla, geometría), la página descarta lo recibido y envía el estado nuevo. Navier-Stokes se calcula en el hilo de la página, tres pasos por fotograma, porque ahí el tiempo sí es físico y la animación debe ir a ritmo constante.
+
+**De gruesa a fina.** En las mallas finas de Euler el cálculo empieza en las más gruesas que están contenidas en ella: 6000 iteraciones en la de una de cada cuatro (o dos) líneas, 3000 en la intermedia y el resto en la pedida. El campo grueso convergido es un punto de partida mucho mejor que la corriente uniforme, porque las perturbaciones de presión tienen que recorrer cuarenta cuerdas y en una malla fina, con pasos de tiempo locales pequeños, tardan muchas iteraciones. La línea de valores indica en qué malla se está calculando. El estado final no depende del camino: es la solución estacionaria del mismo esquema en la malla pedida.
+
+**Lo que no se ha tomado de VirtualLab.** Su núcleo usa el flujo HLLC, precisión simple, presión de pared extrapolada y una malla que llega solo a las paredes del túnel. HLLC se probó aquí y se descartó: en el cilindro a M = 3 produce un *carbunclo* (una deformación espuria del choque de proa) que eleva la presión de remanso un 17 %. La presión de pared extrapolada linealmente también se probó: apenas cambia los perfiles y empeora el remanso subsónico (Cp máximo 1,17 en lugar de 1,14 a M = 0,5 en la malla media, frente a 1,06 exacto). Y el dominio de 40 cuerdas es necesario en flujo exterior.
+
+## 6. Diagnósticos derivados
 
 - **Coeficiente de presión**: Cp = p / (½ρU∞²); en el solver compresible se usa la presión relativa al valor aguas arriba.
 - **Vorticidad**: ω = ∂v/∂x − ∂u/∂y, reconstruida con el mismo operador de gradiente de volúmenes finitos.
@@ -367,7 +386,7 @@ No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso 
   con φ = 1 impuesto en las celdas que el usuario marca como focos de emisión, φ = 0 en el contorno de entrada y extrapolación en el de salida. Se discretiza con volúmenes finitos sobre los mismos flujos de cara que usa el solver, reconstrucción **MUSCL de segundo orden con limitador de van Albada** y avance explícito con subpasos ajustados al número de Courant local, acotando φ al intervalo [0, 1] en cada subpaso. No lleva difusividad física: toda la dispersión que se observa es numérica, lo que lo convierte en un indicador visual de la calidad de la malla. Esta ecuación solo se integra mientras el campo está seleccionado en pantalla; en cuanto se elige otro, φ se pone a cero y deja de calcularse.
 - **Polar**: barrido automático de ángulo de ataque entre −4° y 20°, con un número fijo de pasos por punto y promediado de la última parte de la ventana. Como referencia se superpone la teoría de perfiles delgados, Cl = 2π(α − α₀), con la corrección de Prandtl-Glauert en régimen compresible subsónico.
 
-## 6. Resumen de hipótesis
+## 7. Resumen de hipótesis
 
 | | Incompresible | Compresible | Potencial |
 |---|---|---|---|

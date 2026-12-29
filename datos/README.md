@@ -80,6 +80,10 @@ Otros ficheros:
 
 Todos se generan con los scripts de [`../validacion`](../validacion).
 
+## `finas/`: mallas finas
+
+Los casos de la sección 21, con las mallas de los niveles 6 a 8 (`_r5`, `_r6` y `_r7`, o `tr_m5` a `tr_m7` en el caso transónico): Euler hasta 512 × 204 y Navier-Stokes en 256 × 92. `tr_R80_*` y `tr_R150_*` repiten el caso transónico con el contorno a 80 y 150 cuerdas en las mallas 128 y 256. `supersonico.json` resume el diamante y el proyectil, `disco.json` el disco actuador, `vc_finas.json` los volúmenes de control y `remanso_M3.json` la presión en la línea de remanso del cilindro. Los lee `plot_finas.py`.
+
 ## `giro/`: cilindro giratorio
 
 `g<Re>_a<α>_r<malla>.json` con Navier-Stokes (Re = 20, 100, 200 y 1000), `gpot_a<α>_r<malla>.json` con el flujo potencial, `geu_a1.json` el caso de Euler sin efecto y `g100_a1_slip.json` el de pared con deslizamiento. Además de Cl, Cd y su historia, guardan `Cmz` (par sobre el eje, horario positivo, entre ½ρU∞²D²), `om` (ΩR/U∞), `ClAmp`, `CdAmp` y `St`. `t_a3_r2_*_T.json` es el estudio del contorno exterior a Re = 20 y α = 3 (R5 y R25: radio exterior de 5 y 25 cuerdas), y `vc_res.json` y `vcpot_res.json`, los balances del volumen de control. La figura `docs/img/giro_validacion.png` se genera con `plot_giro.py`.

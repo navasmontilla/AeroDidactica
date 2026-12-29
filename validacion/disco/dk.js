@@ -3,8 +3,10 @@ const {chromium}=require('playwright');const fs=require('fs');
 const CASES=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),OUT=process.argv[3];
 const PAGE='file://'+require('path').resolve(__dirname,'../../aerodidactica.html')+'#';
 const hash=o=>`shape=disk&solver=e&mach=${o.M||0.3}&al=0&res=${o.res??2}&fld=v&dm=${o.dm||'t'}&dct=${o.ct}&k=sl`;
-const RUN=o=>{paused=true;reset();const h=[];let k=0;
- while(k<o.it){stepE();k++;if(k%200==0&&dskM)h.push([k,dskM.CT,dskM.ud,dskM.uw,dskM.hel?dskM.eta:dskM.CP])}
+const RUN=async o=>{paused=true;reset();const h=[];let k=0;
+ // hilo: el mismo camino que en el uso normal, de malla gruesa a fina en el hilo de Euler; it cuenta en la malla pedida
+ if(o.hilo){draw=()=>{};paused=false;await new Promise(ok=>{let i0=null;const f=()=>{if(hNiv===null&&iter>0){if(i0===null)i0=iter;k=iter-i0;if(k>=(h.length+1)*200)h.push([k,dskM.CT,dskM.ud,dskM.uw,dskM.hel?dskM.eta:dskM.CP]);if(k>=o.it){paused=true;return ok()}}requestAnimationFrame(f)};requestAnimationFrame(f)})}
+ else while(k<o.it){stepE();k++;if(k%200==0&&dskM)h.push([k,dskM.CT,dskM.ud,dskM.uw,dskM.hel?dskM.eta:dskM.CP])}
  // perfiles en el eje: celdas mas cercanas a y = 0 en cada columna radial i = 3n/4 (x>0) e i = n/4 (x<0)
  const line=[];for(const i of [ni/4|0,3*ni/4|0])for(let j=0;j<nj;j++){const c=j*ni+i,x=(X[j][i]+X[j+1][i]+X[j][(i+1)%ni]+X[j+1][(i+1)%ni])/4,y=(Y[j][i]+Y[j+1][i]+Y[j][(i+1)%ni]+Y[j+1][(i+1)%ni])/4;
   const q=.5*U*U,p0=(p[c]*1.4+1)*Math.pow(1+.2*Ma[c]*Ma[c],3.5),p0i=Math.pow(1+.2*U*U,3.5);line.push([x,y,u[c]/U,p[c]/q,(p0-p0i)/(1.4*q),rho[c]])}

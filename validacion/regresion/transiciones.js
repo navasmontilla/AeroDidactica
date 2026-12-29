@@ -25,7 +25,7 @@ const FILE=process.argv[2],NST=+(process.argv[3]||200),SEED=+(process.argv[4]||7
     d='tool '+id+' '+(e.disabled?'(desactivada)':e.checked)}
    else if(op=='lcv'){const v=pick('lcv');$('lcv').value=v;d='lcv '+v}
    else if(op=='zm'){const v=['5','20','100'][a%3];$('zm').value=v;$('zm').onchange();d='zm '+v}
-   else if(op=='res'){$('res').value=a%3;ev('res','input');ev('res','change');d='res '+(a%3)}
+   else if(op=='res'){const q=a%(+$('res').max+1);$('res').value=q;ev('res','input');ev('res','change');d='res '+q}
    else if(op=='fld'){const v=pick('fld');$('fld').value=v;$('fld').onchange&&$('fld').onchange();d='fld '+v}
    else if(op=='disk'){$('dm').value=a%2?'h':'t';$('dm').onchange();$('tci').value=a%101;$('tco').value=(a*7)%101;$('tci').oninput();d='disk '+$('dm').value}
    else if(op=='dct'){$('dct').value=(a%200)/100;$('dct').oninput();d='dct '+$('dct').value}

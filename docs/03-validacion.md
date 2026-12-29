@@ -31,13 +31,15 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | NACA 0012 NS, Re = 1000, α = 10° | Cl | 0,404 | 0,4188 | −3,5 % | [3], [4] |
 | NACA 0012 NS, Re = 1000, α = 10° | Cd | 0,165 | 0,1651 | −0,3 % | [3], [4] |
 | Cilindro Euler, M = 2 | Cp remanso | 1,655 | 1,657 | −0,1 % | [10] |
-| Cilindro Euler, M = 2 | Δ/R | 1,30 | 1,24 | +5 % (< 1 celda) | [6] |
-| Cilindro Euler, M = 3 | Δ/R | 0,702 | 0,649 | +8 % (< 1 celda) | [6] |
+| Cilindro Euler, M = 2 | Δ/R | 1,32 (512 × 204) | 1,24 | +7 % (correlación empírica) | [6] |
+| Cilindro Euler, M = 3 | Δ/R | 0,697 (512 × 204) | 0,649 | +7 % (correlación empírica) | [6] |
+| Cilindro Euler, M = 3 | Cp remanso, 512 × 204 | 1,750 | 1,756 | −0,3 % | [10] |
 | NACA 0012 Euler, M = 0,8, α = 1,25° | Cl | 0,354 | 0,3520 | +0,6 % | [5] |
 | NACA 0012 Euler, M = 0,8, α = 1,25° | Cd | 0,0234 | 0,02263 | +3,3 % | [5] |
-| NACA 0012 Euler, M = 0,8, α = 1,25° | x/c del choque, extradós | 0,642 ± 0,005 | 0,6 – 0,65 (cualitativo) | compatible | [11], [12] |
-| NACA 0012 Euler, M = 0,5, α = 2° | Cl | 0,276 | 0,2865 | −3,8 % | [5] |
-| NACA 0012 Euler, M = 0,5, α = 2° | Cd | 0,0032 | 0 | arrastre espurio | [5] |
+| NACA 0012 Euler, M = 0,8, α = 1,25°, 384 × 136 | Cl y Cd | 0,3493 y 0,0226 | 0,3520 y 0,02263 | −0,8 % y 0,0 % | [5] |
+| NACA 0012 Euler, M = 0,8, α = 1,25° | x/c del choque, extradós | 0,638 ± 0,006 | 0,6 – 0,65 (cualitativo) | compatible | [11], [12] |
+| NACA 0012 Euler, M = 0,5, α = 2° | Cl | 0,276; 0,282 (512 × 204) | 0,2865 | −3,8 %; −1,6 % | [5] |
+| NACA 0012 Euler, M = 0,5, α = 2° | Cd | 0,0032; 0,0003 (512 × 204) | 0 | arrastre espurio | [5] |
 | Corte lineal, cilindro potencial | máx \|Δu\|/U∞ junto a la pared, 160 × 59 | 0,006 | 0 | 0,5 % de la velocidad | teoría |
 | Corte lineal, diamante Euler M = 2 | p/p∞ tras el choque oblicuo | 1,2057 | 1,2091 | −0,3 % | [18] |
 | Puntos críticos, cilindro Re = 40 | ángulo de separación | 53,8° | 53,4 – 54,1° | dentro del rango | [13], [14] |
@@ -282,7 +284,7 @@ A M = 3 con la malla 128 × 51: Cp de remanso 1,764 frente a 1,756 teórico, y �
 
 ![Cilindro Euler supersónico](img/cyl_euler.png)
 
-La presión de remanso cae a menos del 0,5 % del valor exacto en todas las mallas. La onda de proa queda entre un 3 y un 6 % por delante de la correlación empírica a M = 2, y un 8 % a M = 3. Esa diferencia es menor que una celda: el choque ocupa prácticamente una sola, y las celdas radiales miden allí 0,2 R en la malla media. La posición se toma donde la presión cruza la mitad del salto teórico, interpolando entre los centros de celda. En la versión anterior de esta tabla se tomaba el centro de la primera celda por encima de ese umbral, y el acuerdo casi exacto de entonces, 1,241 en la malla fina, era en parte suerte de esa cuantización: con el mismo criterio, las mallas actuales dan 1,05, 1,28 y 1,21. El arrastre es además prácticamente insensible a la malla, lo que indica que está dominado por el salto de presión a través del choque, que el esquema captura bien. Lo que sí mejora al refinar es la definición del choque: el Mach máximo en la zona de expansión pasa de 3,27 a 3,90.
+La presión de remanso cae a menos del 0,5 % del valor exacto en todas las mallas. La onda de proa queda entre un 3 y un 6 % por delante de la correlación empírica a M = 2, y un 8 % a M = 3. En estas mallas esa diferencia es menor que una celda, que mide allí 0,2 R en la malla media, pero **no es un error de malla**: con las mallas finas ([sección 21](#21-núcleo-en-c-y-mallas-finas)) la distancia converge a 1,32 a M = 2 y a 0,697 a M = 3, un 7 % por encima en los dos casos, con celdas de 0,05 R. Es la diferencia entre la solución de Euler bidimensional calculada y una correlación ajustada a experimentos. La posición se toma donde la presión cruza la mitad del salto teórico, interpolando entre los centros de celda. En la versión anterior de esta tabla se tomaba el centro de la primera celda por encima de ese umbral, y el acuerdo casi exacto de entonces, 1,241 en la malla fina, era en parte suerte de esa cuantización: con el mismo criterio, las mallas actuales dan 1,05, 1,28 y 1,21. El arrastre es además prácticamente insensible a la malla, lo que indica que está dominado por el salto de presión a través del choque, que el esquema captura bien. Lo que sí mejora al refinar es la definición del choque: el Mach máximo en la zona de expansión pasa de 3,27 a 3,90.
 
 **Cómo reproducirlo:** solver Euler, geometría cilindro, D = 0,4, M = 2. Conviene ver el campo de schlieren numérico o el de Mach local.
 
@@ -301,11 +303,11 @@ Casos del *High-Order CFD Workshop*, con soluciones de referencia calculadas con
 
 ![NACA 0012 Euler](img/naca_euler.png)
 
-El caso transónico queda bien en ambas magnitudes, con Cl un 1 % por encima de la referencia en las dos mallas: la [sección 7](#7-convergencia-del-caso-transónico-y-posición-del-choque) lo analiza en las cinco resoluciones. La gráfica de Cp muestra con claridad el choque fuerte del extradós, en torno a x/c = 0,64, y el más débil del intradós, cerca de x/c = 0,33, ambos en zonas donde Cp supera el valor sónico Cp\*.
+El caso transónico queda bien en ambas magnitudes, con Cl un 1 % por encima de la referencia en las dos mallas: la [sección 7](#7-convergencia-del-caso-transónico-y-posición-del-choque) lo analiza en las ocho resoluciones. La gráfica de Cp muestra con claridad el choque fuerte del extradós, en torno a x/c = 0,64, y el más débil del intradós, cerca de x/c = 0,33, ambos en zonas donde Cp supera el valor sónico Cp\*.
 
-El **caso subsónico es el punto débil del solver compresible**. La paradoja de d'Alembert exige arrastre nulo, y se obtiene 0,0109 y 0,0032 en las dos mallas. El valor cae por un factor 3,4 al duplicar la resolución, cercano a la convergencia de segundo orden esperada, pero sigue siendo apreciable: proviene de la disipación numérica del esquema HLL, que genera una estela artificial e impide recuperar la presión detrás del cuerpo. En el cilindro a M = 0,38 el mismo efecto da Cd = 0,148 y 0,038 en las mallas gruesa y media.
+El **caso subsónico es el punto débil del solver compresible**. La paradoja de d'Alembert exige arrastre nulo, y se obtiene 0,0109 y 0,0032 en las dos mallas. El valor cae por un factor 3,4 al duplicar la resolución, cercano a la convergencia de segundo orden esperada, y sigue bajando en las mallas finas, hasta 0,0009 en la 256 × 102 y 0,0003 en la 512 × 204 ([sección 21](#21-núcleo-en-c-y-mallas-finas)), pero en las mallas de uso habitual es apreciable: proviene de la disipación numérica del esquema HLL, que genera una estela artificial e impide recuperar la presión detrás del cuerpo. En el cilindro a M = 0,38 el mismo efecto da Cd = 0,148 y 0,038 en las mallas gruesa y media.
 
-**Conclusión práctica:** el solver compresible es fiable para arrastre de onda y posición de choques, pero no debe usarse para cuantificar arrastre en régimen subsónico.
+**Conclusión práctica:** el solver compresible es fiable para arrastre de onda y posición de choques, pero no debe usarse para cuantificar arrastre en régimen subsónico, salvo en las mallas finas y sabiendo que lo que queda, menos de 0,001, es error.
 
 ### Influencia del contorno exterior
 
@@ -326,7 +328,7 @@ En los modelos incompresibles el contorno sigue a 10 cuerdas. En el potencial se
 
 ## 7. Convergencia del caso transónico y posición del choque
 
-El caso NACA 0012 a M∞ = 0,8 y α = 1,25° se ha repetido en **las cinco resoluciones** que ofrece la aplicación, con 40 000 iteraciones en todas, más que suficientes para que Cl y Cd se estabilicen. Además de los coeficientes se ha localizado la onda de choque, definida como la cara de pared donde Cp da el mayor salto a lo largo de la superficie.
+El caso NACA 0012 a M∞ = 0,8 y α = 1,25° se ha repetido en **las ocho resoluciones** que ofrece la aplicación en Euler: con 40 000 iteraciones en las cinco primeras, más que suficientes para que Cl y Cd se estabilicen, y con el arranque de gruesa a fina y entre 14 000 y 30 000 iteraciones más en las tres finas. Además de los coeficientes se ha localizado la onda de choque, definida como la cara de pared donde Cp da el mayor salto a lo largo de la superficie.
 
 | Malla | Celdas | Cl | Cd | x/c choque extradós | x/c choque intradós | ΔCp extradós | Mach máximo |
 |---|---|---|---|---|---|---|---|
@@ -335,31 +337,34 @@ El caso NACA 0012 a M∞ = 0,8 y α = 1,25° se ha repetido en **las cinco resol
 | 128 × 51 | 6 528 | 0,3561 | 0,02436 | 0,645 | 0,332 | 0,66 | 1,365 |
 | 160 × 59 | 9 440 | 0,3551 | 0,02379 | 0,636 | 0,346 | 0,74 | 1,368 |
 | 192 × 68 | 13 056 | 0,3542 | 0,02337 | 0,645 | 0,339 | 0,61 | 1,371 |
+| 256 × 102 | 26 112 | 0,3515 | 0,02297 | 0,633 | 0,343 | 0,60 | 1,373 |
+| 384 × 136 | 52 224 | 0,3493 | 0,02262 | 0,637 | 0,339 | 0,76 | 1,375 |
+| 512 × 204 | 104 448 | 0,3466 | 0,0224 | 0,639 | 0,343 | 0,66 | 1,376 |
 | **Referencia [5]** | adaptativa | **0,3520** | **0,02263** | — | — | — | — |
 
 ![Convergencia del caso transónico](img/transonico_convergencia.png)
 
 ### Coeficientes
 
-El **arrastre de onda converge de forma monótona** hacia el valor de referencia, reduciendo su exceso del 26 % al 3,3 % entre la malla más gruesa y la más fina. Es el comportamiento esperado: el arrastre de onda depende de la intensidad del choque, que el esquema capta cada vez mejor.
+El **arrastre de onda baja de forma monótona**: su exceso pasa del 26 % en la malla más gruesa al 3,3 % en la 192 × 68, coincide con la referencia en la 384 × 136 y queda un 1 % por debajo en la más fina. Es el comportamiento esperado: depende de la intensidad del choque, que el esquema capta cada vez mejor.
 
-La **sustentación** queda en las cinco mallas entre un 0,6 y un 1,2 % por encima de la referencia, sin la tendencia limpia del arrastre: sube de la malla gruesa a la segunda y desde ahí baja hacia el valor de referencia, hasta 0,3542 en la más fina, un +0,6 %. Con el contorno exterior a 40 cuerdas efectivas el resultado es más estable que en la versión anterior del código, en la que el radio real quedaba por debajo del nominal y la malla fina caía un 1,9 % por debajo. Que la malla gruesa no acierte tampoco es un defecto: un acuerdo aislado en una malla gruesa no demuestra precisión; solo la tendencia al refinar lo hace.
+La **sustentación** no tiene una tendencia tan limpia: sube de la malla gruesa a la segunda y desde ahí baja al refinar. En las cinco primeras mallas queda entre un 0,6 y un 1,2 % por encima de la referencia, la cruza en la 256 × 102 y en la 512 × 204 está un 1,5 % por debajo. Ese déficit es del **dominio**, no de la malla: el contorno está a 40 cuerdas y no lleva corrección de vórtice. Alejándolo, en la 256 × 102, el Cl pasa de 0,3515 a 0,3575 con 80 cuerdas y a 0,3604 con 150, y el Cd de 0,0230 a 0,0233 y 0,0235; en la 128 × 51 los aumentos son los mismos (0,3561, 0,3621 y 0,3647). El buen acuerdo de las mallas medias se debe, por tanto, a que los dos errores, el de la malla (que sube el Cl) y el del dominio (que lo baja), se compensan en parte: un acuerdo aislado no demuestra precisión; solo la tendencia al refinar lo hace. En conjunto, la incertidumbre del Cl transónico es del orden del 2 %.
 
-El Mach máximo alcanzado en la zona supersónica crece de 1,351 a 1,371 y se estabiliza, lo que indica que la expansión del extradós sí está convergiendo.
+El Mach máximo alcanzado en la zona supersónica crece de 1,351 a 1,376 y se estabiliza, lo que indica que la expansión del extradós sí está convergiendo.
 
 ### Posición del choque
 
-![Distribuciones de Cp en las cinco mallas](img/transonico_cp.png)
+![Distribuciones de Cp en las ocho mallas](img/transonico_cp.png)
 
 La figura muestra cómo el choque se vuelve más abrupto al refinar: en la malla gruesa el salto de Cp se reparte sobre varias celdas y en la fina ocupa prácticamente una.
 
-**Ninguno de los dos choques converge de forma monótona**: el del extradós oscila entre 0,629 y 0,645 y el del intradós entre 0,332 y 0,355, sin tendencia clara. La razón es que la posición detectada está cuantizada por el tamaño de celda, que en esa zona vale entre 0,022 y 0,015 cuerdas, del mismo orden que la dispersión observada. Por eso **no se ha aplicado extrapolación de Richardson**, que sería engañosa sobre datos no monótonos; en su lugar se da el valor medio de las tres mallas más finas con su dispersión: **x/c = 0,642 ± 0,005** en el extradós y **x/c = 0,339 ± 0,007** en el intradós. En la versión anterior del código el choque del intradós parecía converger de forma monótona hacia 0,305; con el dominio corregido esa tendencia desaparece, y la extrapolación que se daba entonces no debe usarse.
+**Ninguno de los dos choques converge de forma monótona**: el del extradós oscila entre 0,629 y 0,645 y el del intradós entre 0,332 y 0,355. La razón es que la posición detectada está cuantizada por el tamaño de celda, que en esa zona baja de 0,022 a 0,015 cuerdas en las cinco primeras mallas y a 0,006 en la más fina. Por eso **no se ha aplicado extrapolación de Richardson**, que sería engañosa sobre datos no monótonos; en su lugar se da el valor medio de las cinco mallas más finas con su dispersión, que se estrecha al refinar: **x/c = 0,638 ± 0,006** en el extradós y **x/c = 0,342 ± 0,003** en el intradós.
 
 ### Comparación con la literatura
 
 Para los coeficientes, la referencia es la solución de alto orden con adaptación de malla del *High-Order CFD Workshop* [5], y el acuerdo es el indicado en la tabla.
 
-Para la **posición del choque, la comparación solo puede ser cualitativa**. Este caso es un test clásico y aparece reproducido en numerosas publicaciones, pero las fuentes consultadas presentan la distribución de Cp en forma gráfica sin tabular la posición del choque: describen un choque fuerte en el extradós y otro débil en el intradós, situados respectivamente en torno a x/c ≈ 0,6 y x/c ≈ 0,35 [11], [12]. Los valores obtenidos, 0,642 y 0,339, son compatibles con ese rango, pero **esta parte debe entenderse como verificación de convergencia interna y no como validación frente a un dato publicado**. Una comparación cuantitativa exigiría digitalizar una curva de Cp de referencia, algo que queda pendiente.
+Para la **posición del choque, la comparación solo puede ser cualitativa**. Este caso es un test clásico y aparece reproducido en numerosas publicaciones, pero las fuentes consultadas presentan la distribución de Cp en forma gráfica sin tabular la posición del choque: describen un choque fuerte en el extradós y otro débil en el intradós, situados respectivamente en torno a x/c ≈ 0,6 y x/c ≈ 0,35 [11], [12]. Los valores obtenidos, 0,638 y 0,342, son compatibles con ese rango, pero **esta parte debe entenderse como verificación de convergencia interna y no como validación frente a un dato publicado**. Una comparación cuantitativa exigiría digitalizar una curva de Cp de referencia, algo que queda pendiente.
 
 ---
 
@@ -734,7 +739,7 @@ M = 2, α = 4°, diamante del 6 %:
 | Cl | 0,16183 | 0,16188 | 0,16212 | 0,16208 | 0,16222 | 0,16257 |
 | Cd | 0,01966 | 0,01971 | 0,01975 | 0,01976 | 0,01975 | 0,01981 |
 
-Ya con la malla más gruesa el error es del 0,5 % en Cl y del 0,8 % en Cd, y al refinar se acerca a la teoría, con oscilaciones en la quinta cifra.
+Ya con la malla más gruesa el error es del 0,5 % en Cl y del 0,8 % en Cd, y al refinar se acerca a la teoría, con oscilaciones en la quinta cifra. Las mallas finas continúan la tendencia: 0,16236 y 0,01978 en la 256 × 102, 0,16241 y 0,01979 en la 384 × 136, y 0,16247 y 0,01980 en la 512 × 204, a un **0,06 % de la teoría exacta** en las dos magnitudes.
 
 ---
 
@@ -760,9 +765,9 @@ Proyectil con diámetro/longitud 0,2 y ojiva del 45 %, α = 0°, 12 000 iteracio
 | 2 | 192 × 68 | 1,666 | 1,657 (+0,5 %) | 0,089 | 0,074 | 0,124 | 0,2353 |
 | 3 | 160 × 59 | 1,726 | 1,756 (−1,7 %) | 0,045 | 0,039 | 0,065 | 0,2128 |
 
-El **Cp de remanso** coincide con Rayleigh-Pitot dentro del 0,5 % a M = 2 en las tres mallas, y queda un 1,2 % alto a M = 1,5 y un 1,7 % bajo a M = 3. La nariz, de radio 0,06, se resuelve con pocas celdas, y el máximo de la pared depende de qué cara cae justo en el remanso: en la versión anterior del código, con las mismas mallas, las desviaciones eran del 1 %, y no conviene leer más allá de ese orden. La **separación de la onda de proa** cae siempre entre las dos referencias, y además con la misma dependencia del Mach que Billig: es un 18 ± 3 % mayor que la del cilindro del radio de la nariz en los tres Mach, lo que indica que el ensanchamiento del cuerpo actúa como un factor de forma constante. El **arrastre** varía un 0,7 % entre la malla gruesa y la fina.
+El **Cp de remanso** coincide con Rayleigh-Pitot dentro del 0,5 % a M = 2 en las tres mallas, y queda un 1,2 % alto a M = 1,5 y un 1,7 % bajo a M = 3. La nariz, de radio 0,06, se resuelve con pocas celdas, y el máximo de la pared depende de qué cara cae justo en el remanso: en la versión anterior del código, con las mismas mallas, las desviaciones eran del 1 %, y no conviene leer más allá de ese orden. La **separación de la onda de proa** cae siempre entre las dos referencias, y además con la misma dependencia del Mach que Billig: es un 18 ± 3 % mayor que la del cilindro del radio de la nariz en los tres Mach, lo que indica que el ensanchamiento del cuerpo actúa como un factor de forma constante. El **arrastre** varía un 0,7 % entre la malla gruesa y la fina. Con la 256 × 102 las desviaciones del remanso bajan a +0,6 %, +0,1 % y −0,4 % a M = 1,5, 2 y 3.
 
-La **presión total en la pared** es la comprobación más exigente. A M = 2 y en x/L = 0,5 se pierde un 6,3 %, un 4,1 % y un 2,6 % de la presión total en las tres mallas: la pérdida se concentra en el primer 10 % de la longitud, en la nariz, donde la corriente se acelera desde el remanso por celdas muy deformadas, y disminuye al refinar. Es la capa de entropía numérica típica de los esquemas de captura de choques sobre cuerpos romos, y explica que el Cp a lo largo del cuerpo cilíndrico quede ligeramente por debajo del real. Las figuras muestran además un pequeño salto de presión en x/L ≈ 0,23: no es numérico, sino el codo geométrico donde el redondeo de la nariz alcanza el diámetro del cuerpo.
+La **presión total en la pared** es la comprobación más exigente. A M = 2 y en x/L = 0,5 se pierde un 6,3 %, un 4,1 % y un 2,6 % de la presión total en las tres mallas: la pérdida se concentra en el primer 10 % de la longitud, en la nariz, donde la corriente se acelera desde el remanso por celdas muy deformadas, y disminuye al refinar: en las tres mallas finas queda en un 2,3 %, un 1,8 % y un 1,4 %. Es la capa de entropía numérica típica de los esquemas de captura de choques sobre cuerpos romos, y explica que el Cp a lo largo del cuerpo cilíndrico quede ligeramente por debajo del real. Las figuras muestran además un pequeño salto de presión en x/L ≈ 0,23: no es numérico, sino el codo geométrico donde el redondeo de la nariz alcanza el diámetro del cuerpo.
 
 > **Mejora del código derivada de esta validación.** La primera versión repartía los puntos de la pared del proyectil de forma uniforme en longitud de arco, y la nariz, de radio 0,06, quedaba resuelta con unas seis celdas. El Cp de remanso salía entonces un 2,4 % por encima de Rayleigh-Pitot **y no mejoraba al refinar** (1,684, 1,697 y 1,698 en tres mallas, frente a 1,657), lo que delataba un error de geometría y no de resolución. Agrupando los puntos hacia la nariz el error cayó al 0,03 %, la pérdida de presión total en la pared se redujo un 25 % y el arrastre pasó de 0,2379 a 0,2344, con una dispersión entre mallas cuatro veces menor.
 
@@ -1148,9 +1153,92 @@ Aguas arriba del choque todas las variables valen 1 dentro del 0,1 %. La posici�
 
 Reproducir: [cilindro potencial, corte vertical](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=cyl&naca=2412&solver=p&mach=0.8&al=8&U=1&nu=-2.8&res=3&wall=slip&fld=u&tp=2&td=6&dc=0.6&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&vcv=t&om=0&dm=h&dct=1&zm=5&tci=10&tco=27&lcv=u&k=sl.lc&lcs=137.1,81.5,137.1,6.4) · [diamante a M = 2, corte a través del choque](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=diam&naca=2412&solver=e&mach=2&al=0&U=1&nu=-2.8&res=2&wall=slip&fld=M&tp=2&td=6&dc=0.3&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&vcv=t&om=0&dm=h&dct=1&zm=5&tci=10&tco=27&lcv=pp&k=sl.lc&lcs=137.1,131.6,137.1,49.3)
 
-## 21. Reproducibilidad
+## 21. Núcleo en C y mallas finas
 
-Cada ampliación del simulador se ha comprobado además frente a la versión anterior con los scripts de no regresión de [`validacion/regresion/`](../validacion/regresion): al añadir el disco actuador en Euler y en flujo potencial, los 18 casos de las otras geometrías, con los tres solvers, dan coeficientes, campos, volúmenes de control, líneas de Bernoulli y puntos críticos idénticos bit a bit, y el estado de todos los controles coincide en 45 secuencias de cambios de solver y geometría. Lo mismo se repitió al añadir el corte lineal, que no cambia ningún resultado de los 18 casos ni de los 4 del disco en Euler; la prueba de transiciones aleatorias, ampliada con el corte y su selector de variable, no encontró paneles incoherentes ni errores en 300 pasos.
+Los solvers de Navier-Stokes y Euler se tradujeron de JavaScript a C, compilado a WebAssembly, y el de Euler pasó a un hilo aparte ([modelo](01-modelo.md#5-implementación-núcleo-en-c-e-hilo-aparte)). Eso exige comprobar tres cosas: que el núcleo nuevo es el mismo método, que ningún resultado publicado cambia y qué aportan las mallas que ahora son viables.
+
+### El núcleo nuevo frente a la referencia
+
+La página conserva el solver original en JavaScript, de modo que los dos se pueden ejecutar con la misma malla y el mismo estado inicial y compararse celda a celda ([`equivalencia.js`](../validacion/regresion/equivalencia.js)):
+
+| 17 casos: todas las geometrías, M = 0,3 a 3, Re = 40 a 2500, giro, deslizamiento y arranque impulsivo | Euler | Euler con disco (HLLC) | Navier-Stokes |
+|---|---|---|---|
+| Pasos comparados | 200 – 300 | 200 – 300 | 40 – 60 |
+| Diferencia máxima en u, v y p | 7·10⁻¹⁴ | 6·10⁻¹² | 6·10⁻¹³ |
+| Tiempo por iteración, JavaScript → C (malla 96) | 4,8 → 0,34 ms | 7,2 → 0,57 ms | 8 – 16 → 1,1 – 1,7 ms |
+| Aceleración por celda | 13 a 15 veces | 12 a 13 veces | 5 a 14 veces |
+
+Es redondeo: el orden de las sumas cambia, el método no. En el uso real la ganancia en Euler se nota más, porque antes el cálculo compartía el hilo con el dibujo: el caso transónico de la sección 7 en la malla 96 × 42 entra en el 1 % de su valor final a los 4,5 s, frente a 67 s antes; el cilindro a M = 2 en la 128 × 51, a los 0,7 s frente a 8,7 s. Navier-Stokes pasa de 64 a 171 pasos por segundo en la malla 128 × 46, cerca de los 180 que permite el ritmo de la animación. (Tiempos medidos en un servidor de dos núcleos sin tarjeta gráfica; en un portátil actual son menores.)
+
+El hilo se comprueba aparte ([`hilo.js`](../validacion/regresion/hilo.js)): da el mismo campo, **bit a bit**, que el cálculo directo con las mismas iteraciones; en 60 cambios seguidos de ángulo, Mach y malla con el cálculo en marcha no se mezcla nunca el campo de un caso con el de otro, y el estado final es el mismo que en frío; la pausa lo detiene, y la página sigue calculando si el navegador no admite hilos, no admite WebAssembly o el hilo falla.
+
+### Todos los casos, repetidos
+
+Se han repetido **los 296 casos de esta página**, con los tres solvers, y se han comparado con los publicados ([`compara_validacion.py`](../validacion/regresion/compara_validacion.py) y [`cabeceras.py`](../validacion/regresion/cabeceras.py)):
+
+| Grupo | Casos | Resultado |
+|---|---|---|
+| Euler: NACA 0012, cilindro, diamante, proyectil | 54 | iguales en todas las cifras guardadas (10⁻¹² o menos) |
+| Euler: disco actuador, volumen de control y Bernoulli | 40 | iguales en todas las cifras publicadas |
+| Potencial: perfiles, cilindro con y sin giro, disco y tubo de corriente, balances | 108 | iguales (el solver no ha cambiado) |
+| Navier-Stokes: cilindro, placa, NACA, deslizamiento | 22 | coeficientes iguales con diferencias de hasta 10⁻⁵ |
+| Navier-Stokes: cilindro giratorio | 46 | hasta 1,5·10⁻⁴ en Cl y Cd medios con el dominio normal (Re = 1000) y 3·10⁻⁴ con el contorno a 5 diámetros; donde el flujo es estacionario, la amplitud residual, que es ruido, cambia hasta 0,002 |
+| Navier-Stokes: volumen de control, Bernoulli y arranque impulsivo | 23 | hasta 5·10⁻⁴, en el NACA 2412 a Re = 1000, que no es del todo estacionario |
+| Corte lineal, los tres segmentos de la sección 20 | 3 | hasta 2·10⁻⁷ |
+
+No se han repetido los dos estudios de desarrollo del disco actuador (`datos/disco/desarrollo_*.json`), hechos con versiones intermedias del esquema.
+
+En Navier-Stokes el redondeo no se queda en la última cifra porque el gradiente conjugado se detiene por tolerancia: una iteración de más o de menos cambia el campo en la quinta o sexta cifra. Ninguna de las tablas de las secciones anteriores cambia.
+
+### Qué aportan las mallas finas
+
+![Mallas finas en Euler](img/mallas_finas.png)
+
+*(a) Arrastre en flujo subsónico, que debería ser nulo. (b) Presión sobre la línea de remanso del cilindro a M = 3: el choque ocupa siempre una o dos celdas, y por eso se estrecha al refinar. (c) Desviación del diamante del 6 % a M = 2 y α = 4° respecto a la teoría de choque-expansión.*
+
+| Euler | 128 × 51 | 256 × 102 | 384 × 136 | 512 × 204 | Referencia |
+|---|---|---|---|---|---|
+| NACA 0012, M = 0,5, α = 2°: Cl | 0,2756 | 0,2801 | 0,2816 | 0,2820 | 0,2865 |
+| NACA 0012, M = 0,5, α = 2°: Cd | 0,0032 | 0,0009 | 0,0004 | 0,0003 | 0 |
+| NACA 0012, M = 0,8, α = 1,25°: Cl | 0,3561 | 0,3515 | 0,3493 | 0,3466 | 0,3520 |
+| NACA 0012, M = 0,8, α = 1,25°: Cd | 0,0244 | 0,0230 | 0,0226 | 0,0224 | 0,0226 |
+| Cilindro, M = 0,38: Cd | 0,0383 | 0,0083 | — | — | 0 |
+| Cilindro, M = 2: Cp de remanso | 1,665 | 1,654 | 1,656 | 1,660 | 1,657 |
+| Cilindro, M = 2: Δ/R | 1,319 | 1,313 | 1,320 | 1,324 | 1,241 (correlación) |
+| Cilindro, M = 3: Cp de remanso | 1,764 | 1,754 | 1,749 | 1,750 | 1,756 |
+| Cilindro, M = 3: Δ/R | 0,702 | 0,700 | 0,696 | 0,697 | 0,649 (correlación) |
+| Diamante 6 %, M = 2, α = 4°: Cl | 0,16212 | 0,16236 | 0,16241 | 0,16247 | 0,16257 |
+| Diamante 6 %, M = 2, α = 4°: Cd | 0,01975 | 0,01978 | 0,01979 | 0,01980 | 0,01981 |
+| Proyectil, M = 2: presión total perdida en la pared | 4,1 % (160 × 59) | 2,3 % | 1,8 % | 1,4 % | 0 |
+| Hélice, C_T = 1: u_estela/U∞ | 1,392 | 1,406 | 1,406 | — | 1,407 |
+| Turbina, C_T = 0,87: C_P | 0,605 | 0,596 | — | — | 0,582 |
+
+- **El error de discretización baja como debe.** El arrastre espurio cae por un factor 3,6 (perfil) y 4,6 (cilindro) entre la 128 y la 256: segundo orden. En la malla 512 el del perfil es de 0,0003.
+- **No hay carbunclo.** La onda de proa del cilindro sale lisa y simétrica (10⁻¹³) en todas las mallas a M = 2 y 3, y la presión de remanso queda dentro del 0,4 % de Rayleigh-Pitot. Es la ventaja de HLL: con HLLC la misma prueba deforma el choque y sube el Cp de remanso un 17 % a M = 3.
+- **Lo que no mejora no era de la malla.** El Cl transónico y el subsónico quedan un 1,5 % por debajo de la referencia por el tamaño del dominio (sección 7), y la separación de la onda de proa, un 7 % por encima de la correlación de Billig, que es empírica. La turbina muy cargada mejora poco a poco (0,605, 0,602 y 0,596 en las mallas 128, 160 y 256), como se explica en la sección 18.
+- **El camino no influye.** En la malla 256 × 102, arrancar de la corriente uniforme o de la malla 128 × 51 lleva al mismo estado: en el diamante, Cl = 0,16236 y Cd = 0,01978 por los dos caminos; en el cilindro a M = 2, Cp de remanso 1,6539 por los dos y Cd = 1,448 y 1,449, todavía asentándose en la zona de presión casi nula del culote.
+
+En Navier-Stokes la malla añadida es la 256 × 92:
+
+| Navier-Stokes | 192 × 62 | 256 × 92 | Referencia |
+|---|---|---|---|
+| Cilindro, Re = 20 y 40: Cd | 2,054 y 1,539 | 2,052 y 1,536 | 2,05 – 2,09 y 1,52 – 1,59 |
+| Cilindro, Re = 100: Cd y St | 1,320 y 0,159 | 1,322 y 0,159 | 1,41 y 0,164 – 0,166 |
+| Cilindro giratorio, Re = 100, α = 1: Cl y Cd | 2,485 y 1,089 | 2,486 y 1,080 | 2,488 y 1,093 |
+| Placa plana, Re = 2000: Cd de fricción | 0,0614 | 0,0617 | 0,0594 (Blasius) |
+| NACA 0012, Re = 1000, α = 10°: Cl y Cd | 0,404 y 0,165 | 0,412 y 0,165 | 0,4188 y 0,1651 |
+
+Los cambios son del 1 al 2 % como mucho: la 192 × 62 ya estaba cerca de la solución de malla fina. La diferencia que queda en el cilindro a Re = 100 no es, por tanto, de resolución. El Cl del perfil a 10° se acerca a la referencia, de −3,5 a −1,6 %, y la fricción de la placa se estabiliza un 3 – 4 % por encima de Blasius, que no incluye el efecto de los bordes a este Reynolds.
+
+Los volúmenes de control en la malla 256 × 102 cierran igual o mejor que en la media: en el perfil transónico el balance da Cl = 0,3504 y Cd = 0,0229, frente a 0,3509 y 0,0229 en la pared.
+
+Datos en [`datos/finas/`](../datos/finas); figura, `plot_finas.py`.
+
+---
+
+## 22. Reproducibilidad
+
+Cada ampliación del simulador se ha comprobado además frente a la versión anterior con los scripts de no regresión de [`validacion/regresion/`](../validacion/regresion): al añadir el disco actuador en Euler y en flujo potencial, los 18 casos de las otras geometrías, con los tres solvers, dan coeficientes, campos, volúmenes de control, líneas de Bernoulli y puntos críticos idénticos bit a bit, y el estado de todos los controles coincide en 45 secuencias de cambios de solver y geometría. Lo mismo se repitió al añadir el corte lineal, que no cambia ningún resultado de los 18 casos ni de los 4 del disco en Euler; la prueba de transiciones aleatorias, ampliada con el corte y su selector de variable, no encontró paneles incoherentes ni errores en 300 pasos. Al pasar los solvers a C se repitieron todos los casos de validación y todas estas pruebas; el resultado está en la [sección 21](#21-núcleo-en-c-y-mallas-finas).
 
 Tras añadir la vista lejana y el tubo de corriente se repitió además una muestra de 136 casos de validación de todas las secciones, de los tres solvers y de las seis geometrías, y se comparó con los resultados guardados en [`datos/`](../datos) (`validacion/regresion/compara_validacion.py`). Ninguno cambia por las ampliaciones del disco actuador. Las únicas diferencias venían de cambios anteriores y deliberados: el reordenamiento de operaciones en la condición de pared que se hizo al añadir el giro del cilindro, que solo cambia el redondeo (10⁻¹³ en los primeros pasos) pero que, en el NACA 2412 a Re = 1000, ligeramente no estacionario, acaba moviendo la cuarta cifra del volumen de control (tablas de la sección correspondiente, ya actualizadas); el recorte de las líneas de Bernoulli del disco potencial a la ventana visible, y cambios de nombre en los campos de algunos ficheros. Los ficheros afectados de `datos/` se han regenerado.
 

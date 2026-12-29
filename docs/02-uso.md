@@ -9,7 +9,7 @@
 
 La aplicación es una única página HTML sin dependencias: basta abrirla en un navegador moderno de escritorio. No necesita servidor, instalación ni conexión a internet, salvo para la tipografía, que se sustituye automáticamente si no está disponible.
 
-Todo el cálculo ocurre en el equipo del usuario y en un solo hilo. En un portátil reciente, la malla más gruesa avanza con fluidez; las más finas reducen la velocidad de la animación. Conviene mantener la pestaña visible, porque los navegadores ralentizan las animaciones en segundo plano.
+Todo el cálculo ocurre en el equipo del usuario, con un núcleo compilado (WebAssembly). En Euler va en un hilo aparte, de modo que la página responde igual en todas las mallas: con las cinco primeras el resultado estacionario llega en unos segundos, y con las tres más finas, entre medio minuto y unos pocos minutos. Navier-Stokes avanza a tres pasos por fotograma y solo baja de ese ritmo en las mallas más finas. Conviene mantener la pestaña visible, porque los navegadores detienen las animaciones en segundo plano. Si el navegador no admite WebAssembly, la página calcula con una versión equivalente en JavaScript, unas diez veces más lenta.
 
 ## Disposición de la pantalla
 
@@ -63,7 +63,9 @@ Al cambiar de geometría se reinicia el flujo y se borra la polar.
 
 **Mach M∞** (solo compresible), entre 0,3 y 3.
 
-**Resolución de malla**, cinco niveles. Al cambiarla, la solución se interpola a la malla nueva.
+**Resolución de malla**: ocho niveles en Euler, de 64 × 33 a 512 × 204; seis en Navier-Stokes, hasta 256 × 92, y cinco en potencial, hasta 192 × 62. El valor muestra las celdas alrededor del cuerpo y en dirección normal. Al cambiarla, la solución se interpola a la malla nueva.
+
+En Euler, los tres niveles más finos empiezan el cálculo en una malla más gruesa y van afinando; la línea de valores lo indica («de gruesa a fina: ahora 128 × 51»). Hasta que ese aviso desaparece, los coeficientes son los de la malla gruesa. Para explorar conviene la malla 96 × 42 o la 128 × 51, y reservar la 256 × 102 o las siguientes para ver choques nítidos o medir: el arrastre espurio en subsónico baja de 0,003 a menos de 0,001.
 
 ### Cilindro giratorio
 
@@ -227,7 +229,7 @@ El enlace funciona en la versión publicada en un servidor web y en el archivo a
 
 El botón **Calcular polar** barre el ángulo de ataque de −4° a 20° en pasos de 2°, promediando cada punto. El desplegable permite ver Cl frente a α, Cd frente a α o Cl frente a Cd. En Cl-α se superpone la recta de la teoría de perfiles delgados.
 
-El barrido se interrumpe si se cambia el perfil, el solver, el Reynolds, el Mach, la pared o la malla, y el botón **Reiniciar flujo** lo borra. En modo compresible cada punto necesita varios miles de iteraciones, de modo que el barrido completo puede llevar varios minutos; para una demostración en clase conviene usar la malla más gruesa o calcularla de antemano.
+El barrido se interrumpe si se cambia el perfil, el solver, el Reynolds, el Mach, la pared o la malla, y el botón **Reiniciar flujo** lo borra. En modo compresible cada punto necesita 5000 iteraciones: el barrido completo tarda alrededor de un minuto en las mallas gruesas y varios en las finas, donde además cada ángulo pasa antes por las mallas gruesas.
 
 ### Capa límite
 

@@ -23,6 +23,7 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles**, las de **Euler comp
 - **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, momento de cabeceo respecto al cuarto de cuerda y centro de presiones, polar Cl-α, series temporales con una sonda, balance en volumen de control, ecuación de Bernoulli a lo largo de líneas de corriente, corte lineal de cualquier variable a lo largo de un segmento y arranque impulsivo con el vórtice de arranque frente a la función de Wagner.
 - **Cilindro giratorio.** Efecto Magnus con giro ΩR/U∞ entre −3 y 3: sustentación, par y potencia de giro en Navier-Stokes, circulación impuesta en potencial, y la supresión de la calle de Kármán.
 - **Disco actuador** (solvers de Euler y potencial). Teoría de cantidad de movimiento de una hélice o una turbina: empuje y potencia, teorema de Froude, rendimiento propulsivo y límite de Betz, con el volumen de control y Bernoulli para los balances integrales. En Euler es una placa permeable con salto de presión, calculada sobre la malla; en potencial, el modelo ideal, con la estela limitada por dos láminas de vorticidad libres, que reproduce el límite de Betz, con una vista de hasta 100 diámetros y un volumen de control en forma de tubo de corriente para los balances de clase.
+- **Cálculo rápido.** Solvers en C compilados a WebAssembly, unas catorce veces más rápidos por celda en Euler que la versión en JavaScript, con Euler en un hilo aparte y mallas de hasta 512 × 204 celdas.
 - **Recorrer regímenes.** Desde la estela adherida y la calle de Kármán hasta el Mach crítico, la onda de choque en el extradós y la onda de proa supersónica.
 - **Llevarse el resultado.** Figuras en PNG, datos en CSV, el campo completo en VTK para ParaView y un enlace que reproduce exactamente el caso.
 
@@ -34,7 +35,7 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles**, las de **Euler comp
 
 | Página | Contenido |
 |---|---|
-| [1. Modelos matemáticos y numéricos](docs/01-modelo.md) | Ecuaciones, generación de malla, discretización, condiciones de contorno |
+| [1. Modelos matemáticos y numéricos](docs/01-modelo.md) | Ecuaciones, generación de malla, discretización, condiciones de contorno, núcleo en C |
 | [2. Guía de uso](docs/02-uso.md) | Controles, visualizaciones, herramientas de análisis y las 39 actividades docentes con su enlace |
 | [3. Casos de validación](docs/03-validacion.md) | Comparación con la bibliografía y con solución analítica, orden de convergencia, gráficas |
 | [4. Limitaciones y trabajo futuro](docs/04-limitaciones.md) | Qué no modela, errores conocidos, mejoras pendientes |
@@ -45,6 +46,10 @@ Ninguna. Se abre `aerodidactica.html` en un navegador de escritorio.
 
 Este repositorio se publica con GitHub Pages desde la rama `main` y la carpeta raíz, de modo que el simulador queda accesible en `https://navasmontilla.github.io/AeroDidactica/aerodidactica.html` sin ningún otro paso.
 
+## Compilar el núcleo
+
+No hace falta para usar la página, que ya lo lleva dentro. Si se modifica `fuentes/nucleo.c` (los solvers de Navier-Stokes y Euler en C) o `fuentes/puente.js` (su conexión con la página), `sh fuentes/compila.sh` lo compila con clang y lo incrusta en `aerodidactica.html`. Después conviene ejecutar `validacion/regresion/equivalencia.js`, que lo compara con la versión de referencia en JavaScript.
+
 ## Estado de la validación
 
 Resumen de lo contrastado con datos publicados, con el detalle en la [página de validación](docs/03-validacion.md):
@@ -54,10 +59,10 @@ Resumen de lo contrastado con datos publicados, con el detalle en la [página de
 | Cilindro, Navier-Stokes, Re = 20 a 100 | bueno (Cd dentro del rango publicado; St un 3 % bajo) |
 | Placa plana frente a Blasius, Re = 2000 | muy bueno (perfiles colapsan; arrastre de fricción +3,4 %) |
 | NACA 0012, Navier-Stokes, Re = 1000 | bueno (Cl y Cd a pocos puntos porcentuales) |
-| Cilindro, Euler supersónico, M = 2 y 3 | muy bueno en la presión de remanso (< 0,5 %); onda de proa a menos de una celda de Billig |
-| NACA 0012, Euler transónico, M = 0,8 | bueno en las cinco mallas (Cl +0,6 %, Cd +3,3 %) |
+| Cilindro, Euler supersónico, M = 2 y 3 | muy bueno en la presión de remanso (< 0,5 %); sin carbunclo; onda de proa un 7 % por delante de la correlación de Billig |
+| NACA 0012, Euler transónico, M = 0,8 | bueno en las ocho mallas (Cl +0,6 % y Cd +3,3 % en la 192 × 68; −0,8 % y 0 % en la 384 × 136) |
 | Posición del choque transónico | convergencia interna verificada; comparación cualitativa |
-| Euler subsónico (paradoja de d'Alembert) | deficiente: arrastre espurio apreciable |
+| Euler subsónico (paradoja de d'Alembert) | deficiente en las mallas habituales (arrastre espurio de 0,003 en la 128 × 51); por debajo de 0,001 en las finas |
 | Pared con deslizamiento, Navier-Stokes | razonable tras corregir el término de curvatura |
 | Cilindro, flujo potencial | exacto (Cl y Cd nulos a precisión de máquina; error de Cp en la pared del 0,05 % en la malla media, orden 1,2–1,5) |
 | Perfiles, flujo potencial | muy bueno (pendiente de sustentación a 0,4–1,6 % de la teoría; α₀ a 0,07°) |
