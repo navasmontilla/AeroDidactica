@@ -15,7 +15,7 @@ Todo el cálculo ocurre en el equipo del usuario, con un núcleo compilado (WebA
 
 ## Disposición de la pantalla
 
-A la izquierda está la animación, con la barra de color y sus límites debajo, una línea de texto con los valores instantáneos y la fila de descargas. A la derecha, el panel de controles, encabezado por el logo, que abre esta documentación en una pestaña nueva, y por el enlace a la guía rápida. Debajo de la animación aparecen, cuando se activan, los paneles de las herramientas: capa límite, sonda y series temporales, arranque impulsivo, volumen de control y Bernoulli. En pantallas estrechas el panel de controles se coloca debajo.
+A la izquierda está la animación, con la barra de color y sus límites debajo, una línea de texto con los valores instantáneos y la fila de descargas. A la derecha, el panel de controles, encabezado por el logo, que abre esta documentación en una pestaña nueva. Debajo de la animación aparecen, cuando se activan, los paneles de las herramientas: capa límite, sonda y series temporales, arranque impulsivo, volumen de control y Bernoulli. En pantallas estrechas el panel de controles se coloca debajo.
 
 ![Disposición de la aplicación](img/captura-completa.png)
 
