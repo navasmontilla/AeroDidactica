@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Prueba del hilo de Euler: mismo resultado que el calculo sincrono, cambios en marcha, pausa, reservas y limites de malla.
 // uso: node hilo.js [pagina.html]
 const {chromium}=require('playwright');const FILE=require('path').resolve(process.argv[2]||__dirname+'/../../aerodidactica.html');

@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Nucleo en C (WebAssembly) frente a la referencia en JavaScript de la misma pagina: diferencia maxima de u, v y p tras los mismos
 // pasos, y velocidad de cada uno. uso: node equivalencia.js [pagina.html]
 const {chromium}=require('playwright');const path=require('path');const FILE=path.resolve(process.argv[2]||__dirname+'/../../aerodidactica.html');

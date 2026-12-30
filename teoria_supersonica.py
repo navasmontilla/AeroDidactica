@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 import numpy as np
 from scipy.optimize import brentq
 G=1.4

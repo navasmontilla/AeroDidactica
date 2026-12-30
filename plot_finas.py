@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # Figura de la seccion 21 de la validacion: que aportan las mallas finas de Euler. Se ejecuta desde una carpeta con res/ (= datos/)
 import json, os
 import numpy as np

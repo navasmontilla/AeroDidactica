@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Presion a lo largo de la linea de remanso del cilindro a M = 3 en tres mallas (figura de la seccion 21). uso: node remanso.js salida.json
 const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{const b=await chromium.launch(),o={};for(const r of [2,5,7]){const p=await b.newPage();await p.goto('file://'+require('path').resolve(__dirname,'../aerodidactica.html')+'#shape=cyl&dc=0.4&al=0&solver=e&mach=3&k=&res='+r);

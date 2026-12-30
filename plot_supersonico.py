@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 """Figuras de validacion del perfil en diamante y del proyectil supersonico.
 Lee datos/supersonico.json (resultados de las simulaciones de Euler: coeficientes,
 Cp medio por cara, angulos de choque medidos y presion en la pared) y compara con la

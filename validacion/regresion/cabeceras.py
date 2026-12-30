@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # compara solo las magnitudes que se publican (coeficientes, Strouhal, separacion, choque...), no las historias.
 # uso: python3 cabeceras.py nuevos/ guardados/ [umbral absoluto]
 import json,sys,os,glob

@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Disco actuador potencial: casos sobre la pagina real. uso: node pv.js casos.json salida.json
 // cada caso: {dm, ct, P:{ds0,gr,Lw,...}} -> resuelve en frio y devuelve lecturas
 const {chromium}=require('playwright');const fs=require('fs');

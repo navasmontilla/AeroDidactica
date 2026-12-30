@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Prueba de transiciones: secuencia aleatoria (semilla fija) de cambios de solver, geometria, herramientas, vista y malla,
 // con la animacion en marcha. Tras cada paso se comprueban errores de la pagina e invariantes de la interfaz.
 // uso: node transiciones.js pagina.html [pasos] [semilla]

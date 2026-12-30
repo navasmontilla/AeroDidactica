@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # Figura de validacion del disco actuador en flujo potencial: python3 plot_disco_pot.py
 # (lee datos/disco_potencial/*.json y datos/disco/barrido_res3.json, escribe docs/img/disco_pot_validacion.png)
 import json,os,numpy as np

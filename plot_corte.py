@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # Figura de validacion del corte lineal: cilindro en flujo potencial y choque oblicuo del diamante a M = 2.
 # Lee datos/corte/corte.json (validacion/corte/corte.js) y escribe docs/img/corte_validacion.png
 import json, math

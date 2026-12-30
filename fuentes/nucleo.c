@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // nucleo.c — nucleo de calculo de AeroDidactica en C, para compilar a WebAssembly (compila.sh).
 // Traduce, sin cambiar el metodo numerico, los dos solvers iterativos escritos antes en JavaScript:
 //   · Euler compresible: volumenes finitos, MUSCL con van Albada en variables primitivas, flujo HLL y Runge-Kutta de dos pasos
@@ -67,7 +69,7 @@ static void hllc(int n,const T*R nx_,const T*R ny_){
       g0=m0+on*(rs-r),g1=m0*u+p+on*(rs*Ss-m0),g2=m0*t+on*(rs*t-r*t),g3=(En+p)*u+on*(es-En);
     f0[i]=s*g0;f1[i]=s*(g1*x-g2*y);f2[i]=s*(g1*y+g2*x);f3[i]=s*g3;}}
 // estado de aguas abajo del disco llevado a aguas arriba con las condiciones de salto del disco ideal
-static void lleva(int c,T J,T*R o){T r=W[0][c],u=W[1][c],v=W[2][c],p=W[3][c],M2=u*u*r/(GM*p),Dp=J/(1-mn(.8,M2)),ps=p-Dp,z=ps/p,
+static void lleva(int c,T J,T*R o){T r=W[0][c],u=W[1][c],v=W[2][c],p=W[3][c],M2=u*u*r/(GM*p),Dp=J/(1-mn(.8,M2)),ps=mx(.1*p,p-Dp),z=ps/p,   // la presion llevada aguas arriba no puede ser negativa
   // z^(1/1.4) por Newton: y^7 = z^5
   y=1+(z-1)/GM;T z5=z*z*z*z*z;for(int q=0;q<30;q++){T y2=y*y,y6=y2*y2*y2,h=(y6*y-z5)/(7*y6);y-=h;if(ab(h)<1e-16)break;}
   T rs=r*y;o[0]=rs;o[1]=u*r/rs;o[2]=v;o[3]=ps;}
@@ -173,7 +175,10 @@ void EXP(ns_paso)(T dt,T nu,T U2,int desl){const T tau=2*dt/3;const T*FU=fa_[4],
     if(!desl){T d=nu*wa_[2][i];Di[c]+=d;bu[c]+=d*wa_[9][i];bv[c]+=d*wa_[10][i];}
     else{T L=rq(sx*sx+sy*sy),ut=u[c]*ex+v[c]*ey,k=nu*L*wa_[5][i]/(1+mx(wa_[5][i]*wa_[6][i],-.5)),tn=nu*dut(i);
       if(k>0){Di[c]+=k;bu[c]+=k*(u[c]-ut*ex);bv[c]+=k*(v[c]-ut*ey);}else{bu[c]-=k*ut*ex;bv[c]-=k*ut*ey;}bu[c]+=tn*sx;bv[c]+=tn*sy;}
-    c=N_(i,mj-1);T q=fa_[0][i]*FU[i]+fa_[1][i]*FV[i];if(sal[i]>0)Di[c]+=q;else{T d=nu*fa_[2][i];Di[c]+=d;bu[c]+=(d-q)*FU[i];bv[c]+=(d-q)*FV[i];}}
+    c=N_(i,mj-1);T q=fa_[0][i]*FU[i]+fa_[1][i]*FV[i];
+    // salida: el caudal es el del paso anterior, ya proyectado, el mismo que cierra la masa de la celda (con el de la corriente
+    // lejana quedaba una fuente ficticia (q - F) u que disparaba la velocidad en las ultimas capas). Si entra, se trata explicito
+    if(sal[i]>0){T F=fa_[6][i];Di[c]+=mx(F,0);if(F<0){bu[c]-=F*u[c];bv[c]-=F*v[c];}}else{T d=nu*fa_[2][i];Di[c]+=d;bu[c]+=(d-q)*FU[i];bv[c]+=(d-q)*FV[i];}}
   for(int k=0;k<P*mj;k++){us[k]=u[k];vs[k]=v[k];Di[k]=1/Di[k];}
   static T cero[MI];
   for(int it=0;it<4;it++)for(int j=0;j<mj;j++){int o=N_(0,j);T*a=us+o,*b=vs+o;const T*al=j?a-P:cero,*bl=j?b-P:cero,*at=j<mj-1?a+P:cero,*bt=j<mj-1?b+P:cero;a[-1]=a[mi-1];b[-1]=b[mi-1];

@@ -1,4 +1,6 @@
 #!/bin/sh
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # compila nucleo.c a WebAssembly y lo mete en ../aerodidactica.html (constante NUCLEO). Necesita clang con wasm-ld y python3
 set -e
 cd "$(dirname "$0")"

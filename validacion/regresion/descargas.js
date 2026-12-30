@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Descargas de datos: cada boton solo se habilita cuando su herramienta esta activa y tiene datos del caso actual.
 // Comprueba estados, rotulos emergentes, que no aparece ningun dialogo de JavaScript y que las descargas habilitadas producen un CSV con datos.
 // uso: node descargas.js aerodidactica.html

@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // No regresion de la interfaz: estados (oculto/desactivado/marcado/valor) tras secuencias de cambios de solver y geometria
 const {chromium}=require('playwright');const path=require('path');const [OLD,NEW]=process.argv.slice(2);
 const SEQ=[];for(const s1 of 'nep')for(const g of ['naca','plate','diam','cyl','proj'])for(const s2 of 'nep')SEQ.push([s1,g,s2]);

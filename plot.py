@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 import json, os, math
 import numpy as np
 import matplotlib
@@ -43,7 +45,7 @@ def fig_cyl_mesh():
                        va='bottom', ha='left')
     ax[0].set(xlabel=r'$1/\sqrt{N_{celdas}}$', ylabel=r'$C_d$',
               title='Cilindro, Navier-Stokes: convergencia de $C_d$')
-    ax[0].legend()
+    ax[0].legend(ncol=3, loc=(0.02, 0.62), fontsize=7.5, columnspacing=1)
 
     d = [L(f'cyl_ns_Re100_m{i}') for i in range(3)]
     d = [x for x in d if x]

@@ -80,6 +80,18 @@ Otros ficheros:
 
 Todos se generan con los scripts de [`../validacion`](../validacion).
 
+## `burbuja.json`: longitud de la burbuja del cilindro
+
+Sección 1. L/D a Re = 20 y 40 en cuatro mallas, medida hasta la última celda del eje con u < 0 e interpolando u = 0. La genera `../validacion/burbuja.js`.
+
+## `guia.json`: cifras de la guía rápida del estudiante
+
+Convergencia en Navier-Stokes y Euler, sensibilidad a la malla, sustentación del NACA 0012 a Re = 1000 frente al flujo potencial y frecuencia medida con la sonda dentro y fuera del eje de la estela. La genera `../validacion/guia.js`.
+
+## `ns_salida.json`: condición de salida de Navier-Stokes
+
+Sección 21. `dominio`: Cl y Cd del NACA 0012 a 10° y del cilindro a Re = 40 con el contorno a 10, 20 y 40 cuerdas, con la condición de salida anterior y con la actual. `pesos`: prueba de la media frente a la ponderación geométrica en las caras, en cuatro mallas.
+
 ## `finas/`: mallas finas
 
 Los casos de la sección 21, con las mallas de los niveles 6 a 8 (`_r5`, `_r6` y `_r7`, o `tr_m5` a `tr_m7` en el caso transónico): Euler hasta 512 × 204 y Navier-Stokes en 256 × 92. `tr_R80_*` y `tr_R150_*` repiten el caso transónico con el contorno a 80 y 150 cuerdas en las mallas 128 y 256. `supersonico.json` resume el diamante y el proyectil, `disco.json` el disco actuador, `vc_finas.json` los volúmenes de control y `remanso_M3.json` la presión en la línea de remanso del cilindro. Los lee `plot_finas.py`.

@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Tubo de corriente del disco potencial: balances al alejar las caras. uso: node tubo.js salida.json
 const {chromium}=require('playwright');const fs=require('fs');const OUT=process.argv[2]||'rtubo.json';
 const PAGE='file://'+require('path').resolve(__dirname,'../../aerodidactica.html')+'#shape=disk&solver=p&U=1&res=2&fld=v&k=tc&dm=h&dct=1';

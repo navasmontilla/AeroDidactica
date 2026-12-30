@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si usas AeroDidáctica en docencia o en investigación, cítala así."
+type: software
+title: "AeroDidáctica: simulador web de mecánica de fluidos y aerodinámica para la docencia"
+authors:
+  - family-names: "Navas Montilla"
+    given-names: "A."
+    affiliation: "Escuela Universitaria Politécnica de Teruel, Universidad de Zaragoza"
+  - family-names: "Vallés Oliván"
+    given-names: "P."
+    affiliation: "Escuela Universitaria Politécnica de Teruel, Universidad de Zaragoza"
+url: "https://navasmontilla.github.io/AeroDidactica/"
+repository-code: "https://github.com/navasmontilla/AeroDidactica"
+license: GPL-3.0-only
+keywords:
+  - mecánica de fluidos
+  - aerodinámica
+  - CFD
+  - docencia

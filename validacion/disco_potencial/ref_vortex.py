@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 """Referencia independiente del disco actuador potencial 2D (franja de anchura D = 1, carga uniforme).
 Formulacion distinta de la de la herramienta: las laminas se describen por su ordenada y(x) en estaciones x
 fijas (no por longitud de arco), la intensidad es constante por tramo y el caudal por el disco se obtiene de la

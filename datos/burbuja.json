@@ -1,0 +1,53 @@
+{
+ "descripcion": "Longitud de la burbuja del cilindro, L/D: ultima celda del eje con u<0 e interpolacion de u=0 (validacion, seccion 1). La genera validacion/burbuja.js",
+ "casos": [
+  {
+   "Re": 40,
+   "malla": "64x30",
+   "celda": 1.853,
+   "interpolada": 1.957
+  },
+  {
+   "Re": 40,
+   "malla": "128x46",
+   "celda": 2.021,
+   "interpolada": 2.155
+  },
+  {
+   "Re": 40,
+   "malla": "192x62",
+   "celda": 2.036,
+   "interpolada": 2.197
+  },
+  {
+   "Re": 40,
+   "malla": "256x92",
+   "celda": 2.083,
+   "interpolada": 2.214
+  },
+  {
+   "Re": 20,
+   "malla": "64x30",
+   "celda": 0.853,
+   "interpolada": 0.888
+  },
+  {
+   "Re": 20,
+   "malla": "128x46",
+   "celda": 0.813,
+   "interpolada": 0.917
+  },
+  {
+   "Re": 20,
+   "malla": "192x62",
+   "celda": 0.835,
+   "interpolada": 0.922
+  },
+  {
+   "Re": 20,
+   "malla": "256x92",
+   "celda": 0.898,
+   "interpolada": 0.922
+  }
+ ]
+}

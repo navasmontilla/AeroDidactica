@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Arranque impulsivo. uso: node ai.js "<hash>" TE salida.json [R10]
 const {chromium}=require('playwright');
 const [cfg,TE,out,R10]=[process.argv[2],+process.argv[3],process.argv[4],process.argv[5]];

@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 import json, numpy as np, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams.update({'font.size': 9, 'figure.dpi': 140, 'axes.grid': True,'grid.alpha': .25, 'axes.spines.top': False, 'axes.spines.right': False,'legend.frameon': False, 'figure.autolayout': True})

@@ -7,6 +7,8 @@ Simulador de flujo alrededor de cuerpos bidimensionales, pensado para la docenci
 
 **[▶ Abrir el simulador](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html)**
 
+**[🎓 Guía rápida del estudiante (PDF, 6 páginas)](https://navasmontilla.github.io/AeroDidactica/AeroDidactica-guia-rapida.pdf)**
+
 **[📄 Memoria técnica (PDF)](https://navasmontilla.github.io/AeroDidactica/AeroDidactica-memoria.pdf)**
 
 ![La herramienta completa: campo de velocidad con líneas de corriente y partículas, distribución de presiones sobre el perfil, gráfica de Cp, perfil de capa límite y coeficiente de fricción, y el panel de controles](docs/img/captura-completa.png)
@@ -91,10 +93,21 @@ A. Navas Montilla · P. Vallés Oliván
 
 Departamento de Ciencia y Tecnología de Materiales y Fluidos · Escuela Universitaria Politécnica de Teruel · Universidad de Zaragoza
 
+## Licencia
+
+- **Código** (el simulador `aerodidactica.html`, `fuentes/`, `validacion/` y los scripts `.py`): [GNU General Public License v3.0](LICENSE) (`GPL-3.0-only`).
+- **Documentación** (la carpeta `docs/`, los datos de `datos/`, la memoria técnica, la guía rápida del estudiante y la presentación): [Creative Commons Atribución-CompartirIgual 4.0 Internacional](LICENSE-docs.txt) (`CC-BY-SA-4.0`).
+
+En la práctica, cualquiera puede usar, copiar, traducir y modificar AeroDidáctica, también con fines comerciales, si cita a los autores y distribuye las versiones modificadas con la misma licencia; en el caso del código, junto con su código fuente. Las figuras y los datos que cada usuario obtiene con el simulador son suyos.
+
+**No están cubiertos por estas licencias** los logotipos de la Universidad de Zaragoza, de la Escuela Universitaria Politécnica de Teruel y del Departamento de Ciencia y Tecnología de Materiales y Fluidos, que pertenecen a sus titulares: una versión modificada no debe usarlos sin su permiso. La tipografía Barlow tiene su propia licencia, la SIL Open Font License 1.1.
+
+El software se ofrece **sin garantía de ningún tipo**. Para citarlo, ver [`CITATION.cff`](CITATION.cff).
+
 ## Uso de IA generativa
 
 AeroDidáctica se ha desarrollado con **Claude Opus 5.5** (Anthropic), un modelo de inteligencia artificial generativa, que se ha utilizado en la programación del simulador, la preparación y ejecución de los casos de validación, el análisis de resultados y la redacción de la documentación, la memoria y las presentaciones.
 
 Los autores han guiado el desarrollo de forma muy exhaustiva en todas sus fases: han fijado los objetivos docentes, los modelos físicos y los métodos numéricos, han decidido qué casos validar y frente a qué referencias, han planteado las actividades y han revisado los resultados y los textos. Asumen la responsabilidad sobre su contenido.
 
-Además, la herramienta y su documentación se han sometido a una **validación cruzada externa** con otra herramienta de IA, independiente de la utilizada en el desarrollo, que auditó el código, los métodos, la validación publicada y la documentación. Sus hallazgos se comprobaron uno a uno, se corrigieron los errores confirmados y se repitió después la validación completa ([errores corregidos](docs/04-limitaciones.md)).
+Además, la herramienta y su documentación se han sometido a una **validación cruzada externa** con otra herramienta de IA, independiente de la utilizada en el desarrollo, que auditó el código, los métodos, la validación publicada y la documentación. Sus hallazgos se comprobaron uno a uno, se corrigieron los errores confirmados y se repitió después la validación completa. Una segunda pasada, sobre la versión corregida, encontró cuatro errores más y varias fragilidades, tratados del mismo modo ([errores corregidos](docs/04-limitaciones.md)).

@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Validacion de la herramienta de corte lineal frente a soluciones exactas.
 // uso: node corte.js aerodidactica.html salida.json
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');

@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Volumen de control, energia y Bernoulli sobre la pagina real.
 // uso: node vc.js casos_vc.json salida.json
 const {chromium}=require('playwright');const fs=require('fs');

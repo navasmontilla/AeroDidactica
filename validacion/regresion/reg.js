@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // No regresion: compara la version anterior al disco actuador con la actual, caso a caso, sobre la pagina real.
 // uso: node reg.js vieja.html nueva.html salida.json
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');

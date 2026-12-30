@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # Teoria de cantidad de movimiento compresible del disco actuador ideal (tubo de corriente 1D).
 # rho_inf = 1, a_inf = 1, p_inf = 1/gamma, U = M. El disco impone el salto J = +-C_T*1/2*U^2 en el flujo de cantidad de
 # movimiento y J*u1 en el de energia (como el solver); fuera del disco el flujo es isentropico con entalpia de remanso constante.

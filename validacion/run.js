@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Ejecuta casos de validacion sobre la pagina real (el mismo codigo que corre en el navegador).
 // uso: node run.js casos.json [salida=res]
 const {chromium}=require('playwright');const fs=require('fs');

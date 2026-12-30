@@ -1,4 +1,6 @@
 // ---- Nucleo en C compilado a WebAssembly (fuentes/nucleo.c) ----------------------------------------------------
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Los dos solvers iterativos, Navier-Stokes y Euler, estan escritos en C y compilados a WebAssembly; el metodo numerico es el de
 // las funciones en JavaScript de esta pagina (stepJS, residual y stepEJS), que se conservan como referencia y como reserva si el
 // navegador no admite WebAssembly. nucleo(e) envuelve las funciones exportadas; lo usan la pagina y el hilo de Euler.
@@ -36,7 +38,7 @@ function step(){const O=omg();if(!NC||window.SOLOJS||(ni+2)*(nj+1)>26000)return 
  if(O&&gamFar)for(let i=0;i<ni;i++){const k=(i+1)%ni,x=(X[nj][i]+X[nj][k])/2,y=(Y[nj][i]+Y[nj][k])/2,q=gamFar/(2*Math.PI*(x*x+y*y));FU[i]+=q*y;FV[i]-=q*x}
  for(let i=0;i<ni;i++){wu[i]=O?wv(M.wall[i],0,O):0;wv_[i]=O?wv(M.wall[i],1,O):0}
  const L=[u,v,p,un,vn];L.forEach((a,k)=>{const b=A(17+k,P*nj);for(let j=0;j<nj;j++)b.set(a.subarray(j*ni,j*ni+ni),j*P+1)});
- if(stepF){const a=A(7,P*(nj+1)),b=A(15,P*(nj+1));let q=0;for(let j=0;j<nj;j++)for(let i=0;i<ni;i++){const c=j*P+i+1;a[c]=faces[q++].F;if(j)b[c]=faces[q++].F}stepF=false}
+ if(stepF){const a=A(7,P*(nj+1)),b=A(15,P*(nj+1));let q=0;for(let j=0;j<nj;j++)for(let i=0;i<ni;i++){const c=j*P+i+1;a[c]=faces[q++].F;if(j)b[c]=faces[q++].F}M.far.forEach((f,i)=>A(50,ni)[i]=f.F);stepF=false}
  e.ns_paso(dt,nu,U*U,slip?1:0);
  [u,v,p,un,vn]=L.map((_,k)=>{const b=A(17+k,P*nj),a=new F(N);for(let j=0;j<nj;j++)a.set(b.subarray(j*P+1,j*P+1+ni),j*ni);return a});time+=dt;
  // caudales por las caras: los usa el trazador

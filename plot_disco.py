@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # Figura de validacion del disco actuador: python3 plot_disco.py  (lee datos/disco/*.json, escribe docs/img/disco_validacion.png)
 import json,os,sys,numpy as np
 import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt

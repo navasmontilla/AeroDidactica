@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # Compara resultados de validacion recien calculados con los guardados en datos/.
 # uso: python3 compara_validacion.py nuevo.json guardado.json [etiqueta]
 # o, para un directorio de run.js: python3 compara_validacion.py --dir /tmp/rv/A ../datos

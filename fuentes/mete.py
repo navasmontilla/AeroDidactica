@@ -1,3 +1,5 @@
+# AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+# SPDX-License-Identifier: GPL-3.0-only
 # mete el nucleo compilado y el puente (puente.js) en la pagina
 import base64,re
 p='../aerodidactica.html';s=open(p).read();b=base64.b64encode(open('nucleo.wasm','rb').read()).decode()

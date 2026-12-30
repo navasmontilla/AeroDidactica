@@ -1,0 +1,211 @@
+{
+ "descripcion": "Condicion de salida de Navier-Stokes: anterior (caudal U.n) y actual (caudal proyectado), malla 64x30; y prueba de pesos geometricos en las caras (validacion, seccion 21)",
+ "dominio": [
+  {
+   "caso": "NACA 0012, Re=1000, alfa=10",
+   "salida": "anterior",
+   "cuerdas": 10,
+   "Cl": 0.39273,
+   "Cd": 0.17117
+  },
+  {
+   "caso": "NACA 0012, Re=1000, alfa=10",
+   "salida": "anterior",
+   "cuerdas": 20,
+   "Cl": 0.39754,
+   "Cd": 0.17236
+  },
+  {
+   "caso": "NACA 0012, Re=1000, alfa=10",
+   "salida": "anterior",
+   "cuerdas": 40,
+   "Cl": 0.3999,
+   "Cd": 0.17342
+  },
+  {
+   "caso": "cilindro, Re=40",
+   "salida": "anterior",
+   "cuerdas": 10,
+   "Cl": 3e-05,
+   "Cd": 1.57493
+  },
+  {
+   "caso": "cilindro, Re=40",
+   "salida": "anterior",
+   "cuerdas": 20,
+   "Cl": 0.00021,
+   "Cd": 1.56235
+  },
+  {
+   "caso": "cilindro, Re=40",
+   "salida": "anterior",
+   "cuerdas": 40,
+   "Cl": -0.00011,
+   "Cd": 1.55556
+  },
+  {
+   "caso": "NACA 0012, Re=1000, alfa=10",
+   "salida": "actual",
+   "cuerdas": 10,
+   "Cl": 0.39707,
+   "Cd": 0.17199
+  },
+  {
+   "caso": "NACA 0012, Re=1000, alfa=10",
+   "salida": "actual",
+   "cuerdas": 20,
+   "Cl": 0.39968,
+   "Cd": 0.17277
+  },
+  {
+   "caso": "NACA 0012, Re=1000, alfa=10",
+   "salida": "actual",
+   "cuerdas": 40,
+   "Cl": 0.40065,
+   "Cd": 0.17356
+  },
+  {
+   "caso": "cilindro, Re=40",
+   "salida": "actual",
+   "cuerdas": 10,
+   "Cl": -4e-05,
+   "Cd": 1.58553
+  },
+  {
+   "caso": "cilindro, Re=40",
+   "salida": "actual",
+   "cuerdas": 20,
+   "Cl": 3e-05,
+   "Cd": 1.56462
+  },
+  {
+   "caso": "cilindro, Re=40",
+   "salida": "actual",
+   "cuerdas": 40,
+   "Cl": -0.00022,
+   "Cd": 1.556
+  }
+ ],
+ "pesos": [
+  {
+   "caso": "naca Re1000 a10",
+   "cara": "media",
+   "malla": "64x30",
+   "Cl": 0.3971,
+   "Cd": 0.172
+  },
+  {
+   "caso": "naca Re1000 a10",
+   "cara": "ponderada",
+   "malla": "64x30",
+   "Cl": 0.4193,
+   "Cd": 0.1735
+  },
+  {
+   "caso": "naca Re1000 a10",
+   "cara": "media",
+   "malla": "96x38",
+   "Cl": 0.3837,
+   "Cd": 0.1648
+  },
+  {
+   "caso": "naca Re1000 a10",
+   "cara": "ponderada",
+   "malla": "96x38",
+   "Cl": 0.3944,
+   "Cd": 0.165
+  },
+  {
+   "caso": "naca Re1000 a10",
+   "cara": "media",
+   "malla": "128x46",
+   "Cl": 0.4007,
+   "Cd": 0.1658
+  },
+  {
+   "caso": "naca Re1000 a10",
+   "cara": "ponderada",
+   "malla": "128x46",
+   "Cl": 0.405,
+   "Cd": 0.1652
+  },
+  {
+   "caso": "naca Re1000 a10",
+   "cara": "media",
+   "malla": "192x62",
+   "Cl": 0.412,
+   "Cd": 0.1659
+  },
+  {
+   "caso": "naca Re1000 a10",
+   "cara": "ponderada",
+   "malla": "192x62",
+   "Cl": 0.4142,
+   "Cd": 0.1655
+  },
+  {
+   "caso": "cil Re40",
+   "cara": "media",
+   "malla": "64x30",
+   "Cl": 0,
+   "Cd": 1.5852,
+   "burbuja": 1.957
+  },
+  {
+   "caso": "cil Re40",
+   "cara": "ponderada",
+   "malla": "64x30",
+   "Cl": 0,
+   "Cd": 1.59,
+   "burbuja": 1.851
+  },
+  {
+   "caso": "cil Re40",
+   "cara": "media",
+   "malla": "96x38",
+   "Cl": 0,
+   "Cd": 1.5648,
+   "burbuja": 2.101
+  },
+  {
+   "caso": "cil Re40",
+   "cara": "ponderada",
+   "malla": "96x38",
+   "Cl": 0,
+   "Cd": 1.568,
+   "burbuja": 2.021
+  },
+  {
+   "caso": "cil Re40",
+   "cara": "media",
+   "malla": "128x46",
+   "Cl": 0,
+   "Cd": 1.556,
+   "burbuja": 2.155
+  },
+  {
+   "caso": "cil Re40",
+   "cara": "ponderada",
+   "malla": "128x46",
+   "Cl": 0,
+   "Cd": 1.5584,
+   "burbuja": 2.095
+  },
+  {
+   "caso": "cil Re40",
+   "cara": "media",
+   "malla": "192x62",
+   "Cl": 0,
+   "Cd": 1.5482,
+   "burbuja": 2.197
+  },
+  {
+   "caso": "cil Re40",
+   "cara": "ponderada",
+   "malla": "192x62",
+   "Cl": 0,
+   "Cd": 1.5496,
+   "burbuja": 2.161
+  }
+ ]
+}

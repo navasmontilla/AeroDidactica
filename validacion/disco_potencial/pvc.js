@@ -1,3 +1,5 @@
+// AeroDidactica. Autores: A. Navas Montilla y P. Valles Olivan
+// SPDX-License-Identifier: GPL-3.0-only
 // Disco actuador potencial: volumen de control y Bernoulli sobre la pagina real. uso: node pvc.js casos.json salida.json
 const {chromium}=require('playwright');const fs=require('fs');
 const C=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),OUT=process.argv[3];const all={};
