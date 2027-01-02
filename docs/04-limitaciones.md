@@ -19,10 +19,11 @@ Es el modelo más restrictivo de los tres y conviene que el alumnado sepa exacta
 - **No hay compresibilidad.** Para un caso subsónico puede corregirse a mano con el factor de Prandtl-Glauert; el simulador no lo aplica.
 - **La circulación no la decide el flujo**, la impone la condición de Kutta. En las geometrías sin borde de fuga —cilindro y proyectil— se impone Γ = 0, de modo que no sustentan a ningún ángulo.
 - **El borde de ataque de la placa plana a ángulo no nulo es singular**: el Cp tiene allí un pico que no converge al refinar, porque la solución exacta tiene velocidad infinita en una arista. No es un fallo del cálculo.
+- **El perfil de Joukowski sin espesor** (h = 0) solo es exacto en el panel: el solver usa un espesor mínimo, del 0,65 % de la cuerda en la placa y hasta el 4 % en el arco más curvado. En perfiles tan delgados el pico de succión del borde de ataque no cabe en la malla: el Cl sale bien, pero aparece un Cd espurio en flujo potencial (0,034 a 5° en la malla más fina, cuando debería ser 0).
 - **Las aristas de los hombros del perfil en diamante también son singulares** en flujo potencial: la velocidad exacta es infinita en una esquina convexa, y el arrastre residual es mayor que en los perfiles redondeados (Cd ≈ 0,026 a α = 4° con el diamante del 6 %). El diamante es un perfil para el modelo de Euler supersónico.
 
 
-**Flujo bidimensional.** Todo el cálculo es 2D. Los perfiles se comportan como si tuvieran envergadura infinita, sin efectos de punta ni resistencia inducida. En el cilindro, las inestabilidades tridimensionales que aparecen en la realidad por encima de Re ≈ 190 no pueden reproducirse, de modo que los resultados a Reynolds mayores se desvían progresivamente de los experimentales.
+**Flujo bidimensional.** Todo el cálculo es 2D. Los perfiles se comportan como si tuvieran envergadura infinita, sin efectos de punta ni resistencia inducida. La herramienta «Ala finita (3D)» añade esos efectos con la línea sustentadora de Prandtl, a partir de los datos 2D: vale para alas rectas, sin flecha y con AR por encima de 4, en flujo incompresible y sin pérdida, y no resuelve un flujo tridimensional. En el cilindro, las inestabilidades tridimensionales que aparecen en la realidad por encima de Re ≈ 190 no pueden reproducirse, de modo que los resultados a Reynolds mayores se desvían progresivamente de los experimentales.
 
 **Sin modelo de turbulencia.** El solver incompresible resuelve flujo laminar. No hay transición ni turbulencia modelada, de modo que no puede reproducirse una capa límite turbulenta ni, por tanto, el comportamiento de un perfil a los Reynolds de vuelo (10⁶ y superiores). La consecuencia más visible es que la pendiente de la curva Cl-α queda muy por debajo del valor 2π de la teoría de perfiles delgados: a Re del orden de 10³ eso es física correcta, no un error, pero conviene explicarlo.
 
@@ -108,7 +109,7 @@ Quien haya anotado polares o coeficientes con la condición de deslizamiento ant
 - **Influencia del dominio en Navier-Stokes**, medida en tres casos (NACA 0012 a 10°, cilindro a Re = 40 y arranque impulsivo), con errores del 1 al 2 % a 10 cuerdas (validación, secciones 11 y 21). Falta un estudio sistemático con otros ángulos y mallas.
 - **Estudio sistemático de la viscosidad numérica**: comparar primer y segundo orden sobre el mismo caso permitiría medir su peso. El residuo del balance de energía del volumen de control ya da una medida directa (28 % de la pérdida de energía cinética en la malla media del NACA 2412 a Re = 1000), pero solo se ha estudiado en ese caso.
 - **Posición del choque transónico frente a un dato publicado**: la convergencia interna está hecha, pero la comparación con la literatura es cualitativa porque las fuentes consultadas no tabulan la posición. Exigiría digitalizar una curva de Cp de referencia.
-- **Validación de perfiles con curvatura en Navier-Stokes y Euler** frente a datos publicados; el NACA 2412 está validado en flujo potencial (ángulo de sustentación nula) y por autoconsistencia en el volumen de control.
+- **Validación de perfiles con curvatura en Navier-Stokes y Euler** frente a datos publicados; el NACA 2412 y los perfiles de Joukowski están validados en flujo potencial (ángulo de sustentación nula) y por autoconsistencia en el volumen de control.
 
 ## 5. Posibles extensiones
 

@@ -19,12 +19,15 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles**, las de **Euler comp
 
 ## Qué permite hacer
 
+- **En español y en inglés.** Un botón cambia el idioma de toda la herramienta, incluidos los datos descargados.
 - **Tres modelos de flujo.** Navier-Stokes incompresible, Euler compresible o flujo potencial sobre la misma malla, y pared con o sin deslizamiento.
-- **Cinco geometrías.** Perfil NACA de 4 dígitos, placa plana de espesor variable, perfil supersónico en diamante, cilindro y proyectil, cada una con sus parámetros propios.
+- **Seis geometrías.** Perfil NACA de 4 dígitos, perfil de Joukowski, placa plana de espesor variable, perfil supersónico en diamante, cilindro y proyectil, cada una con sus parámetros propios.
 - **Ver el flujo.** Líneas de corriente, partículas, trazador pasivo inyectado con el ratón y mapas de velocidad, presión, presión total, vorticidad, Mach local, schlieren numérico o compresión-expansión p∇·v.
 - **Medir.** Distribución de Cp sobre el cuerpo, perfil de capa límite y punto de separación, puntos de remanso detectados automáticamente, circulación frente a Kutta-Joukowski, momento de cabeceo respecto al cuarto de cuerda y centro de presiones, polar Cl-α, series temporales con una sonda, balance en volumen de control, ecuación de Bernoulli a lo largo de líneas de corriente, corte lineal de cualquier variable a lo largo de un segmento y arranque impulsivo con el vórtice de arranque frente a la función de Wagner.
 - **Cilindro giratorio.** Efecto Magnus con giro ΩR/U∞ entre −3 y 3: sustentación, par y potencia de giro en Navier-Stokes, circulación impuesta en potencial, y la supresión de la calle de Kármán.
 - **Disco actuador** (solvers de Euler y potencial). Teoría de cantidad de movimiento de una hélice o una turbina: empuje y potencia, teorema de Froude, rendimiento propulsivo y límite de Betz, con el volumen de control y Bernoulli para los balances integrales. En Euler es una placa permeable con salto de presión, calculada sobre la malla; en potencial, el modelo ideal, con la estela limitada por dos láminas de vorticidad libres, que reproduce el límite de Betz, con una vista de hasta 100 diámetros y un volumen de control en forma de tubo de corriente para los balances de clase.
+- **Transformación de Joukowski.** El círculo del plano z y el perfil del plano ζ, con el mismo flujo en los dos: se arrastra el centro del círculo y el perfil cambia al momento. Incluye la condición de Kutta y la solución exacta junto a la de cada solver.
+- **Ala finita.** Línea sustentadora de Prandtl con los datos del perfil calculado: alargamiento, estrechamiento y torsión, ángulo inducido, resistencia inducida y eficiencia.
 - **Cálculo rápido.** Solvers en C compilados a WebAssembly, unas catorce veces más rápidos por celda en Euler que la versión en JavaScript, con Euler en un hilo aparte y mallas de hasta 512 × 204 celdas.
 - **Recorrer regímenes.** Desde la estela adherida y la calle de Kármán hasta el Mach crítico, la onda de choque en el extradós y la onda de proa supersónica.
 - **Llevarse el resultado.** Figuras en PNG, datos en CSV, el campo completo en VTK para ParaView y un enlace que reproduce exactamente el caso.
@@ -38,7 +41,7 @@ Resuelve las ecuaciones de **Navier-Stokes incompresibles**, las de **Euler comp
 | Página | Contenido |
 |---|---|
 | [1. Modelos matemáticos y numéricos](docs/01-modelo.md) | Ecuaciones, generación de malla, discretización, condiciones de contorno, núcleo en C |
-| [2. Guía de uso](docs/02-uso.md) | Controles, visualizaciones, herramientas de análisis y las 39 actividades docentes con su enlace |
+| [2. Guía de uso](docs/02-uso.md) | Controles, visualizaciones, herramientas de análisis y las 44 actividades docentes con su enlace |
 | [3. Casos de validación](docs/03-validacion.md) | Comparación con la bibliografía y con solución analítica, orden de convergencia, gráficas |
 | [4. Limitaciones y trabajo futuro](docs/04-limitaciones.md) | Qué no modela, errores conocidos, mejoras pendientes |
 
@@ -68,6 +71,8 @@ Resumen de lo contrastado con datos publicados, con el detalle en la [página de
 | Pared con deslizamiento, Navier-Stokes | razonable tras corregir el término de curvatura |
 | Cilindro, flujo potencial | exacto (Cl y Cd nulos a precisión de máquina; error de Cp en la pared del 0,05 % en la malla media, orden 1,2–1,5) |
 | Perfiles, flujo potencial | muy bueno (pendiente de sustentación a 0,4–1,6 % de la teoría; α₀ a 0,07°) |
+| Perfil de Joukowski, flujo potencial | excelente (Cl a menos del 0,1 % de la solución exacta desde la malla 128 × 46, con espesor y curvatura) |
+| Ala finita | exacta en el ala elíptica; a 0,02 % en C_L y 0,07 % en C_D,i de un cálculo independiente en otras 100 alas |
 | Diamante supersónico, M = 1,5 – 3 | excelente (ángulo del choque a 0,3° del diagrama θ-β-M; Cl y Cd a 0,5 % de choque-expansión) |
 | Proyectil supersónico | bueno (Cp de remanso a 0,5–1,7 % de Rayleigh-Pitot; onda de proa coherente con Billig; 3 % de entropía numérica en la pared) |
 | Arranque impulsivo, NACA 0012 | muy bueno (Cl(t) dentro del 1–2,3 % de Wagner; circulación total conservada al 0,3 %) |

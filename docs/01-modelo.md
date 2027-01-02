@@ -30,6 +30,8 @@ yc = (m/(1−p)²)·(1 − 2p + 2px − x²)    si x ≥ p
 
 aplicada perpendicularmente a la línea media. Los puntos se distribuyen con ley de coseno, lo que concentra nodos en los bordes de ataque y de salida. El borde de salida se cierra (el término −0,1036 x⁴ en lugar del −0,1015 x⁴ original). El origen se sitúa a un cuarto de cuerda del borde de ataque.
 
+**Perfil de Joukowski**: la imagen del círculo de centro (−h, k) que pasa por B = (b, 0) mediante ζ = z + b²/z, escalada a cuerda 1 y con el origen a un cuarto de cuerda. La cuerda se mide en la dirección ξ, desde el punto de menor ξ hasta B′ = 2b. Los nodos se reparten en el ángulo θ del círculo, lo que equivale a la ley de coseno, con una corrección suave para que el nodo central caiga en el borde de ataque. El borde de fuga es una cúspide, sin ángulo. El espesor mínimo que se malla es el de h/b = 0,005 + 0,125·k/b: un 0,65 % de la cuerda sin curvatura, que en la práctica es una placa, y hasta un 4 % con k/b = 0,2 (curvatura del 9 %), el valor máximo de k/b. Ese mínimo crece con la curvatura porque, si no, la malla más gruesa se pliega.
+
 **Placa plana** de espesor ajustable entre el 1 % y el 10 %, con los bordes redondeados mediante un filete de radio igual al semiespesor. El espesor nunca es exactamente nulo, porque la malla en O necesita un contorno interior de área no nula.
 
 **Perfil en diamante**: doble cuña simétrica con el espesor máximo t/c en la mitad de la cuerda, ajustable entre el 2 % y el 15 %; cada cara forma con la cuerda un ángulo δ = arctan(t/c). Es el perfil supersónico clásico, con aristas vivas en los bordes de ataque y de salida y en los dos hombros. Los puntos se reparten con ley de coseno en cada una de las cuatro caras, para concentrar nodos en las cuatro aristas.
@@ -345,6 +347,22 @@ cantidad de movimiento:  Δ[∫ρu² dy] = J·D + F_presión,caras + F_presión,
 
 Lejos del disco la presión en las caras tiende a la ambiente y quedan las fórmulas de los problemas de clase, P = ½ρQ(u_e² − U∞²) y T = ρQ(u_e − U∞).
 
+### Solución exacta del perfil de Joukowski
+
+El flujo alrededor del círculo es el del cilindro con circulación. Con z′ = z + h − ik y Γ horaria positiva, el potencial complejo W = φ + iψ es
+
+```
+W = U∞·[z′·e^(−iα) + R²·e^(iα)/z′] + (iΓ/2π)·ln(z′/R)
+```
+
+y la velocidad en el plano del perfil se obtiene con la regla de la cadena,
+
+```
+u_ζ − i·v_ζ = (u − i·v)·z²/(z² − b²)
+```
+
+La condición de Kutta pone el remanso en B, θ = −(α + β), y fija Γ = 4πU∞R·sen(α + β). Con L′ = ρU∞Γ y la cuerda verdadera, Cl = 8π(R/c)·sen(α + β); con c ≈ 4R queda 2π·sen(α + β), y β = −α_L=0 es exacto. En el borde de fuga la velocidad es 0/0, y su límite es U∞·cos(α + β)·b/R. Para dibujar el campo en el plano ζ se invierte la transformación píxel a píxel, con la raíz que cae fuera del círculo.
+
 ### Lo que esto implica
 
 No hay marcha temporal: el resultado sale de dos resoluciones lineales. Un caso completo tarda entre 0,1 y 2,3 segundos según la malla, y la polar entera, trece ángulos, unos ocho segundos, frente a alrededor de un minuto del solver viscoso. El mismo enlace devuelve siempre exactamente el mismo campo, cosa que no ocurre en los otros dos modelos, donde lo que se ve depende de cuánto se haya dejado converger.
@@ -376,6 +394,13 @@ La versión en JavaScript se conserva dentro de la página (`stepJS`, `stepEJS`)
 - **Sonda y número de Strouhal**: la sonda registra en un punto la velocidad, una componente, Cp o la vorticidad. Cuando la señal oscila, el periodo se obtiene de los cruces ascendentes de su media en la segunda mitad de la serie, y St = L/(T·U∞).
 - **Bernoulli a lo largo de una línea de corriente**. La línea se integra sobre el campo muestreado en pantalla, el mismo que usa el volumen de control, con un esquema de Runge-Kutta de segundo orden, dirección normalizada y paso de medio píxel, hacia aguas arriba y hacia aguas abajo del punto pulsado. Se detiene al salir de la vista, al tocar el cuerpo o cuando la velocidad cae por debajo del 2 % de U∞; si el extremo tiene menos del 15 % de U∞ se considera un punto de remanso. En cada punto se interpolan p, u, v, ρ y la vorticidad. En Euler, la presión total isentrópica es p₀ = p(1 + (γ−1)/2·M²)^(γ/(γ−1)), con la presión absoluta y M = |V|/√(γp/ρ). El aviso de flujo no estacionario de Navier-Stokes compara la presión total media a lo largo de la línea entre fotogramas: salta si varía más de 0,005 q∞ por unidad de tiempo adimensional. En Euler el aviso es de convergencia: el máximo de las variaciones de Cl, Cd y, con el disco, su caudal, por cada mil iteraciones, con una memoria que decae en unas 300 iteraciones para que no lo engañen las oscilaciones; salta por encima de 0,005.
 - **Corte lineal**: el segmento dibujado se muestrea en 401 puntos equiespaciados con la misma interpolación bilineal del campo de pantalla que el volumen de control (y la solución exacta en el disco potencial). De las variables primitivas interpoladas (u, v, p y, en Euler, ρ) se deducen las demás: |V|, Cp, la presión total incompresible Cp₀ = Cp + |V|²/U∞², la vorticidad del mismo campo que usa Bernoulli y, en Euler, M = |V|/√(γp/ρ), p/p∞ = γp, ρ/ρ∞, T/T∞ = γp/ρ, T₀/T₀∞ = (T/T∞)(1 + (γ−1)/2·M²)/(1 + (γ−1)/2·M∞²), p₀/p₀∞ isentrópica y (s − s∞)/c_v = ln(γp/ρ^γ), con p la presión absoluta adimensionalizada con ρ∞a∞². Las magnitudes derivadas se calculan de las primitivas interpoladas, no se interpolan: a través de un choque, donde las primitivas tienen pendiente fuerte, la diferencia entre ambas maneras es del orden del error de interpolación.
+- **Ala finita**: línea sustentadora de Prandtl. Con y = −(b/2)·cos θ y Γ = 2bV∞·ΣAₙ·sen nθ (b es la envergadura), se impone en 60 estaciones de media ala
+
+  ```
+  ΣAₙ·sen nθ·(sen θ + n·μ) = μ·sen θ·(α − α_L=0),   μ = a₀·c(θ)/(4b)
+  ```
+
+  con n impar, porque el ala es simétrica. De ahí salen C_L = π·AR·A₁, α_i = w/V∞ = ΣnAₙ·sen nθ/sen θ, C_D,i = π·AR·ΣnAₙ² y e = A₁²/ΣnAₙ². El sistema es lineal en α, así que la pendiente a se obtiene de la parte sin torsión. Los datos de la sección, a₀ y α_L=0, salen en potencial de dos resoluciones auxiliares a 0° y 6° (Cl = a₀·sen(α − α_L=0) es exacto en ese modelo), tras las que el campo queda idéntico; en Navier-Stokes, de una recta ajustada a la polar entre −4° y 4°. El c_d del ala es la media, ponderada con la cuerda, del de la polar a cada α_eff.
 - **Balance de energía en el volumen de control**. Se separa la ecuación de la energía cinética de la de la interna. Los flujos se integran sobre los lados del rectángulo con la misma regla de 192 puntos que la cantidad de movimiento; los términos de volumen, sumando sobre las celdas de la malla cuyo centro cae dentro:
   - **p∇·v**: la divergencia de cada celda se obtiene con Green-Gauss sobre sus caras (flujo nulo en las de pared, salvo en el disco actuador, donde el volumen que lo atraviesa sale de una celda y entra en la de enfrente); las contribuciones negativas (compresión) y positivas (expansión) se acumulan por separado. En Euler se usa la presión absoluta, igual que en la potencia de presión y en ρe = pₐ/(γ − 1).
   - **Disipación en Navier-Stokes**: φᵥ = ν[2(∂u/∂x)² + 2(∂v/∂y)² + (∂u/∂y + ∂v/∂x)²] con los gradientes de la malla, por el área de la celda. El residuo del balance de energía cinética es la disipación numérica del esquema.

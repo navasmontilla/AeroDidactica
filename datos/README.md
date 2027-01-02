@@ -76,7 +76,7 @@ Otros ficheros:
 - `arranque_*.json`, `ai_*.json`: historias del arranque impulsivo (Cl, circulaciones y posición de la vorticidad desprendida); los lee `plot_arranque.py`.
 - `vc*.json`: balances de volumen de control (fuerzas, masa y energía por rectángulo) de las secciones 9 y 15 de la validación.
 - `br.json`: líneas de Bernoulli de la sección 16.
-- `pot_*.json`, `cmp_*.json`, `naca_eu_M08_R*.json`, `cyl_eu_*_s2.json`: flujo potencial, comparación entre modelos, contorno exterior en Euler y onda de proa con la medida interpolada.
+- `pot_*.json`, `cmp_*.json`, `naca_eu_M08_R*.json`, `cyl_eu_*_s2.json`: flujo potencial, comparación entre modelos, contorno exterior en Euler y onda de proa con la medida interpolada. En la salida de `run.js`, `standoff` es la distancia hasta la primera celda y `standoff2` la interpolada, que es la que cita la validación; los ficheros `cyl_eu_M*.json` guardan la interpolada como `standoff` y la otra como `standoff_primera_celda`.
 
 Todos se generan con los scripts de [`../validacion`](../validacion).
 
@@ -107,6 +107,10 @@ Todos los casos a M∞ = 0,3 con el solver de Euler. `barrido_res1_2.json` y `ba
 ## `disco_potencial/`: disco actuador en flujo potencial
 
 `barrido.json` es el barrido de C_T en turbina (0,05 a 0,95) y hélice (0,1 a 2) con tres discretizaciones de las láminas (`tag`: `def`, la de la herramienta; `fino`; `mfino`): cada caso guarda el C_T, la velocidad media en el disco y en la estela lejana con su teoría, C_P o η, la velocidad en el eje a varias distancias (`ax`), la diferencia de presión estática a ambos lados de la lámina (`pj`), la forma e intensidad de la lámina superior (`shape`: x, y, γ) y el perfil de velocidad a lo largo del disco (`udist`). `convergencia.json` es el estudio de discretización y de longitud de la estela; `vc_bernoulli.json`, los volúmenes de control y las líneas de Bernoulli; `referencia_python.json`, el cálculo independiente de `validacion/disco_potencial/ref_vortex.py`. `tubo.json` son los balances del tubo de corriente con las caras a distancias de 1 a 400 D, en hélice (C_T = 1 y 2) y turbina (0,6 y 0,89). La figura `docs/img/disco_pot_validacion.png` se genera con `plot_disco_pot.py`.
+
+## `joukowski.json` y `ala.json`: perfil de Joukowski y ala finita
+
+`joukowski.json` tiene en `exacta` la solución exacta que calcula la página en 24 casos (geometría, velocidad en la pared y en cuatro puntos del campo, Cl) y en `solver`, la del solver potencial en seis perfiles y cinco mallas, con el error de Cl (`cl` frente a `exacto`) y los errores medio y máximo de Cp en la pared (`eCp`, `eMax`). `ala.json` tiene en `ala` los resultados de la línea sustentadora en 100 alas y en el ejemplo 5.1 de Anderson (`libro`), en `seccion` los datos 2D obtenidos con el solver potencial y en `ns` el ala calculada con la polar de Navier-Stokes. Los genera y los comprueba `validacion/joukowski_ala/`.
 
 ## `corte/`: corte lineal
 

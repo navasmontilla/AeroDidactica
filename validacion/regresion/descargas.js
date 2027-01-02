@@ -4,7 +4,7 @@
 // Comprueba estados, rotulos emergentes, que no aparece ningun dialogo de JavaScript y que las descargas habilitadas producen un CSV con datos.
 // uso: node descargas.js aerodidactica.html
 const {chromium}=require('playwright');const path=require('path');const FILE=process.argv[2];
-const IDS=['dcp','dpol','dbl','dts','dai','dvc','dbr','dlc'];
+const IDS=['dcp','dpol','dbl','dts','dai','dvc','dbr','dlc','djk','dal'];
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({acceptDownloads:true});let pg=null;
  let dialogs=0,errs=[];
  // cada caso se abre en una pagina nueva: cambiar solo el hash no recarga la aplicacion
@@ -75,6 +75,12 @@ const IDS=['dcp','dpol','dbl','dts','dai','dvc','dbr','dlc'];
   await tick('vc');await clickPhys(-.8,.9);await clickPhys(1.5,-.9);await expect('Disco '+s+' con VC',{dvc:1});await download('dvc','Disco '+s);
   await tick('vc');await tick('br');await clickPhys(-1.1,.2);await expect('Disco '+s+' con Bernoulli',{dbr:1});await tick('br');
   await tick('lc');await clickPhys(-1.1,.3);await clickPhys(2.5,.3);await expect('Disco '+s+' con corte',{dlc:1});await download('dlc','Disco '+s);await tick('lc')}
+ // 8a. Joukowski y ala finita
+ await open('shape=jouk&solver=p&al=5&res=1&k=sl.jc');await pg.waitForTimeout(700);await expect('Joukowski',{dcp:1,djk:1,dal:0});
+ {const t=await download('djk','Joukowski');if(t){const R=t.trim().split('\n').filter(l=>!l.replace(/^\uFEFF/,'').startsWith('#')),h=R[0].split(','),i=h.indexOf('Cp_exacta'),j=h.indexOf('Cp_solver'),d=R.slice(1).map(l=>l.split(',')).reduce((m,q)=>m+Math.abs(q[i]-q[j]),0)/(R.length-1);if(!(d<.02))fails.push('Joukowski: Cp exacta y del solver difieren '+d)}}
+ await tick('jc');await expect('Joukowski sin planos',{djk:0});await nodl('djk','Joukowski sin planos');
+ await tick('ala');await expect('Ala finita',{dal:1});await download('dal','Ala finita');await tick('ala');await expect('Ala desmarcada',{dal:0});
+ await pg.evaluate(()=>{$('ala').checked=true;$('ala').onchange();$('solver').value='e';$('solver').dispatchEvent(new Event('change'))});await expect('Ala en Euler',{dal:0});
  // 8b. Euler: el corte descarga todas las variables del solver compresible
  await open('shape=diam&solver=e&mach=2&al=4&res=1&k=sl.lc&lcs=40,230,440,230');await pg.waitForTimeout(800);await expect('Euler con corte desde enlace',{dlc:1});
  {const t=await download('dlc','Corte Euler');const h=t?(t.split('\n').find(l=>!l.replace(/^\uFEFF/,'').startsWith('#'))||''):'';for(const c of['Mach','p_pinf','rho_rhoinf','T_Tinf','T0_T0inf','p0_isen_p0inf','s_menos_sinf_cv'])if(!h.includes(c))fails.push('Corte Euler: falta la columna '+c)}

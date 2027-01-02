@@ -42,6 +42,9 @@ La columna **fuente** remite a la lista de [referencias](#referencias) del final
 | NACA 0012 Euler, M = 0,5, α = 2° | Cd | 0,0032; 0,0003 (512 × 204) | 0 | arrastre espurio | [5] |
 | Corte lineal, cilindro potencial | máx \|Δu\|/U∞ junto a la pared, 160 × 59 | 0,006 | 0 | 0,5 % de la velocidad | teoría |
 | Corte lineal, diamante Euler M = 2 | p/p∞ tras el choque oblicuo | 1,2057 | 1,2091 | −0,3 % | [18] |
+| Joukowski, potencial, 128 × 46 o más fina | Cl | — | 8π(R/c)·sen(α + β) | ≤ 0,1 % | exacta |
+| Ala elíptica, línea sustentadora | a, α_i y e | — | a₀/(1 + a₀/πAR), constante y 1 | redondeo | exacta |
+| 100 alas trapezoidales y elípticas | C_L y C_D,i | — | torbellinos de herradura discretos | ≤ 0,02 % y ≤ 0,07 % | cálculo aparte |
 | Puntos críticos, cilindro Re = 40 | ángulo de separación | 53,7° | 53,4 – 54,1° | dentro del rango | [13], [14] |
 | Volumen de control, NACA 2412 Re = 1000 | Cl del balance | 0,3907 | 0,3896 (pared) | +0,3 % | autoconsistencia |
 | Volumen de control, NACA 2412 Re = 1000 | Cl de Kutta-Joukowski | 0,387 | 0,390 (pared) | −0,6 % | autoconsistencia |
@@ -462,7 +465,7 @@ El balance de energía mecánica da una disipación interior de 0,0690 frente a 
 
 ### Cuerpo romo frente a cuerpo fuselado
 
-Cilindro a Re = 40 con un volumen de 2,30 × 1,24 cuerdas, flujo estacionario:
+Cilindro a Re = 40 con un volumen de 5,74 × 3,11 diámetros, flujo estacionario:
 
 | Magnitud | Volumen de control | Integración en pared | Diferencia |
 |---|---|---|---|
@@ -1287,9 +1290,53 @@ La ponderación mejora la sustentación del perfil en las mallas gruesas, empeor
 
 ---
 
-## 22. Reproducibilidad
+## 22. Perfil de Joukowski y ala finita
 
-Cada ampliación del simulador se ha comprobado además frente a la versión anterior con los scripts de no regresión de [`validacion/regresion/`](../validacion/regresion): al añadir el disco actuador en Euler y en flujo potencial, los 18 casos de las otras geometrías, con los tres solvers, dan coeficientes, campos, volúmenes de control, líneas de Bernoulli y puntos críticos idénticos bit a bit, y el estado de todos los controles coincide en 45 secuencias de cambios de solver y geometría. Lo mismo se repitió al añadir el corte lineal, que no cambia ningún resultado de los 18 casos ni de los 4 del disco en Euler; la prueba de transiciones aleatorias, ampliada con el corte y su selector de variable, no encontró paneles incoherentes ni errores en 300 pasos. Al pasar los solvers a C se repitieron todos los casos de validación y todas estas pruebas; el resultado está en la [sección 21](#21-núcleo-en-c-y-mallas-finas).
+Los datos están en [`datos/joukowski.json`](../datos/joukowski.json) y [`datos/ala.json`](../datos/ala.json), y los scripts, en [`validacion/joukowski_ala/`](../validacion/joukowski_ala). Las fórmulas de la página se contrastan con un programa aparte en Python, que usa aritmética compleja y cuadratura en el primer caso y otro método numérico en el segundo.
+
+### Solución exacta de Joukowski
+
+En 24 casos (h/b de 0 a 0,25, k/b de 0 a 0,25 y α de −4° a 10°), la página y el cálculo independiente coinciden hasta el redondeo:
+
+| Comprobación | Diferencia máxima |
+|---|---|
+| contorno, R, β y cuerda | 4·10⁻¹² |
+| velocidad en la pared y en el campo | 2·10⁻¹⁵ |
+| Cl por integración de la presión frente a 8π(R/c)·sen(α + β) | 2·10⁻⁹ |
+| Cd por integración, que debe ser 0 (d'Alembert) | 4·10⁻¹⁰ |
+| velocidad en el borde de fuga frente a U∞·cos(α + β)·b/R | 2·10⁻¹⁶ |
+| espesor y curvatura máximos | 3·10⁻⁶ c |
+
+Las fórmulas aproximadas de los apuntes quedan así, con h/b = k/b = 0,1 y α = 8°: c = 4,034 b (4 b), espesor 11,9 % (13,0 %), curvatura 4,5 % (4,5 %) y Cl = 1,571 (1,434).
+
+### El solver potencial frente a la solución exacta
+
+Es la primera validación del solver potencial en perfiles con espesor **y** curvatura a la vez frente a una solución exacta. Error de Cl, y entre paréntesis el error medio de Cp en la pared:
+
+| h/b, k/b, α | Cl exacto | 64 × 30 | 96 × 38 | 128 × 46 | 160 × 54 | 192 × 62 |
+|---|---|---|---|---|---|---|
+| 0,05; 0,05; 5° | 0,8859 | −0,23 % (0,0086) | +0,00 % (0,0051) | +0,03 % (0,0032) | +0,03 % (0,0023) | −0,00 % (0,0015) |
+| 0,10; 0,00; 5° | 0,5974 | +0,04 % (0,0037) | +0,05 % (0,0019) | +0,03 % (0,0011) | +0,03 % (0,0007) | +0,01 % (0,0005) |
+| 0,10; 0,10; 5° | 1,2181 | −0,39 % (0,0042) | −0,09 % (0,0019) | −0,02 % (0,0010) | −0,01 % (0,0007) | −0,03 % (0,0006) |
+| 0,10; 0,10; 0° | 0,6231 | −0,84 % (0,0037) | −0,24 % (0,0016) | −0,09 % (0,0008) | −0,05 % (0,0006) | −0,07 % (0,0005) |
+| 0,15; 0,05; 8° | 1,2943 | −0,22 % (0,0040) | −0,05 % (0,0019) | −0,01 % (0,0011) | +0,00 % (0,0008) | −0,01 % (0,0006) |
+| 0,20; 0,20; 5° | 1,8546 | −0,58 % (0,0060) | −0,15 % (0,0023) | −0,04 % (0,0012) | −0,01 % (0,0008) | −0,03 % (0,0008) |
+
+El orden observado del error de Cp entre las mallas 96 × 38 y 192 × 62 va de 1,4 a 2,0. El Cd espurio queda por debajo de 0,002 en la malla más fina.
+
+La malla en O se ha comprobado con 5690 combinaciones de h, k, resolución y solver, sin ninguna celda plegada. Con h = 0 y k = 0, el solver calcula una placa del 0,65 % de espesor: a 5° da Cl = 0,547 en potencial (0,548 exacto) y a 3° con M∞ = 2, Cl = 0,121, el valor de Ackeret (4α/√(M² − 1) = 0,121). Con h = 0 y k/b = 0,1 el arco da 1,183 en la malla más fina (1,174 exacto sin espesor). Con Euler a M∞ = 0,3, h/b = 0,1, k/b = 0,05 y α = 4°, el Cl convergido en la malla 160 × 59 es 0,818, un 1,1 % por debajo de la solución exacta corregida con Prandtl-Glauert (0,827).
+
+### Línea sustentadora
+
+- **Ala elíptica**, con solución exacta: a = a₀/(1 + a₀/(π·AR)), e = 1 y α_i constante. La página la reproduce hasta el redondeo.
+- **Cálculo independiente** con 400 torbellinos de herradura discretos, sin la serie de Fourier, en 100 alas (AR de 4 a 20, planta elíptica y trapezoidal con λ de 0 a 1, con y sin torsión, a₀ = 5 y 2π): la diferencia máxima es del 0,02 % en C_L, del 0,07 % en C_D,i y de 0,0002 en e.
+- **Ejemplo 5.1 de Anderson** [30]: AR = 8, λ = 0,8, perfil delgado simétrico a 5°. El libro lee δ = 0,055 en una gráfica y toma τ = δ, lo que da a = 4,97 1/rad. El cálculo completo da δ = 0,044 y a = 4,89 1/rad, un 1,6 % menos, confirmado por los torbellinos discretos.
+- **Datos de la sección en potencial**: a₀ y α_L=0 se comparan con los exactos de Joukowski, 8πR/c y −β. Las diferencias son de un 0,05 % y de 0,01° como máximo. Las dos resoluciones auxiliares no cambian nada del campo que se está viendo: velocidades y coeficientes quedan idénticos bit a bit.
+- **Datos de la sección en Navier-Stokes**: NACA 2412 a Re = 1000, AR = 8, λ = 0,5 y α = 5°. La polar da a₀ = 3,26 1/rad y α_L=0 = −0,44°, y el ala, C_L = 0,271, C_D,i = 0,0030 y c_d = 0,135. El cálculo aparte a partir de la misma polar da los mismos valores. A este Reynolds la resistencia de perfil es 44 veces la inducida.
+
+## 23. Reproducibilidad
+
+Cada ampliación del simulador se ha comprobado además frente a la versión anterior con los scripts de no regresión de [`validacion/regresion/`](../validacion/regresion): al añadir el disco actuador en Euler y en flujo potencial, los 18 casos de las otras geometrías, con los tres solvers, dan coeficientes, campos, volúmenes de control, líneas de Bernoulli y puntos críticos idénticos bit a bit, y el estado de todos los controles coincide en 45 secuencias de cambios de solver y geometría. Al añadir el perfil de Joukowski y el ala finita, los 18 casos y los 4 del disco dan también resultados idénticos, y las pruebas de interfaz, descargas, transiciones e idioma, ampliadas con los dos módulos, no encontraron fallos. Lo mismo se repitió al añadir el corte lineal, que no cambia ningún resultado de los 18 casos ni de los 4 del disco en Euler; la prueba de transiciones aleatorias, ampliada con el corte y su selector de variable, no encontró paneles incoherentes ni errores en 300 pasos. Al pasar los solvers a C se repitieron todos los casos de validación y todas estas pruebas; el resultado está en la [sección 21](#21-núcleo-en-c-y-mallas-finas).
 
 Tras añadir la vista lejana y el tubo de corriente se repitió además una muestra de 136 casos de validación de todas las secciones, de los tres solvers y de las seis geometrías, y se comparó con los resultados guardados en [`datos/`](../datos) (`validacion/regresion/compara_validacion.py`). Ninguno cambia por las ampliaciones del disco actuador. Las únicas diferencias venían de cambios anteriores y deliberados: el reordenamiento de operaciones en la condición de pared que se hizo al añadir el giro del cilindro, que solo cambia el redondeo (10⁻¹³ en los primeros pasos) pero que, en el NACA 2412 a Re = 1000, ligeramente no estacionario, acaba moviendo la cuarta cifra del volumen de control (tablas de la sección correspondiente, ya actualizadas); el recorte de las líneas de Bernoulli del disco potencial a la ventana visible, y cambios de nombre en los campos de algunos ficheros. Los ficheros afectados de `datos/` se han regenerado.
 
@@ -1332,6 +1379,9 @@ Los enlaces de la sección [Reproducir los casos](#reproducir-los-casos) abren e
 27. Thornber, B., Mosedale, A., Drikakis, D., Youngs, D. y Williams, R. J. R. (2008). *An improved reconstruction method for compressible flows with low Mach number features.* Journal of Computational Physics 227, 4873–4894. Corrección de bajo Mach.
 28. Madsen, H. A. (2023). *An analytical linear two-dimensional actuator disc model and comparisons with computational fluid dynamics (CFD) simulations.* Wind Energy Science 8, 1853–1872. Disco actuador 2D lineal: con carga uniforme, velocidad uniforme en el disco; en cálculos no lineales, más inducción hacia las puntas.
 29. Hunt, J. C. R., Abell, C. J., Peterka, J. A. y Woo, H. (1978). *Kinematical studies of the flows around free or surface-mounted obstacles; applying topology to flow visualization.* Journal of Fluid Mechanics 86, 179–200. Regla del recuento de puntos críticos en secciones planas.
+30. Anderson, J. D. (2017). *Fundamentals of Aerodynamics*, 6.ª ed. McGraw-Hill. Línea sustentadora, factores δ y τ y ejemplo 5.1.
+31. Joukowsky, N. (1910). *Über die Konturen der Tragflächen der Drachenflieger.* Zeitschrift für Flugtechnik und Motorluftschiffahrt 1, 281–284.
+32. Prandtl, L. (1918). *Tragflügeltheorie I.* Nachrichten der Gesellschaft der Wissenschaften zu Göttingen, 451–477.
 
 [← Guía de uso](02-uso.md) · [Índice](../README.md) · [Siguiente: limitaciones →](04-limitaciones.md)
 

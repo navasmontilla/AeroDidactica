@@ -15,9 +15,13 @@ Todo el cálculo ocurre en el equipo del usuario, con un núcleo compilado (WebA
 
 ## Disposición de la pantalla
 
-A la izquierda está la animación, con la barra de color y sus límites debajo, una línea de texto con los valores instantáneos y la fila de descargas. A la derecha, el panel de controles, encabezado por el logo, que abre esta documentación en una pestaña nueva. Debajo de la animación aparecen, cuando se activan, los paneles de las herramientas: capa límite, sonda y series temporales, arranque impulsivo, volumen de control y Bernoulli. En pantallas estrechas el panel de controles se coloca debajo.
+A la izquierda está la animación, con la barra de color y sus límites debajo, una línea de texto con los valores instantáneos y la fila de descargas. A la derecha, el panel de controles, encabezado por el logo, que abre esta documentación en una pestaña nueva, y por el botón **ES | EN**, que cambia el idioma de la herramienta. Debajo de la animación aparecen, cuando se activan, los paneles de las herramientas: capa límite, sonda y series temporales, arranque impulsivo, volumen de control y Bernoulli. En pantallas estrechas el panel de controles se coloca debajo.
 
 ![Disposición de la aplicación](img/captura-completa.png)
+
+### Idioma
+
+La herramienta arranca en español. El botón **EN** la pasa a inglés al instante, sin reiniciar el cálculo: controles, avisos, gráficas, paneles y también los ficheros que se descargan, con los nombres de las columnas en inglés. El navegador recuerda la elección para la próxima visita. El enlace de un caso copiado en inglés lleva `lang=en` y se abre en inglés; añadiendo `lang=en&` detrás de `#` en cualquier enlace se consigue lo mismo. Esta documentación está solo en español.
 
 ## Elegir el modelo
 
@@ -42,11 +46,12 @@ Se lee de arriba abajo como un inventario de lo que va añadiendo cada física: 
 
 ## Elegir la geometría
 
-El desplegable **Geometría** ofrece cinco cuerpos y, con los solvers de Euler y potencial, el disco actuador; debajo aparecen solo los controles del que esté seleccionado.
+El desplegable **Geometría** ofrece seis cuerpos y, con los solvers de Euler y potencial, el disco actuador; debajo aparecen solo los controles del que esté seleccionado.
 
 | Geometría | Controles propios | Notas |
 |---|---|---|
 | Perfil NACA | cuatro dígitos | curvatura de 0 a 6 %, con su máximo entre 0,2 y 0,8 cuerdas (segundo dígito de 2 a 8; 0 si el perfil es simétrico), y espesor del 4 al 40 %; un código fuera de rango se rechaza con un aviso |
+| Perfil de Joukowski | h/b, de 0 a 0,25 (espesor), y k/b, de 0 a 0,2 (curvatura) | con borde de fuga en cúspide; tiene solución exacta, que se dibuja en un panel propio: ver [Perfil de Joukowski](#perfil-de-joukowski) |
 | Placa plana | espesor, del 1 % al 10 % | bordes redondeados |
 | Perfil en diamante | espesor, del 2 % al 15 % | doble cuña simétrica; pensado para el régimen supersónico |
 | Cilindro | diámetro D, giro ΩR/U∞ | Re, Cl y Cd se definen con D; el ángulo de ataque y la polar se desactivan; el giro, a cero por defecto, se describe en [Cilindro giratorio](#cilindro-giratorio) |
@@ -68,6 +73,32 @@ Al cambiar de geometría se reinicia el flujo y se borra la polar.
 **Resolución de malla**: ocho niveles en Euler, de 64 × 33 a 512 × 204; seis en Navier-Stokes, hasta 256 × 92, y cinco en potencial, hasta 192 × 62. El valor muestra las celdas alrededor del cuerpo y en dirección normal. Al cambiarla, la solución se interpola a la malla nueva.
 
 En Euler, los tres niveles más finos empiezan el cálculo en una malla más gruesa y van afinando; la línea de valores lo indica («de gruesa a fina: ahora 128 × 51»). Hasta que ese aviso desaparece, los coeficientes son los de la malla gruesa. Para explorar conviene la malla 96 × 42 o la 128 × 51, y reservar la 256 × 102 o las siguientes para ver choques nítidos o medir: el arrastre espurio en subsónico baja de 0,003 a menos de 0,001.
+
+### Perfil de Joukowski
+
+El perfil que resulta de transformar un círculo con **ζ = z + b²/z**. Está disponible con los tres solvers, y la notación es la de los apuntes de Aerodinámica: en el **plano z = x + iy**, un círculo de centro (−h, k) y radio R que pasa por B = (b, 0); en el **plano ζ = ξ + iη**, el perfil, con el borde de fuga en B′ = (2b, 0). β es el ángulo en B entre el radio y el eje x, con sen β = k/R.
+
+La casilla **Planos z y ζ, con la solución exacta**, marcada por defecto, muestra bajo la animación:
+
+- **Los dos planos a la vez, con el mismo flujo.** El centro del círculo se puede **arrastrar**, con el ratón o con el dedo, y el perfil cambia al momento; el solver se recalcula al soltar. Hacia la izquierda (h) crece el espesor y hacia arriba (k), la curvatura. El extradós va en naranja y el intradós en azul en los dos planos, los remansos en verde y la línea ψ = 0 más gruesa.
+- **Dibujo de los planos**: líneas de corriente, líneas de corriente y equipotenciales (que se cortan a 90° en los dos planos), Cp o velocidad.
+- **Circulación Γ/Γ de Kutta**: con 1 se cumple la condición de Kutta, Γ = 4πU∞R·sen(α + β), y el remanso está en B. Con cualquier otro valor el flujo rodea el borde de fuga con velocidad infinita. Solo cambia la solución exacta: los solvers no se alteran.
+- **Cp(x/c)**: en líneas, la solución exacta; en puntos, la del solver elegido. En potencial coinciden; con Navier-Stokes la diferencia es el efecto de la viscosidad, y con Euler, el de la compresibilidad.
+- **Una tabla** con el valor exacto y el de la teoría de perfil delgado: cuerda (c ≈ 4b), espesor (≈ 1,3·h/b), curvatura (≈ β/2), Γ, Cl (≈ 2π·sen(α + β)) y la velocidad en B′.
+
+Con h = 0 el perfil no tiene espesor: una placa plana si k = 0 y un arco de circunferencia si k > 0. El panel los dibuja de forma exacta, pero una malla no puede rodear un cuerpo sin espesor, así que en la animación se usa el espesor más pequeño que la malla admite: un 0,65 % de la cuerda en la placa, que a simple vista no se distingue de una línea, y algo más en los arcos, hasta un 4 % con k/b = 0,2. El panel indica el valor empleado.
+
+![Panel del perfil de Joukowski](img/joukowski_panel.png)
+
+*Perfil con h/b = k/b = 0,1 a 8°. Los puntos del solver potencial caen sobre la solución exacta.*
+
+![El mismo perfil con circulación nula](img/joukowski_kutta.png)
+
+*El mismo perfil con Γ = 0: el remanso posterior queda sobre el extradós y el flujo dobla el borde de fuga.*
+
+![El perfil con h/b = 0,1 y k/b = 0,05 en Navier-Stokes a Re ≈ 2500](img/joukowski_ns.png)
+
+*Navier-Stokes a Re ≈ 2500 y α = 4°, con h/b = 0,1 y k/b = 0,05: la distancia entre los puntos y las líneas es el efecto de la viscosidad.*
 
 ### Cilindro giratorio
 
@@ -133,7 +164,7 @@ Los deslizadores limitan la viscosidad entre 4·10⁻⁴ y 5·10⁻², y la velo
 | Sustentación y resistencia por unidad de envergadura | `L' = Cl · ½ρU²c`,  `D' = Cd · ½ρU²c` |
 | Presión en un punto | `p − p∞ = Cp · ½ρU²` |
 | Velocidad local | `V_real = (V_sim / U_sim) · U_real` |
-| Tiempo | `t_real = t* · c/U`, con `t*` el valor «t U/c» que muestra la pantalla (en el cilindro, `c` es el diámetro D) |
+| Tiempo | `t_real = t* · c/U`, con `t*` el tiempo adimensional que muestra la pantalla: «t U/c» en los perfiles, «t U/D» en el cilindro y «t U/L» en el proyectil, y `c` la longitud correspondiente |
 | Frecuencia de desprendimiento | `f = St · U/L`, con el St que calcula la sonda |
 | Vorticidad | `ω_real = (ω_sim · L_sim / U_sim) · U_real / L_real`, con L la cuerda (1 en el simulador) o el diámetro del cilindro |
 
@@ -159,17 +190,20 @@ Cuatro de esos campos merecen comentario aparte:
 - **Schlieren numérico**: escala de grises con el fondo en blanco y los gradientes fuertes en negro, como en las fotografías schlieren publicadas. La respuesta es no lineal, para que las ondas débiles se distingan sin que los choques saturen la imagen. Sobre este fondo claro, las líneas de corriente, las partículas y las flechas de succión pasan automáticamente a tonos oscuros.
 - **Compresión y expansión p∇·v**: el trabajo de compresión por unidad de área, p∇·v, con la presión absoluta y la divergencia de cada celda. En azul donde el gas se comprime y la energía cinética pasa a interna (choques, zonas de remanso); en rojo donde se expande y la interna vuelve a cinética (abanicos de expansión). El blanco es ∇·v = 0. La escala es simétrica y se ajusta a la cuarta parte del valor máximo, de modo que los choques saturan y las ondas débiles se ven. Es el término ámbar del balance de energía del volumen de control, visto punto a punto.
 
+Las casillas del panel están en dos grupos: **Visualización**, que cambia lo que se ve sobre la animación, y **Medida**, que abre herramientas de análisis.
+
 La casilla **Escala de color fija** mantiene los límites de la barra constantes al cambiar la velocidad, de modo que el cambio de colores sea comparable entre casos.
 
-Las demás casillas activan los elementos superpuestos:
+Las demás casillas de **Visualización** activan los elementos superpuestos:
 
 - **Líneas de corriente** y **partículas**, que muestran la topología y el movimiento del flujo. Las partículas hacen visible que el fluido del extradós y el del intradós no llegan a la vez al borde de salida.
 - **Presiones sobre el perfil**: flechas normales a la superficie, de longitud proporcional al valor absoluto de Cp. Las blancas, hacia fuera, son succión; las rojas, hacia dentro, sobrepresión.
 - **Fuerza resultante (L, D, R)**: la suma de todas esas fuerzas de presión y rozamiento, dibujada como una flecha **R** con origen en el centro de presiones sobre la cuerda y descompuesta en la sustentación **L**, perpendicular a la corriente, y el arrastre **D**, paralelo a ella. Las tres se escalan con Cl y Cd, de modo que la inclinación de R muestra a simple vista la eficiencia L/D. Una línea discontinua marca la recta de acción de R, y un pequeño recuadro en la esquina inferior derecha da la eficiencia L/D. En el cilindro la flecha nace en el centro.
 - **Gráfica Cp(x/c)** en la esquina superior derecha, con el extradós en rojo y el intradós en azul, según la convención aerodinámica de Cp negativo hacia arriba. En modo compresible se añade la línea discontinua de Cp\*, el valor sónico: los puntos por encima tienen flujo local supersónico.
 - **Malla**, para ver el refinamiento real cerca de la pared.
+- **Puntos de remanso**, que se describen en [su apartado](#puntos-de-remanso).
 
-El resto de casillas (capa límite, circulación, arranque impulsivo, puntos de remanso, sonda, volumen de control y Bernoulli) abren herramientas de medida, descritas en [Herramientas de análisis](#herramientas-de-análisis).
+Las casillas de **Medida** (capa límite, circulación, arranque impulsivo, sonda, volumen de control, Bernoulli, corte lineal y ala finita) se describen en [Herramientas de análisis](#herramientas-de-análisis). Cuando una de ellas espera un clic, el cursor pasa a ser una cruz y un aviso en la esquina inferior derecha de la animación dice qué hará el próximo clic.
 
 ## Exportar figuras y datos
 
@@ -196,7 +230,7 @@ El campo `capa_radial` numera las capas de la malla desde la pared (0) hasta el 
 
 **Las últimas capas del modelo incompresible.** Los ficheros exportados con versiones anteriores a la de diciembre de 2026 tienen en el sector de salida, en las tres últimas capas, unas pocas celdas con velocidades anómalas (hasta 2,5 veces la de la corriente libre), y conviene filtrarlas con `capa_radial`. Venían de la condición de salida y ya no aparecen ([modelo](01-modelo.md)): en el NACA 2412 a Re = 1000 la velocidad en esas capas queda entre 0,87 y 1,01 U∞.
 
-Bajo la animación, ocho enlaces discretos descargan los datos en CSV:
+Bajo la animación, diez enlaces discretos descargan los datos en CSV:
 
 | Enlace | Contenido |
 |---|---|
@@ -208,12 +242,16 @@ Bajo la animación, ocho enlaces discretos descargan los datos en CSV:
 | volumen de control | las integrales de cada lado y su suma, la fuerza del balance frente a la de la pared y todos los términos del balance de energía (ver [Volumen de control](#volumen-de-control)) |
 | Bernoulli | el perfil a lo largo de cada línea de corriente: distancia, posición, velocidad, Cp, presión dinámica, presión total, vorticidad y, en Euler, Mach y presión total isentrópica |
 | corte lineal | a lo largo del segmento: `s`, `x`, `y` en unidades de L y todas las variables del solver (Cp, velocidad y sus componentes, presión total, vorticidad y, en Euler, Mach, p/p∞, ρ/ρ∞, T/T∞, T₀/T₀∞, p₀/p₀∞ y entropía) |
+| Joukowski | la solución exacta en cada punto de la malla: θ, posición en el plano z y en el plano ζ, x/c, velocidad y Cp exactas, y el Cp del solver; en la cabecera, R, β, c, espesor, curvatura, Γ y Cl |
+| ala finita | a lo largo de la envergadura: 2y/b, cuerda, α geométrico, α_i, α_eff, c_l local y carga; en la cabecera, a₀, a, C_L, C_D,i, e y c_d |
 
 Los puntos de remanso y el trazador no se exportan como datos, pero el botón **Guardar PNG** los incluye tal como se ven, con la leyenda y la barra de color.
 
 Cada enlace solo se puede pulsar cuando su herramienta está activa y tiene datos del caso que se está viendo; mientras tanto aparece atenuado y, al pasar el ratón por encima, dice qué falta. La superficie está disponible siempre, salvo con el disco actuador, que no tiene superficie sólida; las series, en cuanto el cálculo ha dado unos pasos. La polar, cuando se ha calculado para el caso actual: si después se cambia el perfil, el solver, el Reynolds o el Mach, se desactiva. La capa límite, con su casilla marcada, un punto de pared seleccionado y Navier-Stokes con no deslizamiento. El arranque, con el arranque impulsivo en marcha. El volumen de control, con su casilla marcada y el rectángulo completo, con sus dos clics. Bernoulli, con su casilla marcada y al menos una línea trazada. El corte lineal, con su casilla marcada y el segmento completo. Al desmarcar una herramienta, su enlace vuelve a desactivarse. Todos los ficheros empiezan con líneas de comentario precedidas de `#` que registran la geometría, el solver, el Reynolds o el Mach, el ángulo, la condición de pared, la malla y los coeficientes, de modo que un fichero suelto sigue siendo interpretable meses después.
 
 El formato usa coma como separador y punto decimal, así que `pandas.read_csv("archivo.csv", comment="#")` lo lee directamente. En Excel conviene importarlo con el asistente de datos si la configuración regional usa la coma como separador decimal.
+
+**En inglés.** Con la herramienta en inglés cambian los nombres de los ficheros, de las columnas y de los campos del VTK (`mass_flux` por `flujo_masa`, `vorticity` por `vorticidad`, `upper` y `lower` por `extrados` e `intrados`). El orden de las columnas y los números son los mismos. Un script que lea las columnas por su nombre tiene que usar los del idioma con el que se descargó el fichero.
 
 ### Compartir un caso
 
@@ -479,7 +517,7 @@ El segmento se muestrea en 401 puntos con la misma interpolación bilineal que e
 - **Una tabla** con los valores en A y en B, la diferencia B − A, el mínimo y el máximo con su posición, y la media a lo largo del corte.
 - **El segmento**: las coordenadas de A y B en ejes del cuerpo, su longitud y su inclinación respecto a la corriente incidente, una nota sobre cómo leer la variable y, si parte del segmento queda dentro del cuerpo o fuera de la vista, qué porcentaje.
 
-Si hay varias herramientas de clic activas (volumen de control, Bernoulli y corte lineal), los clics van al corte cuando es la última que se activó; un volumen de control o un segmento a medio dibujar se terminan antes. Para volver a dibujar el segmento basta con desmarcar y marcar de nuevo la casilla. Al cambiar la vista del disco el segmento conserva su posición física, como el volumen de control.
+Si hay varias herramientas de clic activas (volumen de control, Bernoulli y corte lineal), los clics van al corte cuando es la última que se activó; un volumen de control o un segmento a medio dibujar se terminan antes. El aviso de la esquina inferior derecha indica en cada momento cuál va a recibir el clic. Para volver a dibujar el segmento basta con desmarcar y marcar de nuevo la casilla. Al cambiar la vista del disco el segmento conserva su posición física, como el volumen de control.
 
 El segmento viaja en el enlace del caso en el parámetro `lcs` (coordenadas de pantalla de A y B, como `vcr`), y la variable en `lcv`. El enlace **corte lineal** de la fila de descargas guarda, para cada punto válido, la distancia desde A, la posición en ejes del cuerpo y **todas las variables del solver**, no solo la que se está viendo.
 
@@ -490,6 +528,31 @@ El segmento viaja en el enlace del caso en el parámetro `lcs` (coordenadas de p
 *Proyectil a M = 2 y α = 0°, segmento horizontal a 0,55 L por debajo del eje. La presión salta en el choque de proa hasta 2,15 p∞, cae por debajo de la ambiente con la expansión del cuerpo y empieza a recuperarse al final de la vista: es el principio de la firma de presión que, lejos del cuerpo, da la onda en N del estampido sónico ([abrir el caso](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=proj&solver=e&mach=2&al=0&res=2&wall=slip&fld=p&dp2=0.2&ln=0.45&lcv=pp&k=sl.lc&lcs=3.4,229.3,474.0,229.3)).*
 
 Algunos usos: el salto de presión, densidad, temperatura y entropía a través de un choque oblicuo, frente a la teoría (sección 20 de la [validación](03-validacion.md#20-corte-lineal)); la corriente ascendente delante de un perfil y la descendente detrás, con v/U∞ en un corte horizontal; el perfil de velocidad de la estela de un cilindro; el salto de presión total a través del disco actuador; o la temperatura de remanso en la nariz de un cuerpo supersónico.
+
+### Ala finita
+
+La casilla **Ala finita (3D)** calcula un ala de envergadura finita con el perfil que se está viendo, con la **línea sustentadora de Prandtl**. Funciona con los perfiles NACA, de Joukowski, en diamante y la placa plana, en Navier-Stokes y en flujo potencial; en Euler se desactiva, porque la teoría es incompresible. No cambia nada del flujo 2D: toma de él los datos de la sección.
+
+- **Datos de la sección.** *Este perfil, con el solver elegido* usa a₀ y α_L=0 del propio perfil. En potencial se obtienen al momento. En Navier-Stokes salen de la polar: hay que pulsar antes «Calcular polar», y entonces se usa también su c_d; mientras no la haya, el panel lo avisa y toma a₀ = 2π. *Teoría de perfiles delgados* usa siempre a₀ = 2π.
+- **Forma en planta**: elíptica, o trapezoidal con el **estrechamiento λ** = c_punta/c_raíz, de 0 a 1 (1 es un ala rectangular).
+- **Alargamiento AR** = b²/S, de 2 a 20, con b la envergadura.
+- **Torsión en la punta**, de −10° a 5°, lineal desde la raíz. Negativa es *washout*.
+
+El ángulo de ataque del simulador es el de la raíz. El panel muestra el ala con su distribución de sustentación y la estela de torbellinos, más intensos en las puntas; la carga comparada con la elíptica y el c_l local; los ángulos α, α_i y α_eff = α − α_i; la recta del perfil (a₀) junto a la del ala (a), y una tabla:
+
+| Magnitud | Qué es |
+|---|---|
+| a | pendiente del ala, calculada con la línea sustentadora |
+| a₀/(1 + a₀/πeAR) | la fórmula de los apuntes. Es exacta en el ala elíptica; en las demás da una pendiente algo mayor (un 2,6 % en un ala rectangular de AR = 8), porque usa para la sustentación la misma e que para la resistencia |
+| e | eficiencia: 1 en el ala elíptica sin torsión, menor en las demás |
+| C_D,i = C_L²/(πeAR) | resistencia inducida |
+| C_D = c_d + C_D,i | resistencia total; en potencial c_d = 0 |
+
+Vale para alas rectas, sin flecha y con AR por encima de 4. No predice la pérdida, pero el máximo de c_l local indica qué sección llegaría antes a ella.
+
+![Panel del ala finita](img/ala_panel.png)
+
+*NACA 2412 a 6°, AR = 8 y λ = 0,5, con los datos del solver potencial.*
 
 ### Tubo de corriente (disco actuador en potencial)
 
@@ -518,7 +581,7 @@ Conviene esperar: en flujos estacionarios, a que los valores dejen de cambiar; e
 
 ## Actividades sugeridas
 
-Treinta y nueve actividades, con la misma numeración que la tabla de enlaces del final y que el capítulo 9 de la memoria:
+Cuarenta y cuatro actividades, con la misma numeración que la tabla de enlaces del final y que el capítulo 9 de la memoria:
 
 **01. Dónde vale Bernoulli.** Con el campo de presión total y pared sin deslizamiento, pedir al alumnado que señale dónde puede aplicarse Bernoulli entre dos puntos. El contraste entre el fondo blanco y la estela azul lo resuelve de un vistazo. En Euler subsónico, la estela azul que aparece pese a no haber viscosidad es error numérico, y sirve para hablar de ello.
 
@@ -626,9 +689,23 @@ Pensadas para una asignatura de propulsión: la hélice es el caso central y la 
 
 **39. Lejos del disco, la presión es la ambiente** (potencial). Disco actuador con el solver potencial, hélice con C_T = 1, vista de 100 D y el tubo de corriente. Alejar las caras de 1 D a 100 D y anotar la presión media en ellas y qué parte de la potencia y del empuje explican la energía cinética y el flujo de cantidad de movimiento. El tubo es el volumen de control de clase: sus paredes son las líneas de corriente de las puntas. Lejos del disco, la presión en las caras es la ambiente: la potencia sale de la energía cinética, ½ρQ(u_e² − U∞²), y el empuje, del flujo de cantidad de movimiento, ρQ(u_e − U∞). Las paredes laterales apenas cuentan. Hélice, C_T = 1. La energía cinética explica el 77,7 % de J·Q con las caras a 1 D, el 97,8 % a 10 D y el 99,8 % a 98 D; el flujo de cantidad de movimiento, el 77,3, 97,7 y 99,8 % del empuje. Presión media en la entrada: −0,111, −0,011 y −0,001 q∞. En 2D la presión tiende a la ambiente como 1/x: hacen falta decenas de diámetros. En un rotor real decae como 1/x² y bastan unos pocos. Pregunta para el alumnado: ¿Por qué vale p = p∞ en una entrada y una salida lejanas, pero no justo delante o detrás del disco?
 
+### Con el perfil de Joukowski y el ala finita
+
+Siguen la notación de los apuntes de la asignatura de Aerodinámica: círculo en el plano z y perfil en el plano ζ, con h, k, R y β; en el ala, AR, a₀, a, α_i, α_eff, w, e y C_D,i.
+
+**40. Del círculo al perfil** (potencial). Perfil de Joukowski con el solver potencial y α = 4°. Arrastrar el centro del círculo en el plano z: primero hacia la izquierda, con k = 0, y después hacia arriba. Anotar el espesor y la curvatura de la tabla y compararlos con 1,3·h/b y β/2. El círculo pasa siempre por B, y B siempre va al borde de fuga, B′ = 2b. Alejar el centro hacia la izquierda (h) da espesor; subirlo (k) da curvatura. Las líneas de corriente y las equipotenciales se cortan a 90° en los dos planos: la transformación es conforme, salvo en B. h/b = 0,1 y k/b = 0,1: t/c = 11,9 % (aprox. 13,0 %), curvatura 4,5 % (4,5 %), c = 4,034 b. Con h/b = 0,05, t/c = 6,2 % (6,5 %); con h/b = 0,2, 21,6 % (26,0 %). Las fórmulas aproximadas valen para perfiles delgados: la del espesor falla más cuanto mayor es h. Con h = 0 el perfil no tiene espesor: es una placa o un arco. Pregunta para el alumnado: ¿Qué círculo da una placa plana? ¿Y un arco de circunferencia sin espesor?
+
+**41. ¿Cuánto debe valer la circulación?** (potencial). Perfil de Joukowski con h/b = k/b = 0,1 y α = 8°, solver potencial y los planos con Cp. Empezar con Γ = 0 y subir el deslizador Γ/Γ de Kutta hasta 1 y después hasta 1,5, mirando el remanso posterior en los dos planos. Con cualquier Γ hay una solución: Laplace no elige. Si el remanso del círculo no está en B, el flujo del perfil dobla el borde de fuga con velocidad infinita. Solo Γ = 4πU∞R·sen(α + β) lleva el remanso a B, y entonces la velocidad en B′ es finita. Esa Γ fija la sustentación: L′ = ρU∞Γ. Γ de Kutta: Cl = 1,571, frente a 2π·sen(α + β) = 1,434; la diferencia viene de tomar c ≈ 4R. Velocidad en B′: 0,881 U∞ = U∞·cos(α + β)·b/R. Con Γ = 0, Cl = 0. El deslizador de Γ solo cambia la solución exacta: el solver potencial impone siempre la condición de Kutta. Pregunta para el alumnado: ¿Por qué el borde de fuga de un perfil de Joukowski no es un punto de remanso, aunque B sí lo sea?
+
+**42. El mismo perfil, ideal y viscoso** (Navier-Stokes). Perfil de Joukowski con h/b = 0,1 y k/b = 0,05, α = 4°, Navier-Stokes sin deslizamiento a Re ≈ 2500. Dejar que se asiente y comparar los puntos con las líneas de la gráfica de Cp. Repetir con Re = 1000 y con la pared con deslizamiento. La solución exacta es la del flujo ideal. La capa límite, gruesa a este Reynolds, cambia la forma efectiva del perfil y reduce la succión del extradós; el Cp no se recupera en el borde de fuga y aparece arrastre. Con la pared con deslizamiento los puntos se acercan mucho a la línea. Cl ideal 0,789. Navier-Stokes sin deslizamiento: 0,249 a Re ≈ 2500 y 0,271 a Re = 1000, con Cd de 0,086 y 0,129. Con deslizamiento a Re ≈ 2500: Cl = 0,728 y Cd = 0,015. A los Reynolds de un avión la capa límite es mucho más delgada, y a ángulos pequeños la teoría se acerca bastante más a los ensayos. Pregunta para el alumnado: ¿En qué parte del perfil se separan más las dos curvas? ¿Qué está ocurriendo allí?
+
+**43. Del perfil al ala** (potencial). NACA 2412 a 6° con el solver potencial, «Ala finita (3D)» y planta elíptica. Anotar C_L, C_D,i y la pendiente a con AR = 4, 8 y 16. Comparar a con a₀/(1 + a₀/πeAR) y C_D,i con C_L²/(πeAR). Los torbellinos de punta inducen una corriente descendente w que gira el viento que ve cada sección: α_eff = α − α_i. Por eso el ala sustenta menos que el perfil y la sustentación, inclinada hacia atrás, da una resistencia que existe incluso sin viscosidad. Al alargar el ala, los dos efectos bajan. a₀ = 6,93 1/rad. AR = 4: a = 4,47, C_L = 0,635, C_D,i = 0,0321. AR = 8: 5,43, 0,772 y 0,0237. AR = 16: 6,09, 0,866 y 0,0149. El perfil da c_l = 0,985. La línea sustentadora supone un ala recta, sin flecha y con AR por encima de 4. No incluye la pérdida. Pregunta para el alumnado: ¿Por qué los veleros tienen alas muy alargadas y un avión acrobático no?
+
+**44. La forma del ala: estrechamiento y torsión** (potencial). NACA 2412 a 6° con el solver potencial y «Ala finita (3D)», AR = 8. Cambiar el estrechamiento λ de 1 a 0,2 y anotar e y la posición del máximo de c_l local. Después, con λ = 0,2, poner −4° de torsión en la punta. La carga más parecida a una elipse es la que menos resistencia inducida da: e es máxima cerca de λ = 0,4. Pero la sección con mayor c_l es la primera en entrar en pérdida: en el ala rectangular está en el centro y en la muy estrechada, cerca de la punta, donde están los alerones. La torsión negativa (washout) descarga la punta y lleva el máximo hacia la raíz. e = 0,943 con λ = 1; 0,989 con λ = 0,4; 0,978 con λ = 0,2. Máximo de c_l: en el centro con λ = 1, al 62 % de la semienvergadura con λ = 0,4 y al 80 % con λ = 0,2. Con −4° de torsión y λ = 0,2, al 29 %. El cálculo no predice la pérdida: solo indica qué sección llega antes a su c_l máximo. Pregunta para el alumnado: ¿Por qué conviene que la pérdida empiece en la raíz y no en la punta?
+
 ### Todos los casos, con su enlace
 
-Las treinta y nueve actividades tienen enlace que abre el simulador ya configurado. Sirven para repartir en clase un caso montado, para pegarlos en un guion de prácticas o para volver a uno concreto más adelante. Los de la 16 a la 20 llevan además el rectángulo del volumen de control ya colocado, y los de la 17 y la 18 abren directamente la pestaña del balance de energía.
+Las cuarenta y cuatro actividades tienen enlace que abre el simulador ya configurado. Sirven para repartir en clase un caso montado, para pegarlos en un guion de prácticas o para volver a uno concreto más adelante. Los de la 16 a la 20 llevan además el rectángulo del volumen de control ya colocado, y los de la 17 y la 18 abren directamente la pestaña del balance de energía.
 
 | # | Actividad | Qué se monta | Caso |
 |---|---|---|---|
@@ -671,6 +748,11 @@ Las treinta y nueve actividades tienen enlace que abre el simulador ya configura
 | 37 | La estela, entre dos láminas de vorticidad | Láminas de vorticidad libres y Kutta-Joukowski | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=3&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=w&dm=h&dct=1.5&k=sl) |
 | 38 | Del modelo ideal al cálculo | Difusión numérica y límites de un modelo | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=e&mach=0.3&al=0&U=1&nu=-3.00&res=1&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&dm=t&dct=0.89&k=sl.pt) |
 | 39 | Lejos del disco, la presión es la ambiente | Tubo de corriente y balances de clase | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=disk&naca=2412&solver=p&mach=0.3&al=0&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=u&dm=h&dct=1&k=sl.tc&zm=100&tci=55&tco=72) |
+| 40 | Del círculo al perfil | Transformación de Joukowski | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=jouk&naca=2412&solver=p&mach=0.3&al=4&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&jh=0.1&jk=0.1&jg=1&jv=l&k=sl.pt.jc) |
+| 41 | ¿Cuánto debe valer la circulación? | Condición de Kutta en los dos planos | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=jouk&naca=2412&solver=p&mach=0.3&al=8&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&jh=0.1&jk=0.1&jg=0&jv=p&k=sl.pt.jc) |
+| 42 | El mismo perfil, ideal y viscoso | Lo que la teoría no incluye | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=jouk&naca=2412&solver=i&mach=0.3&al=4&U=1&nu=-3.40&res=2&wall=no&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&jh=0.1&jk=0.05&jg=1&jv=l&k=sl.pt.jc) |
+| 43 | Del perfil al ala | Ángulo inducido y resistencia inducida | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=p&mach=0.3&al=6&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&alaS=s&alaP=e&alaA=5&k=sl.pt.ala) |
+| 44 | La forma del ala: estrechamiento y torsión | Distribución de carga y eficiencia | [abrir](https://navasmontilla.github.io/AeroDidactica/aerodidactica.html#shape=naca&naca=2412&solver=p&mach=0.3&al=6&U=1&nu=-3.00&res=2&wall=slip&tp=2&dc=0.4&dp2=0.2&ln=0.45&rc=0.4&sv=V&pk=l&om=0&fld=v&alaS=s&alaP=r&alaA=8&alaL=0.2&alaT=0&k=sl.pt.ala) |
 
 Las actividades 22 y 23 no se apoyan en una configuración única: el enlace abre un punto de partida razonable, el cilindro al Reynolds más alto que alcanza la herramienta en un caso y el transónico en la malla más gruesa en el otro.
 

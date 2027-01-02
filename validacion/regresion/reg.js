@@ -23,7 +23,7 @@ const RUN=([tag,h,s,n])=>{paused=true;reset();for(let k=0;k<n;k++){s=='e'?stepE(
  $('br').checked=true;brS=[scr(-.6,.25),scr(-.6,-.5)];brHist=null;draw(0);const Bq=brCompute();
  o.br=Bq?Bq.map(L=>L?[L.val.length,L.val[L.val.length-1].C0,L.val[L.iS].Cp,L.finA,L.finB]:null):null;$('br').checked=false;
  $('cp2').checked=true;let ncr=null;const dc0=drawCrit;drawCrit=pts=>{ncr=pts.map(q=>q.t||q.type||'').join('');dc0(pts)};draw(0);draw(0);drawCrit=dc0;$('cp2').checked=false;o.crit=ncr;
- o.info=document.getElementById('info').textContent.replace(/iteración \d+|t U\/c = [\d.]+/g,'');return o};
+ o.info=document.getElementById('info').textContent.replace(/iteración \d+|t U\/[cDL] = [\d.]+/g,'');return o};
 (async()=>{const b=await chromium.launch();const res={};
  for(const [lab,file] of [['old',OLD],['new',NEW]]){res[lab]={};
   for(const c of C){const pg=await b.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));
